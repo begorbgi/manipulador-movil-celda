@@ -60,8 +60,8 @@ El reto del curso fue cerrar ese ciclo con Tlaloc, un AMR omnidireccional que co
 
 \begin{figure}[!t]
 \centering
-\includegraphics[height=4.6cm]{figs/robot.jpg}\hfill
-\includegraphics[height=4.6cm]{figs/cad_amr_brazo.jpg}
+\includegraphics[width=0.48\columnwidth]{figs/robot.jpg}\hfill
+\includegraphics[width=0.48\columnwidth]{figs/cad_amr_brazo.jpg}
 \caption{Tlaloc con el brazo de 4~GDL sobre la base mecanum: robot real (izquierda) y ensamble en CAD (derecha).}
 \label{fig:robot}
 \end{figure}
@@ -140,32 +140,60 @@ El paro de emergencia tiene dos contactos. Uno act\'ua sobre la entrada S3 de la
 
 La bater\'ia se mide con un divisor de 100~k$\Omega$/10~k$\Omega$ hacia el ADC (PTA13), que sustituy\'o a un INA226. Esa lectura todav\'ia no es v\'alida: el ADC se satura y marca unos 37~V aparentes, lo que apunta a que falta la resistencia inferior o la tierra del divisor. Mientras se corrige, el firmware v32 usa como respaldo el voltaje que mide la RoboClaw (unos 25.1~V) y publica de qu\'e fuente viene el dato.
 
-\begin{figure}[!t]
+\begin{figure*}[!t]
 \centering
-\begin{tikzpicture}[node distance=3mm and 4mm]
-\node[caja] (bat) {Bater\'ia\\LiPo 6S};
-\node[caja, right=of bat] (fus) {Fusible 40~A\\+ antichispa};
-\node[caja, right=of fus] (bor) {Bornera de\\distribuci\'on};
-\node[caja, below left=6mm and -6mm of bor] (rc) {RoboClaw 128/129\\(4 motores)};
-\node[caja, below right=6mm and -4mm of bor] (nucp) {Convertidor NUC\\(5~A)};
-\node[caja, below=13mm of bor] (red) {24$\rightarrow$5~V (2~A)\\encoders Omron};
-\node[caja, right=4mm of red] (arm) {Brazo 24~V};
-\node[caja, left=4mm of red] (div) {Divisor\\100k/10k (1~A)};
-\node[caja, below=6mm of div] (nxp) {NXP S32K344};
-\node[caja, below=6mm of red] (nuc) {Intel NUC};
-\node[caja, right=4mm of nuc] (paro) {Paro de\\emergencia};
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}[b/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, text width=20mm, minimum height=8mm, inner sep=2pt, fill=white},
+                    l/.style={font=\tiny, fill=white, inner sep=1pt}]
+% fila superior
+\node[b] (bat) at (0,0) {Bater\'ia LiPo 6S};
+\node[b] (fus) at (3.2,0) {Fusible 40~A\\y antichispa};
+\node[b] (bor) at (6.4,0) {Bornera de\\distribuci\'on};
 \draw[flecha] (bat) -- (fus); \draw[flecha] (fus) -- (bor);
-\draw[flecha] (bor) -- (rc); \draw[flecha] (bor) -- (nucp);
-\draw[flecha] (bor) -- (red); \draw[flecha] (bor.south east) -- (arm);
-\draw[flecha] (bor.south west) -- (div);
-\draw[flecha] (div) -- node[left,font=\tiny]{ADC} (nxp);
-\draw[flecha] (nuc) -- node[above,font=\tiny]{USB / Ethernet} (nxp);
-\draw[flecha] (paro) |- ++(0,-5mm) -| node[pos=0.25,below,font=\tiny]{NC, PTE23} (nxp.south);
-\draw[flecha] (paro.north) -- ++(0,3mm) -| node[pos=0.2,above,font=\tiny]{NA, S3} (rc.south);
-\end{tikzpicture}
-\caption{Diagrama de bloques de la alimentaci\'on y del paro de emergencia de la base.}
+% bus de distribucion
+\draw[thick] (bor.south) -- (6.4,-0.9);
+\draw[thick] (0,-0.9) -- (12.8,-0.9);
+\foreach \x in {0,3.2,6.4,9.6,12.8} \draw[flecha] (\x,-0.9) -- (\x,-1.3);
+% fila 1
+\node[b] (rc)   at (0,-1.7)    {RoboClaw 128 y 129\\(B+)};
+\node[b] (f1)   at (3.2,-1.7)  {Fusible 1~A};
+\node[b] (f5)   at (6.4,-1.7)  {Fusible 5~A};
+\node[b] (f2)   at (9.6,-1.7)  {Fusible 2~A};
+\node[b] (farm) at (12.8,-1.7) {Fusible 1~A};
+% fila 2
+\node[b] (mot)  at (0,-3.1)    {4 motores\\(M1 y M2 por RoboClaw)};
+\node[b] (div)  at (3.2,-3.1)  {Divisor\\100~k$\Omega$/10~k$\Omega$};
+\node[b] (conv) at (6.4,-3.1)  {Convertidor\\del NUC};
+\node[b] (red)  at (9.6,-3.1)  {Reductor\\24$\rightarrow$5~V};
+\node[b] (arm)  at (12.8,-3.1) {Brazo 4~GDL\\(24~V)};
+% fila 3
+\node[b, text width=26mm, fill=blue!8] (mcu) at (3.2,-4.5) {NXP S32K344\\(firmware de la base)};
+\node[b, text width=16mm] (nuc) at (6.6,-4.5) {Intel NUC};
+\node[b] (enc)  at (9.6,-4.5)  {4 encoders\\Omron};
+\node[b, fill=red!10] (paro) at (12.8,-4.5) {Paro de\\emergencia};
+\node[b] (imu)  at (0,-6.0)    {IMU MPU6500};
+% conexiones verticales
+\draw[flecha] (rc) -- (mot);
+\draw[flecha] (f1) -- (div); \draw[flecha] (div) -- node[l, right]{ADC, PTA13} (mcu);
+\draw[flecha] (f5) -- (conv); \draw[flecha] (conv) -- (nuc.north -| conv);
+\draw[flecha] (f2) -- (red); \draw[flecha] (red) -- (enc);
+\draw[flecha] (farm) -- (arm);
+% NUC <-> tarjeta
+\draw[flecha, {Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (nuc.west) -- (mcu.east);
+% encoders -> tarjeta (U interior)
+\draw[flecha] (9.6,-4.9) -- (9.6,-5.6) -- node[l, above, pos=0.5]{encoders (A/B)} (3.6,-5.6) -- (3.6,-4.9);
+% paro NC -> tarjeta (U exterior)
+\draw[flecha] (paro.south) -- (12.8,-6.2) -- node[l, below, pos=0.5]{contacto NC $\rightarrow$ PTE23 (J5 pin 9), antirrebote 20~ms} (2.6,-6.2) -- (2.6,-4.9);
+% paro NA -> RoboClaw S3 (por arriba)
+\draw[flecha] (paro.east) -- (14.3,-4.5) -- (14.3,0.8) -- node[l, above, pos=0.5]{contacto NA $\rightarrow$ entrada S3 de las RoboClaw (paro por hardware)} (-1.8,0.8) -- (-1.8,-1.5) -- (-1.07,-1.5);
+% UART tarjeta -> RoboClaw
+\draw[flecha] (mcu.west) -- node[l, above, pos=0.3]{UART} (-1.4,-4.5) -- (-1.4,-1.85) -- (-1.07,-1.85);
+% tarjeta -> IMU
+\draw[flecha] (2.1,-4.9) -- (2.1,-6.0) -- node[l, above]{I$^2$C, 3.3~V} (imu.east);
+\end{tikzpicture}}
+\caption{Alimentaci\'on, se\~nales y paro de emergencia de la base. La flecha doble entre el NUC y la tarjeta es el cable USB (alimentaci\'on y consola) y el enlace Ethernet 192.168.50.0/24 (MQTT). Todas las tierras son comunes.}
 \label{fig:elec}
-\end{figure}
+\end{figure*}
 
 La comunicaci\'on entre el NUC y la S32K344 va por Ethernet en la red 192.168.50.0/24. El NUC (192.168.50.122) corre el broker Mosquitto y la tarjeta (192.168.50.200) es un cliente MQTT sobre lwIP. El brazo se conecta al NUC por USB (P\&E Multilink), igual que la c\'amara y el LiDAR. La c\'amara va directa al NUC, porque a trav\'es de un concentrador USB se desconectaba.
 
@@ -175,53 +203,69 @@ El software est\'a en dos \emph{workspaces} de ROS~2 Jazzy \cite{ros2}. \texttt{
 
 \begin{figure*}[!t]
 \centering
-\begin{tikzpicture}[node distance=4mm and 6mm]
-% Firmware base
-\node[caja] (enc) {Encoders\\Omron};
-\node[caja, below=of enc] (imu) {IMU\\MPU6500};
-\node[caja, below=of imu] (st) {Paro y\\bater\'ia};
-\node[caja, below=of st] (mot) {RoboClaw\\motores};
-\node[grupo, fit=(enc)(imu)(st)(mot), label={[font=\scriptsize]above:S32K344 (MQTT)}] (fw) {};
-% Puentes
-\node[caja, right=12mm of enc] (eb) {encoder\_bridge\\wheel\_monitor};
-\node[caja, right=12mm of imu] (ib) {imu\_bridge};
-\node[caja, right=12mm of st] (sb) {status\_bridge};
-\node[caja, right=12mm of mot] (cvb) {cmd\_vel\_bridge};
-% Estimacion
-\node[caja, right=of eb] (odo) {mecanum\_odometry};
-\node[caja, right=of ib] (ekf) {EKF\\(30 Hz)};
-\node[caja, right=of sb] (sup) {localization\\supervisor};
-\node[caja, right=of cvb] (gate) {motion\_safety\_gate};
-% Navegacion
-\node[caja, right=of odo] (lidar) {RPLidar $\rightarrow$\\filtro\_cuerpo};
-\node[caja, right=of ekf] (amcl) {AMCL};
-\node[caja, right=of sup] (nav) {Nav2\\NavFn + MPPI};
-\node[caja, right=of gate] (aj) {ajuste\_mesa};
-% Rutina y vision
-\node[caja, right=10mm of amcl, minimum height=10mm, fill=yellow!15] (rut) {\textbf{rutina}\\(m\'aquina de estados)};
-\node[caja, above=of rut] (tri) {triangulation\_node};
-\node[caja, above=of tri] (cam) {camera\_node\\1280$\times$720};
-\node[caja, below=of rut] (br) {brazo\_nxp};
-\node[caja, below=of br] (s312) {S32K312\\(brazo)};
-\node[caja, right=8mm of rut] (opx) {optix\_bridge};
-\node[caja, right=8mm of opx] (hmi) {Optix\\HMI};
-% Flechas
-\draw[flecha] (enc) -- node[above,font=\tiny]{MQTT} (eb);
-\draw[flecha] (imu) -- (ib); \draw[flecha] (st) -- (sb);
-\draw[flecha] (cvb) -- node[above,font=\tiny]{MQTT} (mot);
-\draw[flecha] (eb) -- (odo); \draw[flecha] (odo) -- (ekf); \draw[flecha] (ib) -- (ekf);
-\draw[flecha] (ekf) -- (sup); \draw[flecha] (sup) -- (gate); \draw[flecha] (sb) -- (gate);
-\draw[flecha] (gate) -- (cvb);
-\draw[flecha] (lidar) -- (amcl); \draw[flecha] (amcl) -- (nav); \draw[flecha] (ekf) -- (amcl);
-\draw[flecha] (nav) -- node[right,font=\tiny]{/cmd\_vel\_nav} (gate.north east);
-\draw[flecha] (aj) -- (gate);
-\draw[flecha] (cam) -- (tri); \draw[flecha] (tri) -- node[right,font=\tiny]{JSON} (rut);
-\draw[flecha] (rut) -- node[above,font=\tiny,sloped]{acci\'on} (nav);
-\draw[flecha] (rut) |- (aj);
-\draw[flecha] (rut) -- (br); \draw[flecha] (br) -- node[right,font=\tiny]{USB, \$cmd*HH} (s312);
-\draw[flecha] (rut) -- (opx); \draw[flecha] (opx) -- node[above,font=\tiny]{MQTT} (hmi);
-\end{tikzpicture}
-\caption{Flujo de datos de Tlaloc. Toda orden de movimiento de la base pasa por \texttt{motion\_safety\_gate} antes de llegar a los motores.}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[n/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, text width=22mm, minimum height=8mm, inner sep=2pt, fill=white},
+                    l/.style={font=\tiny, fill=white, inner sep=1pt}]
+% firmware de la base
+\node[n] (enc) at (0,0)    {Encoders Omron};
+\node[n] (imu) at (0,-1.2) {IMU MPU6500};
+\node[n] (st)  at (0,-2.4) {Paro y bater\'ia};
+\node[n] (mot) at (0,-3.6) {RoboClaw y motores};
+\node[grupo, fit=(enc)(mot), label={[font=\scriptsize]above:S32K344 (firmware de la base)}] {};
+% puentes
+\node[n] (eb)  at (3.4,0)    {encoder\_bridge\\wheel\_monitor};
+\node[n] (ib)  at (3.4,-1.2) {imu\_bridge};
+\node[n] (sb)  at (3.4,-2.4) {status\_bridge};
+\node[n] (cvb) at (3.4,-3.6) {cmd\_vel\_bridge};
+% estimacion y compuerta
+\node[n] (odo) at (6.8,0)    {mecanum\_odometry};
+\node[n] (ekf) at (6.8,-1.2) {EKF (30~Hz)};
+\node[n] (sup) at (6.8,-2.4) {localization\_\\supervisor};
+\node[n, fill=green!10] (gate) at (6.8,-3.6) {motion\_safety\_gate};
+% navegacion
+\node[n] (lid) at (10.2,0)    {RPLidar A1 +\\filtro\_cuerpo};
+\node[n] (amcl) at (10.2,-1.2) {AMCL};
+\node[n] (nav) at (10.2,-2.4) {Nav2\\(NavFn + MPPI)};
+\node[n] (aj)  at (10.2,-3.6) {ajuste\_mesa\\(usa \texttt{/scan})};
+% vision y rutina
+\node[n] (cam) at (13.6,0)    {camera\_node\\1280$\times$720};
+\node[n] (tri) at (13.6,-1.2) {triangulation\_node};
+\node[n, fill=yellow!20] (rut) at (13.6,-2.4) {\textbf{rutina}\\(m\'aquina de estados)};
+% brazo y celda
+\node[n] (hmi) at (17.0,-1.2) {FactoryTalk Optix\\(HMI de la celda)};
+\node[n] (opx) at (17.0,-2.4) {optix\_bridge};
+\node[n] (br)  at (17.0,-3.6) {brazo\_nxp};
+\node[n, fill=blue!8] (s312) at (17.0,-4.8) {S32K312 (brazo)};
+% firmware <-> puentes
+\draw[flecha] (enc) -- node[l, above]{MQTT} (eb);
+\draw[flecha] (imu) -- node[l, above]{MQTT} (ib);
+\draw[flecha] (st)  -- node[l, above]{MQTT} (sb);
+\draw[flecha] (cvb) -- node[l, above]{MQTT} (mot);
+% estimacion
+\draw[flecha] (eb) -- (odo); \draw[flecha] (odo) -- (ekf);
+\draw[flecha] (ib) -- (ekf); \draw[flecha] (ekf) -- (sup);
+\draw[flecha] (sup) -- node[l, right]{pose v\'alida} (gate);
+\draw[flecha] (sb.east) -- (5.1,-2.4) -- (5.1,-3.45) -- (5.6,-3.45);
+\node[l, left] at (5.1,-2.95) {paro};
+\draw[flecha] (5.6,-3.75) -- (4.6,-3.75);
+% navegacion
+\draw[flecha] (ekf) -- node[l, above]{odom} (amcl);
+\draw[flecha] (lid) -- node[l, right]{/scan} (amcl);
+\draw[flecha] (amcl) -- (nav);
+\draw[flecha] (nav.west) -- (8.4,-2.4) -- (8.4,-3.45) -- (8.0,-3.45);
+\draw[flecha] (9.0,-3.75) -- (8.0,-3.75);
+\node[l] at (8.5,-4.2) {/cmd\_vel\_nav};
+% vision y rutina
+\draw[flecha] (cam) -- (tri);
+\draw[flecha] (tri) -- node[l, right]{JSON} (rut);
+\draw[flecha] (rut) -- node[l, above]{acci\'on} (nav);
+\draw[flecha] (12.9,-2.8) -- (12.9,-3.6) -- node[l, above]{servicio} (11.4,-3.6);
+\draw[flecha] (rut) -- (opx);
+\draw[flecha] (opx) -- node[l, right]{MQTT \texttt{amr/*}} (hmi);
+\draw[flecha] (14.3,-2.8) -- (14.3,-3.6) -- (br.west);
+\draw[flecha] (br) -- node[l, right]{USB, \texttt{\$cmd*HH}} (s312);
+\end{tikzpicture}}
+\caption{Flujo de datos de Tlaloc. Nav2, el acoplamiento (\texttt{ajuste\_mesa}) y el centrado lateral de la rutina publican en \texttt{/cmd\_vel\_nav}; toda orden de movimiento de la base pasa por \texttt{motion\_safety\_gate}, que la reenv\'ia como \texttt{/tlaloc/cmd\_vel\_safe} a \texttt{cmd\_vel\_bridge}.}
 \label{fig:arq}
 \end{figure*}
 
