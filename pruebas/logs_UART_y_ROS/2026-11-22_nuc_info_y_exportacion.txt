@@ -1,0 +1,80 @@
+ciberfisicos1@ciberfisicos1-NUC:~$ cd ~
+{ echo "== SO"; lsb_release -a; uname -r
+  echo "== ROS"; printenv ROS_DISTRO
+  dpkg -l | grep -E 'ros-[a-z]+-(nav2|slam-toolbox|robot-localization|navigation2)' | awk '{print $2, $3}'
+  echo "== Mosquitto"; mosquitto -h | head -1
+  echo "== Red"; ip -br addr
+  echo "== Servicios"; systemctl list-units --type=service --state=running | grep -iE 'ros|mqtt|mosquitto|tlaloc|bridge'
+} > ~/nuc_info.txt 2>&1
+cat ~/nuc_info.txt
+== SO
+Distributor ID: Ubuntu
+Description:    Ubuntu 24.04.5 LTS
+Release:        24.04
+Codename:       noble
+7.0.0-38-generic
+== ROS
+jazzy
+ros-jazzy-nav2-amcl 1.3.13-1noble.20260921.024928
+ros-jazzy-nav2-behavior-tree 1.3.13-1noble.20260921.024958
+ros-jazzy-nav2-behaviors 1.3.13-1noble.20260921.031747
+ros-jazzy-nav2-bringup 1.3.13-1noble.20261006.042503
+ros-jazzy-nav2-bt-navigator 1.3.13-1noble.20260921.031756
+ros-jazzy-nav2-collision-monitor 1.3.13-1noble.20260921.030324
+ros-jazzy-nav2-common 1.3.13-1noble.20260920.234759
+ros-jazzy-nav2-constrained-smoother 1.3.13-1noble.20260921.031757
+ros-jazzy-nav2-controller 1.3.13-1noble.20260921.031754
+ros-jazzy-nav2-core 1.3.13-1noble.20260921.031435
+ros-jazzy-nav2-costmap-2d 1.3.13-1noble.20260921.024946
+ros-jazzy-nav2-dwb-controller 1.3.13-1noble.20260921.033150
+ros-jazzy-nav2-graceful-controller 1.3.13-1noble.20260921.031753
+ros-jazzy-nav2-lifecycle-manager 1.3.13-1noble.20260921.025008
+ros-jazzy-nav2-map-server 1.3.13-1noble.20260921.024942
+ros-jazzy-nav2-minimal-tb3-sim 1.0.1-1noble.20261006.041307
+ros-jazzy-nav2-minimal-tb4-description 1.0.1-1noble.20260915.195305
+ros-jazzy-nav2-minimal-tb4-sim 1.0.1-1noble.20261006.041301
+ros-jazzy-nav2-mppi-controller 1.3.13-1noble.20260921.031754
+ros-jazzy-nav2-msgs 1.3.13-1noble.20260921.023049
+ros-jazzy-nav2-navfn-planner 1.3.13-1noble.20260921.031752
+ros-jazzy-nav2-planner 1.3.13-1noble.20260921.031801
+ros-jazzy-nav2-regulated-pure-pursuit-controller 1.3.13-1noble.20260921.031808
+ros-jazzy-nav2-rotation-shim-controller 1.3.13-1noble.20260921.032338
+ros-jazzy-nav2-route 1.3.13-1noble.20260921.031810
+ros-jazzy-nav2-rviz-plugins 1.3.13-1noble.20260921.032725
+ros-jazzy-nav2-simple-commander 1.3.13-1noble.20260921.030016
+ros-jazzy-nav2-smac-planner 1.3.13-1noble.20260921.031850
+ros-jazzy-nav2-smoother 1.3.13-1noble.20260921.031906
+ros-jazzy-nav2-theta-star-planner 1.3.13-1noble.20260921.031959
+ros-jazzy-nav2-util 1.3.13-1noble.20260921.024419
+ros-jazzy-nav2-velocity-smoother 1.3.13-1noble.20260921.024954
+ros-jazzy-nav2-voxel-grid 1.3.13-1noble.20260921.023047
+ros-jazzy-nav2-waypoint-follower 1.3.13-1noble.20260921.031750
+ros-jazzy-navigation2 1.3.13-1noble.20260921.033624
+ros-jazzy-robot-localization 3.8.3-1noble.20260915.182602
+ros-jazzy-slam-toolbox 2.8.5-1noble.20260915.204151
+== Mosquitto
+mosquitto version 2.0.18
+== Red
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+eno1             DOWN
+wlp58s0          UP             10.43.94.69/21 fe80::164b:8671:51a0:7a4f/64
+docker0          DOWN           172.17.0.1/16
+== Servicios
+ciberfisicos1@ciberfisicos1-NUC:~$ find ~ -maxdepth 3 -name package.xml -not -path '*/install/*' -not -path '*/build/*' -not -path '*/.*'
+/home/ciberfisicos1/tlaloc_bringup_respaldo_v3/package.xml
+/home/ciberfisicos1/respaldo_ros/tlaloc_odometry/package.xml
+/home/ciberfisicos1/respaldo_ros/tlaloc_bringup/package.xml
+/home/ciberfisicos1/tlaloc_mqtt_bridge_respaldo/package.xml
+ciberfisicos1@ciberfisicos1-NUC:~$ mkdir -p ~/export_nuc/mosquitto
+cp ~/nuc_info.txt ~/export_nuc/
+cp -r /etc/mosquitto/mosquitto.conf /etc/mosquitto/conf.d ~/export_nuc/mosquitto/ 2>/dev/null
+for ws in $(find ~ -maxdepth 2 -type d -name src -not -path '*/.*' -not -path '*/export_nuc/*'); do
+  cp -r "$(dirname "$ws")" ~/export_nuc/ 2>/dev/null
+done
+tar --exclude='*/build' --exclude='*/install' --exclude='*/log' --exclude='.git' \
+    --exclude='*.db3' --exclude='*.bag' --exclude='*.mcap' --exclude='*.mp4' \
+    --exclude='*.key' --exclude='passwd' \
+    -czf ~/nuc_export.tar.gz -C ~ export_nuc
+du -sh ~/nuc_export.tar.gz
+21M     /home/ciberfisicos1/nuc_export.tar.gz
+ciberfisicos1@ciberfisicos1-NUC:~$

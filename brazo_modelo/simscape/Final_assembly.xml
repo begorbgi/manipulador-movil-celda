@@ -1,0 +1,712 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<SimscapeMultibodyImportXML version="2.0" xmlns="urn:mathworks:SimscapeMultibody:import" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<Created by="" on="11/16/26||13:25:42" using="Simscape Multibody Link Version 7.4" from="SolidWorks 34.3.2"/>
+<ModelUnits mass="kilogram" length="millimeter"/>
+<DataUnits mass="kilogram" length="meter"/>
+<RootAssembly name="Final_assembly" uid="Final_assembly" version="703">
+<AssemblyFile name="Final_assembly.SLDASM" type="SolidWorks Assembly"/>
+<InstanceTree>
+<Instance name="SubEnsamble3-1" uid="SubEnsamble3-1" entityUid="SubEnsamble3" rigid="true">
+<Transform>
+<Rotation>-0.47439141499181758 -0.87892981467430153 0.049347403768172378 -0.10346427676430703 -8.3664657548185679e-15 -0.99463317028623111 0.8742127480285905 -0.47695113049095289 -0.090937837601859056</Rotation>
+<Translation>0.17774813299155881 0.46126292380162937 -0.25470247541700403</Translation>
+</Transform>
+<Instance name="Conector_tubo_motor-1" uid="Conector_tubo_motor-1" grounded="true" entityUid="Conector_tubo_motor*:*Default">
+<Transform>
+<Rotation>1 0 0 0 1 0 0 0 1</Rotation>
+<Translation>0 0 0</Translation>
+</Transform>
+</Instance>
+<Instance name="Tubo_B-1" uid="Tubo_B-1" entityUid="Tubo_B*:*Eslabon_2">
+<Transform>
+<Rotation>0 0 -0.99999999999999989 1 0 0 0 -0.99999999999999989 0</Rotation>
+<Translation>0.31999725942163693 0.034747499999999931 0</Translation>
+</Transform>
+</Instance>
+<Instance name="Cople_M_C_3-1" uid="Cople_M_C_3-1" entityUid="Cople_M_C_3*:*Default">
+<Transform>
+<Rotation>-4.9960036108132044e-16 -1.8318679906315083e-15 -0.99999999999999978 -1 8.2225892761300656e-15 5.5511151231257827e-16 8.2087114883222512e-15 0.99999999999999989 -1.8179902028236938e-15</Rotation>
+<Translation>0.37999755885349212 0.01899750000000042 0</Translation>
+</Transform>
+</Instance>
+<Instance name="8108-48______-1" uid="8108-48______-1" entityUid="8108-48______" rigid="true">
+<Transform>
+<Rotation>-4.9960036108132044e-16 -3.1502578323738817e-15 -1 -1 8.3821838359199319e-15 4.9960036108132044e-16 8.3752449420160247e-15 0.99999999999999989 -3.1641356201816961e-15</Rotation>
+<Translation>0.37999755884969666 0.0021777162874626679 3.1694091795486656e-12</Translation>
+</Transform>
+<Instance name="8108-48______.STEP-1" uid="8108-48______.STEP-1" grounded="true" entityUid="8108-48______.STEP" rigid="true">
+<Transform>
+<Rotation>1 0 0 0 1 0 0 0 1</Rotation>
+<Translation>0 0 0</Translation>
+</Transform>
+<Instance name="V5______.stp.STEP-1" uid="V5______.stp.STEP-1" grounded="true" entityUid="V5______.stp.STEP*:*Default">
+<Transform>
+<Rotation>1 0 0 0 0.002670361478409003 -0.99999643457843101 0 0.99999643457843101 0.0026703614784090168</Rotation>
+<Translation>-1.0148138640301005 -0.0033512791733590341 -1.2549863573644899</Translation>
+</Transform>
+</Instance>
+<Instance name="8108-48______1.stp.STEP-1" uid="8108-48______1.stp.STEP-1" grounded="true" entityUid="8108-48______1.stp.STEP*:*Default">
+<Transform>
+<Rotation>1 0 0 0 1 0 0 0 1</Rotation>
+<Translation>0 0 0</Translation>
+</Transform>
+</Instance>
+</Instance>
+</Instance>
+<Instance name="Tapa_Cople_M_C_2-1" uid="Tapa_Cople_M_C_2-1" entityUid="Tapa_Cople_M_C_2*:*Default">
+<Transform>
+<Rotation>-0.92285433539260964 7.2164496600635175e-16 -0.38514916025750923 3.7747582837255322e-15 1 -7.3552275381416621e-15 0.38514916025750928 -8.2711615334574162e-15 -0.92285433539260964</Rotation>
+<Translation>0.37999755884969566 0.065497500000000264 3.1689095791875843e-12</Translation>
+</Transform>
+</Instance>
+</Instance>
+<Instance name="SubEnsamble0-2" uid="SubEnsamble0-2" grounded="true" entityUid="SubEnsamble0" rigid="true">
+<Transform>
+<Rotation>1 0 0 0 1 0 0 0 1</Rotation>
+<Translation>0 0 0</Translation>
+</Transform>
+<Instance name="8108-48______-1" uid="8108-48______-1" entityUid="8108-48______" rigid="true">
+<Transform>
+<Rotation>-2.4679738269500268e-16 0 1 1 -3.9785810406390853e-15 2.4679738269500263e-16 3.9785810406390861e-15 1 0</Rotation>
+<Translation>0 -0.0056802162874678153 0</Translation>
+</Transform>
+<Instance name="8108-48______.STEP-1" uid="8108-48______.STEP-1" grounded="true" entityUid="8108-48______.STEP" rigid="true">
+<Transform>
+<Rotation>1 0 0 0 1 0 0 0 1</Rotation>
+<Translation>0 0 0</Translation>
+</Transform>
+<Instance name="V5______.stp.STEP-1" uid="V5______.stp.STEP-1" grounded="true" entityUid="V5______.stp.STEP*:*Default">
+<Transform>
+<Rotation>1 0 0 0 0.0026703614784089999 -0.99999643457843101 0 0.99999643457843101 0.0026703614784089999</Rotation>
+<Translation>-1.0148138640301001 -0.0033512791733589999 -1.2549863573644899</Translation>
+</Transform>
+</Instance>
+<Instance name="8108-48______1.stp.STEP-1" uid="8108-48______1.stp.STEP-1" grounded="true" entityUid="8108-48______1.stp.STEP*:*Default">
+<Transform>
+<Rotation>1 0 0 0 1 0 0 0 1</Rotation>
+<Translation>0 0 0</Translation>
+</Transform>
+</Instance>
+</Instance>
+</Instance>
+<Instance name="Base_motor-1" uid="Base_motor-1" grounded="true" entityUid="Base_motor*:*Default">
+<Transform>
+<Rotation>1 0 0 0 1 0 0 0 1</Rotation>
+<Translation>0 0 0</Translation>
+</Transform>
+</Instance>
+</Instance>
+<Instance name="SubEnsamble1-1" uid="SubEnsamble1-1" entityUid="SubEnsamble1" rigid="true">
+<Transform>
+<Rotation>-0.476951130490951 0 -0.87892981467430276 0 1 0 0.87892981467430276 0 -0.476951130490951</Rotation>
+<Translation>0.00022465149928288625 0.00049913718957980344 -0.00090766476378021006</Translation>
+</Transform>
+<Instance name="SHF14-1" uid="SHF14-1" grounded="true" entityUid="SHF14*:*Default">
+<Transform>
+<Rotation>-0.0026703614846965138 0 -0.99999643457841436 0 1 0 0.99999643457841436 0 -0.0026703614846965138</Rotation>
+<Translation>0.00090492140916519808 0.0129508628104202 -0.0002354588345607637</Translation>
+</Transform>
+</Instance>
+<Instance name="Cople_M_C_1-1" uid="Cople_M_C_1-1" entityUid="Cople_M_C_1*:*Default">
+<Transform>
+<Rotation>7.2164496600635175e-16 2.8677350432807972e-16 1 8.123583107013967e-15 1 -2.8677350432808657e-16 -1 8.123583107013967e-15 7.2164496600635175e-16</Rotation>
+<Translation>0.0009049214091661937 0.17944999999999067 -0.88157391729989465</Translation>
+</Transform>
+</Instance>
+<Instance name="8108-48______-1" uid="8108-48______-1" entityUid="8108-48______" rigid="true">
+<Transform>
+<Rotation>7.2164496600635175e-16 2.3941587949270438e-10 1 8.382464513841845e-15 1 -2.3941587949270433e-10 -1 8.3824645140182028e-15 7.2164496600635175e-16</Rotation>
+<Translation>0.00090492141266911735 0.17945000000327982 -0.032805242547093154</Translation>
+</Transform>
+<Instance name="8108-48______.STEP-1" uid="8108-48______.STEP-1" grounded="true" entityUid="8108-48______.STEP" rigid="true">
+<Transform>
+<Rotation>1 0 0 0 1 0 0 0 1</Rotation>
+<Translation>0 0 0</Translation>
+</Transform>
+<Instance name="V5______.stp.STEP-1" uid="V5______.stp.STEP-1" grounded="true" entityUid="V5______.stp.STEP*:*Default">
+<Transform>
+<Rotation>0.99999999999999989 0 0 0 0.0026703614784090008 -0.99999643457843101 0 0.99999643457843113 0.0026703614784090004</Rotation>
+<Translation>-1.0148138640300999 -0.0033512791733590064 -1.2549863573644897</Translation>
+</Transform>
+</Instance>
+<Instance name="8108-48______1.stp.STEP-1" uid="8108-48______1.stp.STEP-1" grounded="true" entityUid="8108-48______1.stp.STEP*:*Default">
+<Transform>
+<Rotation>1 0 0 0 1 0 0 0 1</Rotation>
+<Translation>0 0 0</Translation>
+</Transform>
+</Instance>
+</Instance>
+</Instance>
+<Instance name="Cople_M_C_1.12-1" uid="Cople_M_C_1.12-1" grounded="true" entityUid="Cople_M_C_1.12*:*Default">
+<Transform>
+<Rotation>2.2204460492503121e-16 0 1 8.2766887792330349e-15 1 0 -1 8.2766887792330349e-15 2.2204460492503121e-16</Rotation>
+<Translation>0.00090492140916518756 0.17944999999999636 -0.015985458834560672</Translation>
+</Transform>
+</Instance>
+<Instance name="Tapa_Cople_M_C_2-1" uid="Tapa_Cople_M_C_2-1" entityUid="Tapa_Cople_M_C_2*:*Default">
+<Transform>
+<Rotation>0.92285433548294893 -1.1245579174089622e-15 0.38514916004104804 0.38514916004104804 1.0022721434932326e-16 -0.92285433548294893 9.9920072216264069e-16 1 5.2561765660322379e-16</Rotation>
+<Translation>0.00090492141275537821 0.17945000000307387 0.030514541165439203</Translation>
+</Transform>
+</Instance>
+</Instance>
+<Instance name="SubEnsamble2-1" uid="SubEnsamble2-1" entityUid="SubEnsamble2" rigid="true">
+<Transform>
+<Rotation>0.42995583918064934 0.8789298146743002 0.20644698406870476 0.4328472475915594 1.5146521190056994e-14 -0.90146728185354086 -0.79232647097448095 0.47695113049095561 -0.38044235110792368</Rotation>
+<Translation>0.035816389946164269 0.17994913719273981 0.019435758570835175</Translation>
+</Transform>
+<Instance name="Tubo_B-1" uid="Tubo_B-1" entityUid="Tubo_B*:*Eslabon_1">
+<Transform>
+<Rotation>1.6653345369377348e-16 0 -0.99999999999999978 -1 0 0 0 0.99999999999999989 0</Rotation>
+<Translation>0.39999725942163677 0.034747500000000001 0</Translation>
+</Transform>
+</Instance>
+<Instance name="Cople_M_C_4-2" uid="Cople_M_C_4-2" entityUid="Cople_M_C_4*:*Default">
+<Transform>
+<Rotation>1.6653345369377348e-16 -3.3306690738754696e-16 1 -1.0000000000000002 8.3266726846886741e-15 -1.1102230246251565e-16 -8.2711615334574162e-15 -1 -2.7755575615628914e-16</Rotation>
+<Translation>0.39999725942163677 0.018997499999999778 -0.11999999999683109</Translation>
+</Transform>
+</Instance>
+<Instance name="Conector_tubo_motor-2" uid="Conector_tubo_motor-2" grounded="true" entityUid="Conector_tubo_motor*:*Default">
+<Transform>
+<Rotation>1 0 0 0 1 0 0 0 1</Rotation>
+<Translation>0 0 0</Translation>
+</Transform>
+</Instance>
+<Instance name="8108-48______-1" uid="8108-48______-1" entityUid="8108-48______" rigid="true">
+<Transform>
+<Rotation>0 7.1612771268547704e-11 1 -1 8.5764728652293343e-15 0 -8.5209617139980764e-15 -1 7.1612826779698935e-11</Rotation>
+<Translation>0.3999972594273794 0.0021777162874620365 -0.11999999998393662</Translation>
+</Transform>
+<Instance name="8108-48______.STEP-1" uid="8108-48______.STEP-1" grounded="true" entityUid="8108-48______.STEP" rigid="true">
+<Transform>
+<Rotation>1 0 0 0 1 0 0 0 1</Rotation>
+<Translation>0 0 0</Translation>
+</Transform>
+<Instance name="V5______.stp.STEP-1" uid="V5______.stp.STEP-1" grounded="true" entityUid="V5______.stp.STEP*:*Default">
+<Transform>
+<Rotation>1 0 0 0 0.0026703614784089886 -0.99999643457843113 0 0.99999643457843113 0.0026703614784089886</Rotation>
+<Translation>-1.0148138640300999 -0.0033512791733588676 -1.2549863573644899</Translation>
+</Transform>
+</Instance>
+<Instance name="8108-48______1.stp.STEP-1" uid="8108-48______1.stp.STEP-1" grounded="true" entityUid="8108-48______1.stp.STEP*:*Default">
+<Transform>
+<Rotation>1 0 0 0 1 0 0 0 1</Rotation>
+<Translation>0 0 0</Translation>
+</Transform>
+</Instance>
+</Instance>
+</Instance>
+<Instance name="Tapa_Cople_M_C_2-1" uid="Tapa_Cople_M_C_2-1" entityUid="Tapa_Cople_M_C_2*:*Default">
+<Transform>
+<Rotation>0.92285433553837304 2.6638635720820399e-16 0.38514915990824644 2.8310687127941488e-15 1 -7.4751568813059272e-15 -0.38514915990824644 7.9888646731178656e-15 0.92285433553837304</Rotation>
+<Translation>0.39999725942543191 0.065497499999999764 -0.12000000000000127</Translation>
+</Transform>
+</Instance>
+</Instance>
+<Instance name="SubEnsamble4-1" uid="SubEnsamble4-1" entityUid="SubEnsamble4" rigid="true">
+<Transform>
+<Rotation>0.077356627335499487 0.87892981467430198 0.47063609411505403 0.98675957352402321 9.6077659716975461e-15 -0.16218983956675045 -0.14255348563246328 0.47695113049095222 -0.86729240908556204</Rotation>
+<Translation>0.0027563295681552183 0.42194675119989322 0.080359133909617603</Translation>
+</Transform>
+<Instance name="Conector_tubo_motor-1" uid="Conector_tubo_motor-1" grounded="true" entityUid="Conector_tubo_motor*:*Default">
+<Transform>
+<Rotation>1 0 0 0 1 0 0 0 1</Rotation>
+<Translation>0 0 0</Translation>
+</Transform>
+</Instance>
+<Instance name="Tubo_B-1" uid="Tubo_B-1" entityUid="Tubo_B*:*Eslabon_3">
+<Transform>
+<Rotation>0 0 -1 1 0 0 0 -1 0</Rotation>
+<Translation>0.11999725942163691 0.034747500000000001 0</Translation>
+</Transform>
+</Instance>
+</Instance>
+</InstanceTree>
+<Constraints>
+<Concentric name="Concentric1">
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>Final_assembly</Uid>
+</InstancePath>
+<Position>1.0897032181557103e-16 -0.0113197837125376 0</Position>
+<Axis>-1.4335602721122891e-14 1 6.7709444960202775e-15</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>Final_assembly</Uid>
+</InstancePath>
+<Position>-3.6082248300454554e-16 -0.028319783712548827 2.2551405187494138e-16</Position>
+<Axis>0 1 0</Axis>
+</ConstraintGeometry>
+</Concentric>
+<Concentric name="Concentric2">
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>Final_assembly</Uid>
+</InstancePath>
+<Position>-0.034221231238825485 -0.020819783712538457 0.014067954097836054</Position>
+<Axis>-1.8939951016009543e-14 1 6.8001823954152441e-15</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>Final_assembly</Uid>
+</InstancePath>
+<Position>-0.034221231238825617 0.0056802162874624099 0.014067954097836791</Position>
+<Axis>0 -1 8.4989505380717412e-15</Axis>
+</ConstraintGeometry>
+</Concentric>
+<Concentric name="Concentric3">
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>Final_assembly</Uid>
+</InstancePath>
+<Position>0.034221231238825714 -0.020819783712536948 -0.014067954097836345</Position>
+<Axis>-1.8939951016009543e-14 1 6.8001823954152441e-15</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="circle">
+<InstancePath>
+<Uid>Final_assembly</Uid>
+</InstancePath>
+<Position>0.034221231238825339 0.005680216287462167 -0.014067954097836118</Position>
+<Axis>0 1 -8.4989505380717396e-15</Axis>
+</ConstraintGeometry>
+</Concentric>
+<Coincident name="Coincident1">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>Final_assembly</Uid>
+</InstancePath>
+<Position>0.025999907299038977 -0.016819783712537232 6.9429398603969156e-05</Position>
+<Axis>-1.8681069609225431e-14 1 6.8001823954152449e-15</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>Final_assembly</Uid>
+</InstancePath>
+<Position>-3.6082248300454554e-16 -0.016819783712537707 2.2551405187494138e-16</Position>
+<Axis>0 -1 8.4989505380717396e-15</Axis>
+</ConstraintGeometry>
+</Coincident>
+<Concentric name="Concentric5">
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>SubEnsamble1-1</Uid>
+<Uid>Cople_M_C_1-1</Uid>
+</InstancePath>
+<Position>-0.87708845846533334 3.1761537844232635e-12 3.795418840324416e-12</Position>
+<Axis>1.0000000000000002 -8.2066255926960321e-15 2.2204460492503131e-16</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>SubEnsamble2-1</Uid>
+<Uid>Conector_tubo_motor-2</Uid>
+</InstancePath>
+<Position>0 -0.0030000000000000027 0</Position>
+<Axis>-1.1102230246251565e-16 1.0000000000000002 0</Axis>
+</ConstraintGeometry>
+</Concentric>
+<Coincident name="Coincident3">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>SubEnsamble1-1</Uid>
+<Uid>8108-48______-1</Uid>
+<Uid>8108-48______.STEP-1</Uid>
+<Uid>8108-48______1.stp.STEP-1</Uid>
+</InstancePath>
+<Position>0.0051802162874625968 0.007998734800988172 -0.00014227481422087775</Position>
+<Axis>1.0000000000000002 0 2.2204460492503131e-16</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>SubEnsamble2-1</Uid>
+<Uid>Conector_tubo_motor-2</Uid>
+</InstancePath>
+<Position>0 -0.0030000000000000027 0</Position>
+<Axis>1.1102230246251565e-16 -1.0000000000000002 0</Axis>
+</ConstraintGeometry>
+</Coincident>
+<Concentric name="Concentric6">
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>SubEnsamble2-1</Uid>
+<Uid>Cople_M_C_4-2</Uid>
+</InstancePath>
+<Position>-0.011500000000000038 3.1690206014900468e-12 3.7955194542860227e-12</Position>
+<Axis>1.0000000000000002 0 1.1102230246251565e-16</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>SubEnsamble3-1</Uid>
+<Uid>Conector_tubo_motor-1</Uid>
+</InstancePath>
+<Position>0 -0.0030000000000000027 0</Position>
+<Axis>0 1 0</Axis>
+</ConstraintGeometry>
+</Concentric>
+<Coincident name="Coincident4">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>SubEnsamble2-1</Uid>
+<Uid>8108-48______-1</Uid>
+<Uid>8108-48______.STEP-1</Uid>
+<Uid>8108-48______1.stp.STEP-1</Uid>
+</InstancePath>
+<Position>0.0051802162874626245 0.0079987348009882275 -0.00014227481422079968</Position>
+<Axis>1 0 2.2204460492503131e-16</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>SubEnsamble3-1</Uid>
+<Uid>Conector_tubo_motor-1</Uid>
+</InstancePath>
+<Position>0 -0.0030000000000000027 0</Position>
+<Axis>0 -1 0</Axis>
+</ConstraintGeometry>
+</Coincident>
+<Concentric name="Concentric7">
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>SubEnsamble3-1</Uid>
+<Uid>Cople_M_C_3-1</Uid>
+</InstancePath>
+<Position>-0.0115 3.1689650903388156e-12 3.7955472098616383e-12</Position>
+<Axis>1 0 -1.1102230246251565e-16</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>SubEnsamble4-1</Uid>
+<Uid>Conector_tubo_motor-1</Uid>
+</InstancePath>
+<Position>0 -0.0029999999999999957 0</Position>
+<Axis>0 1 0</Axis>
+</ConstraintGeometry>
+</Concentric>
+<Coincident name="Coincident5">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>SubEnsamble3-1</Uid>
+<Uid>8108-48______-1</Uid>
+<Uid>8108-48______.STEP-1</Uid>
+<Uid>8108-48______1.stp.STEP-1</Uid>
+</InstancePath>
+<Position>0.0051802162874625898 0.007998734800988172 -0.00014227481422088295</Position>
+<Axis>1 0 2.2204460492503131e-16</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>SubEnsamble4-1</Uid>
+<Uid>Conector_tubo_motor-1</Uid>
+</InstancePath>
+<Position>0 -0.0029999999999999957 0</Position>
+<Axis>0 -1 0</Axis>
+</ConstraintGeometry>
+</Coincident>
+<Coincident name="Coincident14">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>Final_assembly</Uid>
+</InstancePath>
+<Position>0.19729976821960235 0.28053067133070342 -0.05622800475702816</Position>
+<Axis>-0.7933623196848314 0 0.60874972665645088</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>Final_assembly</Uid>
+</InstancePath>
+<Position>0.18664695256804031 0.24535738944100821 -0.070111448422650852</Position>
+<Axis>0.7933623196848314 0 -0.60874972665645077</Axis>
+</ConstraintGeometry>
+</Coincident>
+<Concentric name="Concentric14">
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>SubEnsamble1-1</Uid>
+<Uid>SHF14-1</Uid>
+</InstancePath>
+<Position>0 0.04420981938251152 0</Position>
+<Axis>0 1 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>SubEnsamble0-2</Uid>
+<Uid>Base_motor-1</Uid>
+</InstancePath>
+<Position>0 0.0063499999999999997 0</Position>
+<Axis>0 -1 0</Axis>
+</ConstraintGeometry>
+</Concentric>
+<Coincident name="Coincident22">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>SubEnsamble1-1</Uid>
+<Uid>SHF14-1</Uid>
+</InstancePath>
+<Position>0.018000000000000013 -0.0070999999999999995 0</Position>
+<Axis>0 -1 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>SubEnsamble0-2</Uid>
+<Uid>Base_motor-1</Uid>
+</InstancePath>
+<Position>0 0.0063499999999999997 0</Position>
+<Axis>0 1 0</Axis>
+</ConstraintGeometry>
+</Coincident>
+</Constraints>
+</RootAssembly>
+<Assemblies>
+<Assembly name="SubEnsamble3" uid="SubEnsamble3" version="263">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<AssemblyFile name="SubEnsamble3.SLDASM" type="SolidWorks Assembly"/>
+</Assembly>
+<Assembly name="8108-48______" uid="8108-48______" version="117">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<AssemblyFile name="8108-48______.SLDASM" type="SolidWorks Assembly"/>
+</Assembly>
+<Assembly name="8108-48______.STEP" uid="8108-48______.STEP" version="106">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<AssemblyFile name="8108-48______.STEP.SLDASM" type="SolidWorks Assembly"/>
+</Assembly>
+<Assembly name="SubEnsamble0" uid="SubEnsamble0" version="142">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<AssemblyFile name="SubEnsamble0.SLDASM" type="SolidWorks Assembly"/>
+</Assembly>
+<Assembly name="SubEnsamble1" uid="SubEnsamble1" version="236">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<AssemblyFile name="SubEnsamble1.SLDASM" type="SolidWorks Assembly"/>
+</Assembly>
+<Assembly name="SubEnsamble2" uid="SubEnsamble2" version="218">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<AssemblyFile name="SubEnsamble2.SLDASM" type="SolidWorks Assembly"/>
+</Assembly>
+<Assembly name="SubEnsamble4" uid="SubEnsamble4" version="132">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<AssemblyFile name="SubEnsamble4.SLDASM" type="SolidWorks Assembly"/>
+</Assembly>
+</Assemblies>
+<Parts>
+<Part name="8108-48______1.stp.STEP" uid="8108-48______1.stp.STEP*:*Default" version="104">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<PartFile name="8108-48______1.stp.STEP.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.76269994494113935</Mass>
+<CenterOfMass>-0.028279744577581822 0.00016077287592340323 -4.2599466417015504e-07</CenterOfMass>
+<Inertia>0.0006338228726926803 0.00049440389829934824 0.00050177752844175543 1.7460382552725703e-08 -4.1296344148103898e-09 1.5331063280614159e-06</Inertia>
+</MassProperties>
+<GeometryFile name="8108-48______1.stp.STEP_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="0.69803921568627447" g="0.69803921568627447" b="0.69803921568627447" a="1"/>
+<Diffuse r="0.69803921568627447" g="0.69803921568627447" b="0.69803921568627447" a="1"/>
+<Specular r="0.69803921568627447" g="0.69803921568627447" b="0.69803921568627447" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Base_motor" uid="Base_motor*:*Default" version="1967">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<PartFile name="Base_motor.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>1.2717889752715321</Mass>
+<CenterOfMass>-1.1133510565632105e-06 -0.043614975150884021 0.00070552910065368405</CenterOfMass>
+<Inertia>0.0038594873022299338 0.0062196377370169068 0.0036168032650743501 2.403881148635645e-05 -1.3310948018387071e-07 -3.9265187383230751e-08</Inertia>
+</MassProperties>
+<GeometryFile name="Base_motor_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="0.75294117647058822" g="0.75294117647058822" b="0.75294117647058822" a="1"/>
+<Diffuse r="0.75294117647058822" g="0.75294117647058822" b="0.75294117647058822" a="1"/>
+<Specular r="0.37647058823529411" g="0.37647058823529411" b="0.37647058823529411" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Conector_tubo_motor" uid="Conector_tubo_motor*:*Default" version="782">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<PartFile name="Conector_tubo_motor.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.11718375133860094</Mass>
+<CenterOfMass>0.010949767755579149 0.029302962068188523 -1.0529719778160127e-06</CenterOfMass>
+<Inertia>0.00010133500636952873 0.00016469919740993931 0.00015326364717535752 6.6695586347539459e-10 4.0956308292372435e-09 -6.5128681022607536e-06</Inertia>
+</MassProperties>
+<GeometryFile name="Conector_tubo_motor_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="0" g="0" b="0" a="1"/>
+<Diffuse r="0" g="0" b="0" a="1"/>
+<Specular r="0" g="0" b="0" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Cople_M_C_1" uid="Cople_M_C_1*:*Default" version="3559">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<PartFile name="Cople_M_C_1.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.28580387902926985</Mass>
+<CenterOfMass>-0.87768335914642104 -0.052299175274870845 0.022959160745207836</CenterOfMass>
+<Inertia>0.00098439173725577383 0.00051608304688957976 0.0007445662542857988 5.1292061109714311e-05 2.398478284328804e-05 -5.3321224719242882e-05</Inertia>
+</MassProperties>
+<GeometryFile name="Cople_M_C_1_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Cople_M_C_1.12" uid="Cople_M_C_1.12*:*Default" version="3749">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<PartFile name="Cople_M_C_1.12.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.091492294950312913</Mass>
+<CenterOfMass>-0.015750000000443038 -0.14022558554763886 0.0001391443542698061</CenterOfMass>
+<Inertia>8.4587652866368736e-05 0.00011606189889532215 6.0632273877140874e-05 -2.6074788287974837e-07 -2.1107340831944781e-14 -5.6667763045463267e-16</Inertia>
+</MassProperties>
+<GeometryFile name="Cople_M_C_1.12_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Cople_M_C_3" uid="Cople_M_C_3*:*Default" version="3318">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<PartFile name="Cople_M_C_3.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.13904672406600083</Mass>
+<CenterOfMass>-0.0082893457039725088 -0.00016505918826833504 0.026052318009084564</CenterOfMass>
+<Inertia>0.0004107218456016053 0.00034630560276564023 0.00017495390325482067 -5.8814491316169955e-07 2.5876876343322437e-05 -4.7351947720628696e-07</Inertia>
+</MassProperties>
+<GeometryFile name="Cople_M_C_3_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Cople_M_C_4" uid="Cople_M_C_4*:*Default" version="3429">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<PartFile name="Cople_M_C_4.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.37189438369789179</Mass>
+<CenterOfMass>-0.012851232508607428 -0.070342947458535213 0.018281806169313613</CenterOfMass>
+<Inertia>0.0015458188377468784 0.00067860761480344927 0.0012580602295813456 -5.3634315017028042e-05 1.8923198908907152e-05 -7.2471669551518617e-05</Inertia>
+</MassProperties>
+<GeometryFile name="Cople_M_C_4_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="SHF14" uid="SHF14*:*Default" version="185">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<PartFile name="SHF14.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.03824794807965972</Mass>
+<CenterOfMass>0 0.00011032879660279719 0</CenterOfMass>
+<Inertia>1.5395970343759591e-05 2.9598113071754115e-05 1.5498334366654766e-05 0 5.1182011447585512e-08 0</Inertia>
+</MassProperties>
+<GeometryFile name="SHF14_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="0.89411764705882346" g="0.89411764705882346" b="0.89411764705882346" a="1"/>
+<Diffuse r="0.89411764705882346" g="0.89411764705882346" b="0.89411764705882346" a="1"/>
+<Specular r="0.44705882352941173" g="0.44705882352941173" b="0.44705882352941173" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Tapa_Cople_M_C_2" uid="Tapa_Cople_M_C_2*:*Default" version="314">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<PartFile name="Tapa_Cople_M_C_2.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.077355206486909828</Mass>
+<CenterOfMass>0.00045568298924812065 0.0041307275221453485 -0.0011001160527855615</CenterOfMass>
+<Inertia>4.852574310051866e-05 9.714095974670421e-05 5.0618974319922115e-05 7.3974830928301342e-08 -1.0466156097016902e-06 -3.06413782447548e-08</Inertia>
+</MassProperties>
+<GeometryFile name="Tapa_Cople_M_C_2_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="0.89411764705882346" g="0.89411764705882346" b="0.89411764705882346" a="1"/>
+<Diffuse r="0.89411764705882346" g="0.89411764705882346" b="0.89411764705882346" a="1"/>
+<Specular r="0.44705882352941173" g="0.44705882352941173" b="0.44705882352941173" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Tubo_B" uid="Tubo_B*:*Eslabon_1" version="211">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<PartFile name="Tubo_B.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.18655109604642825</Mass>
+<CenterOfMass>0 0 0.19000000000000009</CenterOfMass>
+<Inertia>0.0022759822313577669 0.0022759822313577669 6.2301417864821668e-05 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="Tubo_B_Eslabon_1_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="0.8666666666666667" g="0.90980392156862744" b="1" a="1"/>
+<Diffuse r="0.8666666666666667" g="0.90980392156862744" b="1" a="1"/>
+<Specular r="0.43333333333333335" g="0.45490196078431372" b="0.5" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Tubo_B" uid="Tubo_B*:*Eslabon_2" version="210">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<PartFile name="Tubo_B.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.14727718108928559</Mass>
+<CenterOfMass>0 0 0.15000000000000002</CenterOfMass>
+<Inertia>0.0011291715231162827 0.0011291715231162827 4.9185329893280293e-05 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="Tubo_B_Eslabon_2_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="0.8666666666666667" g="0.90980392156862744" b="1" a="1"/>
+<Diffuse r="0.8666666666666667" g="0.90980392156862744" b="1" a="1"/>
+<Specular r="0.43333333333333335" g="0.45490196078431372" b="0.5" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Tubo_B" uid="Tubo_B*:*Eslabon_3" version="203">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<PartFile name="Tubo_B.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.049092393696428482</Mass>
+<CenterOfMass>0 0 0.050000000000000003</CenterOfMass>
+<Inertia>4.9107883062570518e-05 4.9107883062570518e-05 1.6395109964426767e-05 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="Tubo_B_Eslabon_3_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="0.8666666666666667" g="0.90980392156862744" b="1" a="1"/>
+<Diffuse r="0.8666666666666667" g="0.90980392156862744" b="1" a="1"/>
+<Specular r="0.43333333333333335" g="0.45490196078431372" b="0.5" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="V5______.stp.STEP" uid="V5______.stp.STEP*:*Default" version="106">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<PartFile name="V5______.stp.STEP.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.0057536364180718639</Mass>
+<CenterOfMass>0.95398373953670335 1.2548789896055528 -0.0032555207098529703</CenterOfMass>
+<Inertia>2.9558632869925608e-06 1.2859258089567748e-06 1.7632073850360606e-06 1.4859217115762991e-08 2.7903467085415846e-08 -8.9422675990138184e-10</Inertia>
+</MassProperties>
+<GeometryFile name="V5______.stp.STEP_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="0.89411764705882346" g="0.89411764705882346" b="0.89411764705882346" a="1"/>
+<Diffuse r="0.89411764705882346" g="0.89411764705882346" b="0.89411764705882346" a="1"/>
+<Specular r="0.44705882352941173" g="0.44705882352941173" b="0.44705882352941173" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+</Parts>
+</SimscapeMultibodyImportXML>

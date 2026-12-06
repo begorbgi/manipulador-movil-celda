@@ -1,0 +1,20 @@
+# ACL del broker de la celda. Lo que no se permite aqui, se niega.
+
+# Firmware de Tlaloc (S32K344): publica telemetria, solo lee comandos.
+user tlaloc
+topic write tlaloc/status
+topic write tlaloc/encoders
+topic write tlaloc/imu
+topic read tlaloc/cmd_vel
+topic read tlaloc/cmd_test
+
+# Puentes ROS 2 en la NUC.
+user nuc
+topic readwrite tlaloc/#
+topic readwrite celda/#
+
+# Otros equipos de la celda (UR3, Kinova/riel, dashboard): leen el estado del AMR
+# y usan su propio espacio celda/#. No pueden mandar velocidad al AMR.
+user celda
+topic read tlaloc/status
+topic readwrite celda/#

@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+
+<package format="3">
+  <name>hw03_visualization</name>
+  <version>0.1.0</version>
+
+  <description>
+    HW03 - Visualizacion de detecciones de personas
+    mediante ROS 2 Jazzy, vision_msgs y OpenCV.
+    Sincronizacion de imagenes y detecciones mediante
+    timestamps, dibujo de bounding boxes y publicacion
+    de imagenes anotadas.
+  </description>
+
+  <!-- Responsable del paquete -->
+  <maintainer email="a01645145@tec.mx">
+    Adriana Lizeth Gonzalez Jimenez
+  </maintainer>
+
+  <!-- Integrantes del Equipo 3 -->
+  <author>Juan Pablo Angulo Diaz - A01743162</author>
+  <author>Rosalia Begona Gutierrez Ize - A00572570</author>
+  <author>Jorge Eduardo Lerma Alvarez - A01643511</author>
+  <author>Hector Manuel Salazar Franco - A00573226</author>
+  <author>Adriana Lizeth Gonzalez Jimenez - A01645145</author>
+
+  <license>Apache-2.0</license>
+
+  <!-- Dependencias principales ROS 2 -->
+  <depend>rclpy</depend>
+  <depend>sensor_msgs</depend>
+  <depend>vision_msgs</depend>
+  <depend>cv_bridge</depend>
+
+  <!-- Procesamiento y visualizacion -->
+  <exec_depend>python3-opencv</exec_depend>
+
+  <!-- Archivos launch -->
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ros2launch</exec_depend>
+
+  <!-- Pruebas -->
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

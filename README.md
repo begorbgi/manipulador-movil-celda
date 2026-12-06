@@ -1,11 +1,31 @@
 # Tlaloc AMR + cobot: autonomous pick-and-deliver cell
 
+> **Resumen en español.** Tlaloc es un robot móvil con ruedas mecanum y un brazo de 4 GDL que, sin intervención humana, toma una pieza en la mesa RECOGER, la lleva a la mesa del UR3 a unos 8 m, la deja, avisa a la celda por MQTT y regresa a INICIO. Todo corre a bordo: ROS 2 Jazzy en un Intel NUC, firmware propio en una NXP S32K344 (base) y una NXP S32K312 (brazo). Proyecto final de Programación para Robótica, Equipo 3. El reporte en formato IEEE está en [`reporte/`](reporte/).
+>
+> | Carpeta | Qué hay |
+> |---|---|
+> | [`tlaloc_ws/`](tlaloc_ws/) | ROS 2: puentes MQTT, odometría, EKF, compuerta de movimiento, navegación, rutina, brazo y Optix |
+> | [`hw03_ws/`](hw03_ws/) | ROS 2: cámara y triangulación de la pieza |
+> | [`firmware/`](firmware/) | Firmware de la base (S32K344) y del brazo (S32K312) |
+> | [`electronica/`](electronica/) | Alimentación, motores, sensores, paro de emergencia y red de la base |
+> | [`pruebas/`](pruebas/) | Pruebas de banco, comunicación y EKF con datos crudos, scripts y gráficas |
+> | [`brazo_modelo/`](brazo_modelo/) | Modelo del brazo en MATLAB y Simscape, y su ficha técnica |
+> | [`seguridad_mqtt_tls/`](seguridad_mqtt_tls/) | Broker con TLS, usuarios y ACL, y su guía de pruebas |
+> | [`vision_ml/`](vision_ml/) | Detector de personas con MobileNet-SSD (tarea previa) |
+> | [`maps/`](maps/), [`scripts/`](scripts/), [`tools/`](tools/) | Mapa y zonas, arranque del sistema, herramientas |
+> | [`docs/`](docs/) | Fotos, CAD, mapa y tomas de la cámara |
+> | [`reporte/`](reporte/) | Reporte final en LaTeX (IEEE) |
+>
+> Licencia MIT (ver `LICENSE`). El código de terceros (lwIP, drivers de NXP) conserva su propia licencia.
+
+![Tlaloc](docs/fotos/foto_AMR_brazo_diagonal.png)
+
 **Course:** Programming for Robotics, Final Project (Team 3)
 **Team:** Juan Pablo Angulo Díaz, Rosalía Begoña Gutiérrez Ize, Jorge Eduardo Lerma Álvarez, Héctor Manuel Salazar Franco, Adriana Lizeth González Jiménez
 **Robot:** Tlaloc mecanum AMR with an onboard 4-DOF cobot and a USB camera on the gripper
 **Software:** ROS 2 Jazzy on Ubuntu 24.04, running entirely on the robot's Intel NUC
 
-> The 30-second demo video (`demo_30s.mp4`) is in the root of this archive next to this file.
+> The 30-second demo video (`demo_30s.mp4`) is in the root of this repository.
 > It shows one real cycle (pick at RECOGER → drive → drop at the UR3 → return) **sped
 > up** so that the whole closed loop fits in 30 s. The real cycle takes about 9.5 minutes; the real
 > timing of every step is in §3.1.
@@ -16,7 +36,7 @@
 
 1. [What we are delivering](#1-what-we-are-delivering)
 2. [System architecture and why](#2-system-architecture-and-why)
-3. [Justification of implementations (with measurements)](#3-justification-of-implementations-with-measurements)
+3. [Justification of implementations (with measurements)](#3-justification-of-implementations-with-measurements) (incl. bench tests §3.8 and electronics §3.9)
 4. [How it works and how to run it](#4-how-it-works-and-how-to-run-it)
 5. [Known limitations and what we would do next](#5-known-limitations-and-what-we-would-do-next)
 6. [Repository layout](#6-repository-layout)
@@ -533,6 +553,42 @@ rotating than when translating, so the yaw rate comes from the gyro and not from
 measured a gyro z bias of about −0.001 rad/s (about 4° per minute of fake rotation with the robot
 still), so `imu_bridge` re-estimates the bias every time the wheels have been stopped for 0.5 s.
 
+### 3.8 Base bench tests (firmware, MQTT link, EKF)
+
+Measured on 24-Nov with the robot lifted and no load. Method, raw data and scripts are in
+[`pruebas/`](pruebas/) (`RESULTADOS.md` explains each test).
+
+| Test | Result |
+|---|---|
+| Command → motors active (n=20) | 97 ± 20 ms (55–145) |
+| Stop after zero command (n=10) | 0.27 ± 0.03 s |
+| Stop after commands stop arriving (n=10) | 0.50 ± 0.02 s |
+| E-stop (n=5) | 0.11 ± 0.03 s |
+| Wheel speed error at 0.10–0.20 m/s | 1.3 % mean, 3.5 % max |
+| Wheel speed error at 0.05 m/s | 3.4 % mean, 8.1 % max |
+| Encoders at 50 Hz for 10 min | 29 866 messages (99.6 %) |
+| IMU at 10 Hz for 10 min | 5974 messages (99.6 %) |
+| Ping NUC–board (3000) | no loss, 2.7 ms mean RTT |
+| EKF heading drift at rest, 10 min | 0.95° |
+
+| Latency and stops | Error per wheel | Board reset while localizing |
+|---|---|---|
+| ![](pruebas/graficas/fig_banco_tiempos.png) | ![](pruebas/graficas/fig_seguimiento.png) | ![](pruebas/graficas/fig_reinicio_ekf.png) |
+
+The reset test is why the gate checks the age of the wheel and IMU data and not only the EKF output:
+during the 22.8 s outage the EKF kept publishing and extrapolating, while the supervisor declared the
+pose invalid 0.6 s after the last message and the base stayed blocked.
+
+### 3.9 Electronics
+
+The full wiring is documented in [`electronica/`](electronica/). In short: LiPo 6S → 40 A fuse →
+anti-spark → distribution block → two RoboClaw drivers (addresses 128 and 129), NUC converter (5 A),
+24→5 V regulator for the Omron encoders (2 A), battery divider to the ADC (1 A) and the arm at 24 V.
+The e-stop has two contacts: NO to the RoboClaw S3 input (hardware stop of the motors) and NC to PTE23
+on the S32K344 (read with 20 ms debounce and published in `tlaloc/status`). The ADC battery reading
+is not valid yet (missing bottom resistor or ground of the divider), so firmware v32 falls back to the
+RoboClaw voltage and reports the source in `batt_src`.
+
 ---
 
 ## 4. How it works and how to run it
@@ -703,11 +759,17 @@ Team_3_Final_Project/
 │   └── bringup_tests/             logs and notes from the first motor bring-up (test evidence)
 ├── tools/bench_vision.py          benchmark used in 3.4
 ├── tools/hw03_live_stream.py      HW03 MJPEG viewer that live_view.py is based on
-└── docs/                          map image, annotated shots A/B, example triangulation result
+├── electronica/                   power, motor drivers, sensors, e-stop, network (Spanish)
+├── pruebas/                       bench, communication and EKF tests: raw data, scripts, plots
+├── brazo_modelo/                  arm MATLAB/Simscape model, CAD parts, technical sheet
+├── seguridad_mqtt_tls/            Mosquitto with TLS + users + ACL, install script and tests
+├── vision_ml/                     earlier person detector (MobileNet-SSD + OpenVINO)
+├── reporte/                       final IEEE report (LaTeX source and figures)
+└── docs/                          photos, CAD captures, map, annotated shots A/B, example result
 ```
 
-No `build/`, `install/`, `log/` or `Debug_*` build output, no bags, and no real credentials are included (the MQTT password is a placeholder, see §1.6). There is no OpenVINO model,
-because the final system does not use a neural network (see §3.4 for why).
+No `build/`, `install/`, `log/` or `Debug_*` build output, no bags, and no real credentials are included (the MQTT password is a placeholder, see §1.6). The final system does not use a
+neural network (see §3.4 for why); the earlier OpenVINO person detector is kept in `vision_ml/` for reference.
 
 Example shots (A and B, 3-Dec, after the last calibration):
 
@@ -742,7 +804,7 @@ document comes from our own logs or from runs on our robot.
 | Member | Student ID | Main responsibilities |
 |---|---|---|
 | Juan Pablo Angulo Díaz | A01743162 | FactoryTalk Optix HMI and its MQTT integration with the AMR (`amr/comando`, `amr/estado`, `amr/pieza_entregada`) |
-| Rosalía Begoña Gutiérrez Ize | A00572570 | Navigation: SLAM map of the lab, Nav2 configuration and tuning (AMCL, MPPI Omni, costmaps), table docking with the LiDAR (`ajuste_mesa`). Tlaloc base firmware for the NXP S32K344 (`firmware/s32k344_tlaloc`) and its ROS 2 interface: MQTT bridges, mecanum odometry, EKF and safety gate. Integration of the full routine (`rutina`, `tlaloc_nav.sh`) and field testing |
+| Rosalía Begoña Gutiérrez Ize | A00572570 | Navigation: SLAM map of the lab, Nav2 configuration and tuning (AMCL, MPPI Omni, costmaps), table docking with the LiDAR (`ajuste_mesa`). Tlaloc base firmware for the NXP S32K344 (`firmware/s32k344_tlaloc`) and its ROS 2 interface: MQTT bridges, mecanum odometry, EKF and safety gate. AMR electronics (power distribution, RoboClaw setup, encoders, IMU, e-stop wiring, battery measurement; see `electronica/`). Bench, communication and EKF tests (`pruebas/`). Integration of the full routine (`rutina`, `tlaloc_nav.sh`) and field testing |
 | Jorge Eduardo Lerma Álvarez | A01643511 | Mechanical design of the AMR |
 | Héctor Manuel Salazar Franco | A00573226 | Cobot: mechanical design of the arm and its control (NXP S32K312 firmware: kinematics, homing, gripper) |
 | Adriana Lizeth González Jiménez | A01645145 | Vision: camera, calibration and part detection/triangulation (`hw03_camera`, `hw_triangulation`); gripper; RGB color detection (in progress) |

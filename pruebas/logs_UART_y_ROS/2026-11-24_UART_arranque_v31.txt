@@ -1,0 +1,157 @@
+
+TLALOC - lwIP MQTT ETAPA 1 (motores apagados)
+OMRON INIT OK (4 encoders; giro manual, motores OFF)
+IMU I2C reposo: SDA=1 SCL=1 (esperado 1 y 1)
+IMU WHO_AM_I=0x70
+IMU: mantener inmovil durante la calibracion (500 muestras)
+IMU CAL OK: gx=61 gy=375 gz=97 RAW, fallos_i2c=0
+IMU INIT OK (I2C1, 0x68, 10 Hz; gyro calibrado)
+BATT: ADC1 listo (PTA13 / J4 pin 5, divisor 100k/10k)
+ESTOP INIT: PTE23 (J5 pin 9) nivel=0 -> normal
+RC BATERIA 0x80=24.4V 0x81=24.2V
+MOTOR: MODO REAL. Esperando paro liberado, comando cero y luego movimiento
+GMAC ACTIVE; inicializando lwIP
+MQTT DIAG: primer intento 15s despues de LINK UP
+IP=192.168.50.200; broker=192.168.50.122:1883; MQTT status cada 1s
+OMRON ready=1 counts=[0,0,0,0] pub=0 err=0 [MOTORES OFF]
+OMRON0 A=1 B=0 rawCW=0 rawCCW=0 totalCW=0 totalCCW=0 pos=0
+IMU ready=1 WHO=0x70 pub=0 err=0 i2c_recover=0 bus_clear=0 reconfig_ok=0 reconfig_fail=0 [ver tlaloc/imu]
+MQTT DIAG: bucle principal vivo
+LWIP RX=0 TX=0 ERR_RX=0 ERR_TX=0 LINK=DOWN | GMAC RX=0 BCAST=0 CRC=0 TX=0
+TXDIAG calls=0 arp=0 ip=0 provide_fail=0 copy_fail=0 transmit_fail=0
+TXDIAG confirmed=0 last_type=0x0000 frame_len=0 dst=00...00 req=0 tx_ret=0
+NETDIAG arp=0 ipv4=0 icmp=0 tcp=0 input_err=0
+LWIPSTATS ip_rx=0 ip_drop=0 ip_chkerr=0 tcp_rx=0 tcp_drop=0 tcp_chkerr=0 tcp_lenerr=0 tcp_proterr=0 icmp_rx=0
+MQTT connected=0 published=0 errors=0
+MQTT RX subscribed=0 received=0 rejected=0
+CMD_VEL subscribed=0 accepted=0 rejected=0 [MOTORES OFF]
+CMD_SAFE fresh=0 age_ms=0 valid_ms=300 timeouts=0 invalid=0 link_stops=0 mqtt_stops=0 [MOTORES OFF]
+CMD_ORDER last_seq=0 replay_rejected=0 resyncs=0 [SIN VALIDACION EDAD ABSOLUTA]
+MOTOR modo=REAL qpps=OK limite=25% activo=0 esperando_cero=1 falla=0 envios_ok=532 err=1 rescatados=1 escalados=0
+RC BATERIA 0x80=24.4V 0x81=24.2V
+BATT: ok=1 filtrado=24513 mV instantaneo=24511 mV pin=2179 mV raw=10818 | lecturas=266 fuera_rango=0 errores=0
+ESTOP activo=0 nivel_pin=0 cambios=0 cmd_rechazados=0
+BOOT boot_id=0 uptime_ms=30000 [0 = pendiente hasta conectar MQTT]
+OMRON ready=1 counts=[-10,25,0,0] pub=0 err=0 [MOTORES OFF]
+OMRON0 A=0 B=1 rawCW=19 rawCCW=9 totalCW=19 totalCCW=9 pos=10
+IMU ready=1 WHO=0x70 pub=0 err=0 i2c_recover=0 bus_clear=0 reconfig_ok=0 reconfig_fail=0 [ver tlaloc/imu]
+MQTT DIAG: bucle principal vivo
+LWIP RX=0 TX=0 ERR_RX=0 ERR_TX=0 LINK=DOWN | GMAC RX=0 BCAST=0 CRC=0 TX=0
+TXDIAG calls=0 arp=0 ip=0 provide_fail=0 copy_fail=0 transmit_fail=0
+TXDIAG confirmed=0 last_type=0x0000 frame_len=0 dst=00...00 req=0 tx_ret=0
+NETDIAG arp=0 ipv4=0 icmp=0 tcp=0 input_err=0
+LWIPSTATS ip_rx=0 ip_drop=0 ip_chkerr=0 tcp_rx=0 tcp_drop=0 tcp_chkerr=0 tcp_lenerr=0 tcp_proterr=0 icmp_rx=0
+MQTT connected=0 published=0 errors=0
+MQTT RX subscribed=0 received=0 rejected=0
+CMD_VEL subscribed=0 accepted=0 rejected=0 [MOTORES OFF]
+CMD_SAFE fresh=0 age_ms=0 valid_ms=300 timeouts=0 invalid=0 link_stops=0 mqtt_stops=0 [MOTORES OFF]
+CMD_ORDER last_seq=0 replay_rejected=0 resyncs=0 [SIN VALIDACION EDAD ABSOLUTA]
+MOTOR modo=REAL qpps=OK limite=25% activo=0 esperando_cero=1 falla=0 envios_ok=1130 err=1 rescatados=1 escalados=0
+RC BATERIA 0x80=24.4V 0x81=24.2V
+BATT: ok=1 filtrado=24513 mV instantaneo=24538 mV pin=2181 mV raw=10830 | lecturas=565 fuera_rango=0 errores=0
+ESTOP activo=0 nivel_pin=0 cambios=0 cmd_rechazados=0
+BOOT boot_id=0 uptime_ms=60000 [0 = pendiente hasta conectar MQTT]
+OMRON ready=1 counts=[-11,31,0,0] pub=0 err=0 [MOTORES OFF]
+OMRON0 A=0 B=0 rawCW=22 rawCCW=11 totalCW=22 totalCCW=11 pos=11
+IMU ready=1 WHO=0x70 pub=0 err=0 i2c_recover=0 bus_clear=0 reconfig_ok=0 reconfig_fail=0 [ver tlaloc/imu]
+MQTT DIAG: bucle principal vivo
+LWIP RX=0 TX=0 ERR_RX=0 ERR_TX=0 LINK=DOWN | GMAC RX=0 BCAST=0 CRC=0 TX=0
+TXDIAG calls=0 arp=0 ip=0 provide_fail=0 copy_fail=0 transmit_fail=0
+TXDIAG confirmed=0 last_type=0x0000 frame_len=0 dst=00...00 req=0 tx_ret=0
+NETDIAG arp=0 ipv4=0 icmp=0 tcp=0 input_err=0
+LWIPSTATS ip_rx=0 ip_drop=0 ip_chkerr=0 tcp_rx=0 tcp_drop=0 tcp_chkerr=0 tcp_lenerr=0 tcp_proterr=0 icmp_rx=0
+MQTT connected=0 published=0 errors=0
+MQTT RX subscribed=0 received=0 rejected=0
+CMD_VEL subscribed=0 accepted=0 rejected=0 [MOTORES OFF]
+CMD_SAFE fresh=0 age_ms=0 valid_ms=300 timeouts=0 invalid=0 link_stops=0 mqtt_stops=0 [MOTORES OFF]
+CMD_ORDER last_seq=0 replay_rejected=0 resyncs=0 [SIN VALIDACION EDAD ABSOLUTA]
+MOTOR modo=REAL qpps=OK limite=25% activo=0 esperando_cero=1 falla=0 envios_ok=1728 err=1 rescatados=1 escalados=0
+RC BATERIA 0x80=24.4V 0x81=24.2V
+BATT: ok=1 filtrado=24511 mV instantaneo=24511 mV pin=2179 mV raw=10818 | lecturas=864 fuera_rango=0 errores=0
+ESTOP activo=0 nivel_pin=0 cambios=0 cmd_rechazados=0
+BOOT boot_id=0 uptime_ms=90000 [0 = pendiente hasta conectar MQTT]
+OMRON ready=1 counts=[-11,31,0,0] pub=0 err=0 [MOTORES OFF]
+OMRON0 A=0 B=0 rawCW=22 rawCCW=11 totalCW=22 totalCCW=11 pos=11
+IMU ready=1 WHO=0x70 pub=0 err=0 i2c_recover=0 bus_clear=0 reconfig_ok=0 reconfig_fail=0 [ver tlaloc/imu]
+MQTT DIAG: bucle principal vivo
+LWIP RX=0 TX=0 ERR_RX=0 ERR_TX=0 LINK=DOWN | GMAC RX=0 BCAST=0 CRC=0 TX=0
+TXDIAG calls=0 arp=0 ip=0 provide_fail=0 copy_fail=0 transmit_fail=0
+TXDIAG confirmed=0 last_type=0x0000 frame_len=0 dst=00...00 req=0 tx_ret=0
+NETDIAG arp=0 ipv4=0 icmp=0 tcp=0 input_err=0
+LWIPSTATS ip_rx=0 ip_drop=0 ip_chkerr=0 tcp_rx=0 tcp_drop=0 tcp_chkerr=0 tcp_lenerr=0 tcp_proterr=0 icmp_rx=0
+MQTT connected=0 published=0 errors=0
+MQTT RX subscribed=0 received=0 rejected=0
+CMD_VEL subscribed=0 accepted=0 rejected=0 [MOTORES OFF]
+CMD_SAFE fresh=0 age_ms=0 valid_ms=300 timeouts=0 invalid=0 link_stops=0 mqtt_stops=0 [MOTORES OFF]
+CMD_ORDER last_seq=0 replay_rejected=0 resyncs=0 [SIN VALIDACION EDAD ABSOLUTA]
+MOTOR modo=REAL qpps=OK limite=25% activo=0 esperando_cero=1 falla=0 envios_ok=2326 err=1 rescatados=1 escalados=0
+RC BATERIA 0x80=24.4V 0x81=24.2V
+BATT: ok=1 filtrado=24512 mV instantaneo=24502 mV pin=2178 mV raw=10814 | lecturas=1163 fuera_rango=0 errores=0
+ESTOP activo=0 nivel_pin=0 cambios=0 cmd_rechazados=0
+BOOT boot_id=0 uptime_ms=120000 [0 = pendiente hasta conectar MQTT]
+OMRON ready=1 counts=[-11,31,0,0] pub=0 err=0 [MOTORES OFF]
+OMRON0 A=0 B=0 rawCW=22 rawCCW=11 totalCW=22 totalCCW=11 pos=11
+IMU ready=1 WHO=0x70 pub=0 err=0 i2c_recover=0 bus_clear=0 reconfig_ok=0 reconfig_fail=0 [ver tlaloc/imu]
+MQTT DIAG: bucle principal vivo
+LWIP RX=0 TX=0 ERR_RX=0 ERR_TX=0 LINK=DOWN | GMAC RX=0 BCAST=0 CRC=0 TX=0
+TXDIAG calls=0 arp=0 ip=0 provide_fail=0 copy_fail=0 transmit_fail=0
+TXDIAG confirmed=0 last_type=0x0000 frame_len=0 dst=00...00 req=0 tx_ret=0
+NETDIAG arp=0 ipv4=0 icmp=0 tcp=0 input_err=0
+LWIPSTATS ip_rx=0 ip_drop=0 ip_chkerr=0 tcp_rx=0 tcp_drop=0 tcp_chkerr=0 tcp_lenerr=0 tcp_proterr=0 icmp_rx=0
+MQTT connected=0 published=0 errors=0
+MQTT RX subscribed=0 received=0 rejected=0
+CMD_VEL subscribed=0 accepted=0 rejected=0 [MOTORES OFF]
+CMD_SAFE fresh=0 age_ms=0 valid_ms=300 timeouts=0 invalid=0 link_stops=0 mqtt_stops=0 [MOTORES OFF]
+CMD_ORDER last_seq=0 replay_rejected=0 resyncs=0 [SIN VALIDACION EDAD ABSOLUTA]
+MOTOR modo=REAL qpps=OK limite=25% activo=0 esperando_cero=1 falla=0 envios_ok=2924 err=1 rescatados=1 escalados=0
+RC BATERIA 0x80=24.4V 0x81=24.2V
+BATT: ok=1 filtrado=24511 mV instantaneo=24499 mV pin=2178 mV raw=10813 | lecturas=1462 fuera_rango=0 errores=0
+ESTOP activo=0 nivel_pin=0 cambios=0 cmd_rechazados=0
+BOOT boot_id=0 uptime_ms=150000 [0 = pendiente hasta conectar MQTT]
+PHY LINK UP
+MQTT DIAG: antes de mqtt_client_connect
+MQTT DIAG: regreso mqtt_client_connect err=0
+MQTT CONNECTING...
+MQTT CONNECTED to configured broker
+BOOT_ID generado=1206982750
+MQTT SUBSCRIBED: tlaloc/cmd_test
+MQTT SUBSCRIBED: tlaloc/cmd_vel
+OMRON ready=1 counts=[-7,31,0,0] pub=28 err=0 [MOTORES OFF]
+OMRON0 A=0 B=0 rawCW=25 rawCCW=18 totalCW=25 totalCCW=18 pos=7
+IMU ready=1 WHO=0x70 pub=5 err=0 i2c_recover=0 bus_clear=0 reconfig_ok=0 reconfig_fail=0 [ver tlaloc/imu]
+MQTT DIAG: bucle principal vivo
+LWIP RX=43 TX=37 ERR_RX=0 ERR_TX=0 LINK=UP | GMAC RX=43 BCAST=6 CRC=0 TX=37
+TXDIAG calls=37 arp=2 ip=35 provide_fail=0 copy_fail=0 transmit_fail=0
+TXDIAG confirmed=37 last_type=0x0800 frame_len=137 dst=94...79 req=0 tx_ret=0
+NETDIAG arp=7 ipv4=36 icmp=0 tcp=36 input_err=0
+LWIPSTATS ip_rx=36 ip_drop=0 ip_chkerr=0 tcp_rx=36 tcp_drop=0 tcp_chkerr=0 tcp_lenerr=0 tcp_proterr=0 icmp_rx=0
+MQTT connected=1 published=1 errors=0
+MQTT RX subscribed=1 received=0 rejected=0
+CMD_VEL subscribed=1 accepted=0 rejected=0 [MOTORES OFF]
+CMD_SAFE fresh=0 age_ms=0 valid_ms=300 timeouts=0 invalid=0 link_stops=0 mqtt_stops=0 [MOTORES OFF]
+CMD_ORDER last_seq=0 replay_rejected=0 resyncs=0 [SIN VALIDACION EDAD ABSOLUTA]
+MOTOR modo=REAL qpps=OK limite=25% activo=0 esperando_cero=1 falla=0 envios_ok=3522 err=1 rescatados=1 escalados=0
+RC BATERIA 0x80=24.4V 0x81=24.2V
+BATT: ok=1 filtrado=24510 mV instantaneo=24513 mV pin=2179 mV raw=10819 | lecturas=1761 fuera_rango=0 errores=0
+ESTOP activo=0 nivel_pin=0 cambios=0 cmd_rechazados=0
+BOOT boot_id=1206982750 uptime_ms=180000 [0 = pendiente hasta conectar MQTT]
+OMRON ready=1 counts=[-7,31,0,0] pub=1522 err=0 [MOTORES OFF]
+OMRON0 A=0 B=0 rawCW=25 rawCCW=18 totalCW=25 totalCCW=18 pos=7
+IMU ready=1 WHO=0x70 pub=304 err=0 i2c_recover=0 bus_clear=0 reconfig_ok=0 reconfig_fail=0 [ver tlaloc/imu]
+MQTT DIAG: bucle principal vivo
+LWIP RX=1868 TX=1862 ERR_RX=0 ERR_TX=0 LINK=UP | GMAC RX=1868 BCAST=6 CRC=0 TX=1862
+TXDIAG calls=1862 arp=4 ip=1858 provide_fail=0 copy_fail=0 transmit_fail=0
+TXDIAG confirmed=1862 last_type=0x0800 frame_len=137 dst=94...79 req=0 tx_ret=0
+NETDIAG arp=9 ipv4=1859 icmp=0 tcp=1859 input_err=0
+LWIPSTATS ip_rx=1859 ip_drop=0 ip_chkerr=0 tcp_rx=1859 tcp_drop=0 tcp_chkerr=0 tcp_lenerr=0 tcp_proterr=0 icmp_rx=0
+MQTT connected=1 published=31 errors=0
+MQTT RX subscribed=1 received=0 rejected=0
+CMD_VEL subscribed=1 accepted=0 rejected=0 [MOTORES OFF]
+CMD_SAFE fresh=0 age_ms=0 valid_ms=300 timeouts=0 invalid=0 link_stops=0 mqtt_stops=0 [MOTORES OFF]
+CMD_ORDER last_seq=0 replay_rejected=0 resyncs=0 [SIN VALIDACION EDAD ABSOLUTA]
+MOTOR modo=REAL qpps=OK limite=25% activo=0 esperando_cero=1 falla=0 envios_ok=4120 err=1 rescatados=1 escalados=0
+RC BATERIA 0x80=24.4V 0x81=24.2V
+BATT: ok=1 filtrado=24513 mV instantaneo=24504 mV pin=2178 mV raw=10815 | lecturas=2060 fuera_rango=0 errores=0
+ESTOP activo=0 nivel_pin=0 cambios=0 cmd_rechazados=0
+BOOT boot_id=1206982750 uptime_ms=210000 [0 = pendiente hasta conectar MQTT]
+

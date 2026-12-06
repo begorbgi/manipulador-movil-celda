@@ -1,0 +1,148 @@
+ciberfisicos1@ciberfisicos1-NUC:~/pruebas_red/v2$ source /opt/ros/jazzy/setup.bash && source ~/tlaloc_ws/install/setup.bash
+ros2 launch tlaloc_bringup localization.launch.py
+[INFO] [launch]: All log files can be found below /home/ciberfisicos1/.ros/log/2026-11-24-12-34-48-532225-ciberfisicos1-NUC-2843
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [encoder_bridge-1]: process started with pid [2846]
+[INFO] [wheel_monitor-2]: process started with pid [2847]
+[INFO] [imu_bridge-3]: process started with pid [2848]
+[INFO] [status_bridge-4]: process started with pid [2849]
+[INFO] [battery_monitor-5]: process started with pid [2850]
+[INFO] [mecanum_odometry-6]: process started with pid [2851]
+[INFO] [static_transform_publisher-7]: process started with pid [2852]
+[INFO] [ekf_node-8]: process started with pid [2853]
+[INFO] [localization_supervisor-9]: process started with pid [2854]
+[static_transform_publisher-7] [INFO] [1795545288.908369128] [imu_static_tf]: Spinning until stopped - publishing transform
+[static_transform_publisher-7] translation: ('0.000000', '0.000000', '0.000000')
+[static_transform_publisher-7] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-7] from 'base_link' to 'imu_link'
+[status_bridge-4] [INFO] [1795545290.762400319] [status_bridge]: Status bridge iniciado: MQTT 192.168.50.122:1883 -> /tlaloc/status
+[encoder_bridge-1] [INFO] [1795545290.831016414] [encoder_bridge]: Suscrito a tlaloc/encoders
+[encoder_bridge-1] [INFO] [1795545290.831629845] [encoder_bridge]: Encoder bridge iniciado: MQTT 192.168.50.122:1883 -> ROS 2
+[battery_monitor-5] [INFO] [1795545290.860290795] [battery_monitor]: Monitor de bateria 6S: BAJA < 21.0 V, CRITICA < 19.8 V
+[wheel_monitor-2] [INFO] [1795545290.884443894] [wheel_monitor]: Wheel monitor iniciado: encoders -> JointState
+[wheel_monitor-2] [INFO] [1795545290.887484108] [wheel_monitor]: Nueva sesion de encoders: 3157398808
+[localization_supervisor-9] [INFO] [1795545290.893820646] [localization_supervisor]: Supervisor de localizacion iniciado
+[localization_supervisor-9] [WARN] [1795545290.896088542] [localization_supervisor]: Cambio de sesion de encoders: localizacion invalidada
+[localization_supervisor-9] [WARN] [1795545290.937059565] [localization_supervisor]: Pendiente: odometria, IMU, EKF /odom, espera tras cambio de sesion
+[mecanum_odometry-6] [INFO] [1795545290.978693096] [mecanum_odometry]: Odometria mecanum iniciada (sin TF)
+[mecanum_odometry-6] [INFO] [1795545290.980846820] [mecanum_odometry]: Referencia inicial de ruedas establecida
+[mecanum_odometry-6] [INFO] [1795545290.983297355] [mecanum_odometry]: Referencia inicial de ruedas establecida
+[mecanum_odometry-6] [INFO] [1795545290.986500100] [mecanum_odometry]: Odometria activa
+[imu_bridge-3] [INFO] [1795545291.003409600] [imu_bridge]: Suscrito a tlaloc/imu
+[imu_bridge-3] [INFO] [1795545291.004405083] [imu_bridge]: IMU bridge iniciado: MQTT 192.168.50.122:1883 -> ROS 2
+[localization_supervisor-9] [WARN] [1795545291.036965932] [localization_supervisor]: Pendiente: IMU, EKF /odom, espera tras cambio de sesion
+[imu_bridge-3] [INFO] [1795545291.086081137] [imu_bridge]: Nueva sesion IMU: 3157398808
+[imu_bridge-3] [INFO] [1795545291.088391343] [imu_bridge]: IMU activa
+[localization_supervisor-9] [WARN] [1795545291.138028054] [localization_supervisor]: Pendiente: EKF /odom, espera tras cambio de sesion
+[localization_supervisor-9] [WARN] [1795545291.438048181] [localization_supervisor]: Pendiente: EKF /odom
+[status_bridge-4] [WARN] [1795545291.503579521] [status_bridge]: PARO DE EMERGENCIA ACTIVO
+[battery_monitor-5] [INFO] [1795545291.505530310] [battery_monitor]: Bateria OK: 24.50 V (4.08 V/celda) [antes SIN_DATO]
+[localization_supervisor-9] [INFO] [1795545294.337954340] [localization_supervisor]: LOCALIZACION VALIDA: encoders, IMU y EKF activos
+[imu_bridge-3] [WARN] [1795545336.447725398] [imu_bridge]: STALE: sin datos recientes de IMU
+[localization_supervisor-9] [WARN] [1795545336.538787032] [localization_supervisor]: LOCALIZACION INVALIDA: IMU
+[mecanum_odometry-6] [WARN] [1795545336.549563631] [mecanum_odometry]: Odometria invalida: TIMEOUT: sin datos recientes
+[localization_supervisor-9] [WARN] [1795545336.638297022] [localization_supervisor]: Pendiente: odometria, IMU
+[wheel_monitor-2] [WARN] [1795545337.020888405] [wheel_monitor]: STALE: sin mediciones recientes de encoders
+[battery_monitor-5] [WARN] [1795545338.806406650] [battery_monitor]: Bateria SIN_DATO: no llega voltaje desde hace 3 s
+[wheel_monitor-2] [INFO] [1795545358.721236300] [wheel_monitor]: Nueva sesion de encoders: 3475955289
+[localization_supervisor-9] [WARN] [1795545358.722606702] [localization_supervisor]: Cambio de sesion de encoders: localizacion invalidada
+[wheel_monitor-2] [INFO] [1795545358.725142176] [wheel_monitor]: Encoders activos nuevamente
+[mecanum_odometry-6] [INFO] [1795545358.726116541] [mecanum_odometry]: Referencia inicial de ruedas establecida
+[localization_supervisor-9] [WARN] [1795545358.738354782] [localization_supervisor]: Pendiente: odometria, IMU, espera tras cambio de sesion
+[mecanum_odometry-6] [INFO] [1795545358.744270117] [mecanum_odometry]: Odometria activa
+[battery_monitor-5] [INFO] [1795545358.754618923] [battery_monitor]: Bateria OK: 24.51 V (4.08 V/celda) [antes SIN_DATO]
+[imu_bridge-3] [INFO] [1795545358.786141564] [imu_bridge]: Nueva sesion IMU: 3475955289
+[imu_bridge-3] [INFO] [1795545358.788636230] [imu_bridge]: IMU activa
+[localization_supervisor-9] [WARN] [1795545358.837876545] [localization_supervisor]: Pendiente: espera tras cambio de sesion
+[localization_supervisor-9] [INFO] [1795545360.138266196] [localization_supervisor]: LOCALIZACION VALIDA: encoders, IMU y EKF activos
+^C[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[static_transform_publisher-7] [INFO] [1795545374.345901396] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-8] [INFO] [1795545374.345912876] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[encoder_bridge-1] Traceback (most recent call last):
+[encoder_bridge-1]   File "/home/ciberfisicos1/tlaloc_ws/install/tlaloc_mqtt_bridge/lib/tlaloc_mqtt_bridge/encoder_bridge", line 33, in <module>
+[encoder_bridge-1]     sys.exit(load_entry_point('tlaloc-mqtt-bridge==0.0.0', 'console_scripts', 'encoder_bridge')())
+[encoder_bridge-1]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[encoder_bridge-1]   File "/home/ciberfisicos1/tlaloc_ws/install/tlaloc_mqtt_bridge/lib/python3.12/site-packages/tlaloc_mqtt_bridge/encoder_bridge.py", line 118, in main
+[encoder_bridge-1]     rclpy.shutdown()
+[encoder_bridge-1]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 134, in shutdown
+[encoder_bridge-1]     _shutdown(context=context)
+[encoder_bridge-1]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/utilities.py", line 82, in shutdown
+[encoder_bridge-1]     context.shutdown()
+[encoder_bridge-1]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/context.py", line 129, in shutdown
+[encoder_bridge-1]     self.__context.shutdown()
+[encoder_bridge-1] rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:333
+[imu_bridge-3] Traceback (most recent call last):
+[imu_bridge-3]   File "/home/ciberfisicos1/tlaloc_ws/install/tlaloc_mqtt_bridge/lib/tlaloc_mqtt_bridge/imu_bridge", line 33, in <module>
+[imu_bridge-3]     sys.exit(load_entry_point('tlaloc-mqtt-bridge==0.0.0', 'console_scripts', 'imu_bridge')())
+[imu_bridge-3]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[imu_bridge-3]   File "/home/ciberfisicos1/tlaloc_ws/install/tlaloc_mqtt_bridge/lib/python3.12/site-packages/tlaloc_mqtt_bridge/imu_bridge.py", line 318, in main
+[imu_bridge-3]     rclpy.shutdown()
+[imu_bridge-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 134, in shutdown
+[imu_bridge-3]     _shutdown(context=context)
+[imu_bridge-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/utilities.py", line 82, in shutdown
+[imu_bridge-3]     context.shutdown()
+[imu_bridge-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/context.py", line 129, in shutdown
+[imu_bridge-3]     self.__context.shutdown()
+[imu_bridge-3] rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:333
+[wheel_monitor-2] Traceback (most recent call last):
+[wheel_monitor-2]   File "/home/ciberfisicos1/tlaloc_ws/install/tlaloc_mqtt_bridge/lib/tlaloc_mqtt_bridge/wheel_monitor", line 33, in <module>
+[wheel_monitor-2]     sys.exit(load_entry_point('tlaloc-mqtt-bridge==0.0.0', 'console_scripts', 'wheel_monitor')())
+[wheel_monitor-2]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[wheel_monitor-2]   File "/home/ciberfisicos1/tlaloc_ws/install/tlaloc_mqtt_bridge/lib/python3.12/site-packages/tlaloc_mqtt_bridge/wheel_monitor.py", line 200, in main
+[wheel_monitor-2]     rclpy.shutdown()
+[wheel_monitor-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 134, in shutdown
+[wheel_monitor-2]     _shutdown(context=context)
+[wheel_monitor-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/utilities.py", line 82, in shutdown
+[wheel_monitor-2]     context.shutdown()
+[wheel_monitor-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/context.py", line 129, in shutdown
+[wheel_monitor-2]     self.__context.shutdown()
+[wheel_monitor-2] rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:333
+[INFO] [static_transform_publisher-7]: process has finished cleanly [pid 2852]
+[INFO] [ekf_node-8]: process has finished cleanly [pid 2853]
+[localization_supervisor-9] Traceback (most recent call last):
+[localization_supervisor-9]   File "/home/ciberfisicos1/tlaloc_ws/install/tlaloc_odometry/lib/tlaloc_odometry/localization_supervisor", line 33, in <module>
+[localization_supervisor-9]     sys.exit(load_entry_point('tlaloc-odometry==0.0.1', 'console_scripts', 'localization_supervisor')())
+[localization_supervisor-9]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[localization_supervisor-9]   File "/home/ciberfisicos1/tlaloc_ws/install/tlaloc_odometry/lib/python3.12/site-packages/tlaloc_odometry/localization_supervisor.py", line 211, in main
+[localization_supervisor-9]     rclpy.shutdown()
+[localization_supervisor-9]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 134, in shutdown
+[localization_supervisor-9]     _shutdown(context=context)
+[localization_supervisor-9]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/utilities.py", line 82, in shutdown
+[localization_supervisor-9]     context.shutdown()
+[localization_supervisor-9]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/context.py", line 129, in shutdown
+[localization_supervisor-9]     self.__context.shutdown()
+[localization_supervisor-9] rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:333
+[mecanum_odometry-6] Traceback (most recent call last):
+[mecanum_odometry-6]   File "/home/ciberfisicos1/tlaloc_ws/install/tlaloc_odometry/lib/tlaloc_odometry/mecanum_odometry", line 33, in <module>
+[mecanum_odometry-6]     sys.exit(load_entry_point('tlaloc-odometry==0.0.1', 'console_scripts', 'mecanum_odometry')())
+[mecanum_odometry-6]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[mecanum_odometry-6]   File "/home/ciberfisicos1/tlaloc_ws/install/tlaloc_odometry/lib/python3.12/site-packages/tlaloc_odometry/mecanum_odometry.py", line 408, in main
+[mecanum_odometry-6]     rclpy.shutdown()
+[mecanum_odometry-6]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 134, in shutdown
+[mecanum_odometry-6]     _shutdown(context=context)
+[mecanum_odometry-6]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/utilities.py", line 82, in shutdown
+[mecanum_odometry-6]     context.shutdown()
+[mecanum_odometry-6]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/context.py", line 129, in shutdown
+[mecanum_odometry-6]     self.__context.shutdown()
+[mecanum_odometry-6] rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:333
+[ERROR] [encoder_bridge-1]: process has died [pid 2846, exit code 1, cmd '/home/ciberfisicos1/tlaloc_ws/install/tlaloc_mqtt_bridge/lib/tlaloc_mqtt_bridge/encoder_bridge --ros-args -r __node:=encoder_bridge'].
+[status_bridge-4] Traceback (most recent call last):
+[status_bridge-4]   File "/home/ciberfisicos1/tlaloc_ws/install/tlaloc_mqtt_bridge/lib/tlaloc_mqtt_bridge/status_bridge", line 33, in <module>
+[status_bridge-4]     sys.exit(load_entry_point('tlaloc-mqtt-bridge==0.0.0', 'console_scripts', 'status_bridge')())
+[status_bridge-4]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[status_bridge-4]   File "/home/ciberfisicos1/tlaloc_ws/install/tlaloc_mqtt_bridge/lib/python3.12/site-packages/tlaloc_mqtt_bridge/status_bridge.py", line 116, in main
+[status_bridge-4]     rclpy.shutdown()
+[status_bridge-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 134, in shutdown
+[status_bridge-4]     _shutdown(context=context)
+[status_bridge-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/utilities.py", line 82, in shutdown
+[status_bridge-4]     context.shutdown()
+[status_bridge-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/context.py", line 129, in shutdown
+[status_bridge-4]     self.__context.shutdown()
+[status_bridge-4] rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:333
+[ERROR] [wheel_monitor-2]: process has died [pid 2847, exit code 1, cmd '/home/ciberfisicos1/tlaloc_ws/install/tlaloc_mqtt_bridge/lib/tlaloc_mqtt_bridge/wheel_monitor --ros-args -r __node:=wheel_monitor'].
+[INFO] [battery_monitor-5]: process has finished cleanly [pid 2850]
+[ERROR] [imu_bridge-3]: process has died [pid 2848, exit code 1, cmd '/home/ciberfisicos1/tlaloc_ws/install/tlaloc_mqtt_bridge/lib/tlaloc_mqtt_bridge/imu_bridge --ros-args -r __node:=imu_bridge'].
+[ERROR] [localization_supervisor-9]: process has died [pid 2854, exit code 1, cmd '/home/ciberfisicos1/tlaloc_ws/install/tlaloc_odometry/lib/tlaloc_odometry/localization_supervisor --ros-args -r __node:=localization_supervisor --params-file /tmp/launch_params_cnmj1mil'].
+[ERROR] [mecanum_odometry-6]: process has died [pid 2851, exit code 1, cmd '/home/ciberfisicos1/tlaloc_ws/install/tlaloc_odometry/lib/tlaloc_odometry/mecanum_odometry --ros-args -r __node:=mecanum_odometry'].
+[ERROR] [status_bridge-4]: process has died [pid 2849, exit code 1, cmd '/home/ciberfisicos1/tlaloc_ws/install/tlaloc_mqtt_bridge/lib/tlaloc_mqtt_bridge/status_bridge --ros-args -r __node:=status_bridge'].
+ciberfisicos1@ciberfisicos1-NUC:~/pruebas_red/v2$
