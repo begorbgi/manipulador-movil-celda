@@ -1,0 +1,302 @@
+# =====================================================================
+# Tlaloc - Nav2 con mapa (AMCL + MPPI omnidireccional)
+#
+# Cadena de velocidad (no se modifica el gate de seguridad):
+#   controller_server / behavior_server -> /nav2/cmd_vel_raw
+#   velocity_smoother  /nav2/cmd_vel_raw -> /cmd_vel_nav
+#   motion_safety_gate /cmd_vel_nav      -> /tlaloc/cmd_vel_safe -> MQTT -> firmware
+#
+# Decisiones (ver README):
+#   - Controlador MPPI con motion_model "Omni": la base es mecanum y puede moverse de lado.
+#     Se quitan PreferForwardCritic y PathAngleCritic (no se fuerza a "ir de frente").
+#   - AMCL con OmniMotionModel (modelo de ruido para bases holonomicas).
+#   - Velocidades por debajo de los limites del gate (0.40 m/s, 0.70 rad/s) y del firmware (25 %).
+#   - Contorno 0.63 x 0.51 m (ruedas incluidas). PROVISIONAL: medir el robot real con el brazo.
+# =====================================================================
+
+amcl:
+  ros__parameters:
+    robot_model_type: "nav2_amcl::OmniMotionModel"
+    base_frame_id: base_link
+    odom_frame_id: odom
+    global_frame_id: map
+    scan_topic: /scan
+    tf_broadcast: true
+    transform_tolerance: 0.5
+    laser_model_type: "likelihood_field"
+    laser_min_range: 0.20
+    laser_max_range: 10.0
+    max_beams: 60
+    min_particles: 500
+    max_particles: 1000                  # 29-nov: antes 2000, para bajar CPU
+    alpha1: 0.2
+    alpha2: 0.2
+    alpha3: 0.2
+    alpha4: 0.2
+    alpha5: 0.2          # solo se usa con el modelo Omni (ruido lateral)
+    update_min_d: 0.10
+    update_min_a: 0.10                   # 30-nov: antes 0.15
+    resample_interval: 1
+    recovery_alpha_fast: 0.0
+    recovery_alpha_slow: 0.0
+    z_hit: 0.8                           # 30-nov: antes 0.5 (confia mas en el LiDAR)
+    z_rand: 0.2                          # 30-nov: antes 0.5 (0.2 aun tolera el carton que no esta en el mapa)
+    z_max: 0.05
+    z_short: 0.05
+    sigma_hit: 0.1                       # 30-nov: antes 0.2 (error de 5-8 cm en RECOGER)
+    lambda_short: 0.1
+    laser_likelihood_max_dist: 2.0
+    pf_err: 0.05
+    pf_z: 0.99
+    save_pose_rate: 0.5
+    # El mapa se hace arrancando en la zona de INICIO: ese punto es (0, 0, 0) del mapa.
+    # Si el robot arranca en INICIO con la misma orientacion, no hace falta dar la pose en RViz.
+    set_initial_pose: true
+    initial_pose:
+      x: 0.000
+      y: 0.120
+      z: 0.0
+      yaw: 0.021
+
+map_server:
+  ros__parameters:
+    yaml_filename: ""      # lo pone el launch (argumento mapa:=...)
+
+bt_navigator:
+  ros__parameters:
+    global_frame: map
+    robot_base_frame: base_link
+    odom_topic: /odom
+    bt_loop_duration: 10
+    default_server_timeout: 200           # 1-dic: con 20 ms la primera meta fallaba (NUC cargada)
+    wait_for_service_timeout: 1000
+    navigators: ["navigate_to_pose", "navigate_through_poses"]
+    navigate_to_pose:
+      plugin: "nav2_bt_navigator::NavigateToPoseNavigator"
+    navigate_through_poses:
+      plugin: "nav2_bt_navigator::NavigateThroughPosesNavigator"
+
+controller_server:
+  ros__parameters:
+    controller_frequency: 10.0           # 29-nov: 20 Hz no le daba a la NUC (bajaba a 6-12 Hz). model_dt = 1/10
+    min_x_velocity_threshold: 0.001
+    min_y_velocity_threshold: 0.001      # mecanum: si usa vy
+    min_theta_velocity_threshold: 0.001
+    failure_tolerance: 0.3
+    progress_checker_plugins: ["progress_checker"]
+    goal_checker_plugins: ["general_goal_checker"]
+    controller_plugins: ["FollowPath"]
+
+    progress_checker:
+      plugin: "nav2_controller::SimpleProgressChecker"
+      required_movement_radius: 0.15     # 1-dic: antes 0.3; al girar en el lugar frente a RECOGER
+      movement_time_allowance: 20.0      # marcaba "Failed to make progress" (antes 15 s)
+
+    general_goal_checker:
+      plugin: "nav2_controller::SimpleGoalChecker"
+      stateful: True
+      xy_goal_tolerance: 0.10            # 10 cm: el brazo necesita llegar cerca de la mesa
+      yaw_goal_tolerance: 0.15           # ~9 grados
+
+    FollowPath:
+      plugin: "nav2_mppi_controller::MPPIController"
+      motion_model: "Omni"
+      time_steps: 30                     # horizonte 30 x 0.1 = 3.0 s (29-nov: antes 56 x 0.05)
+      model_dt: 0.1
+      batch_size: 1000                   # 2000 en el ejemplo de Nav2; 1000 para dejar CPU libre
+      iteration_count: 1
+      vx_std: 0.2
+      vy_std: 0.2
+      wz_std: 0.4
+      vx_max: 0.25
+      vx_min: -0.15
+      vy_max: 0.20
+      wz_max: 0.50
+      ax_max: 0.5
+      ax_min: -0.5
+      ay_max: 0.5
+      ay_min: -0.5
+      az_max: 1.0
+      prune_distance: 1.7
+      transform_tolerance: 0.3
+      temperature: 0.3
+      gamma: 0.015
+      visualize: false
+      regenerate_noises: false
+      TrajectoryVisualizer:
+        trajectory_step: 5
+        time_step: 3
+      critics: ["ConstraintCritic", "CostCritic", "GoalCritic", "GoalAngleCritic",
+                "PathAlignCritic", "PathFollowCritic", "TwirlingCritic"]
+      ConstraintCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 4.0
+      GoalCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 5.0
+        threshold_to_consider: 1.4
+      GoalAngleCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 3.0
+        threshold_to_consider: 0.5
+      CostCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 3.81
+        critical_cost: 300.0
+        consider_footprint: true
+        collision_cost: 1000000.0
+        near_goal_distance: 1.0
+        trajectory_point_step: 2
+      PathAlignCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 14.0
+        max_path_occupancy_ratio: 0.05
+        trajectory_point_step: 4
+        threshold_to_consider: 0.5
+        offset_from_furthest: 20
+        use_path_orientations: false
+      PathFollowCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 5.0
+        offset_from_furthest: 5
+        threshold_to_consider: 1.4
+      TwirlingCritic:                    # evita giros innecesarios mientras se traslada (omni)
+        enabled: true
+        cost_power: 1
+        cost_weight: 10.0
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      update_frequency: 5.0
+      publish_frequency: 2.0
+      global_frame: odom
+      robot_base_frame: base_link
+      transform_tolerance: 0.3
+      rolling_window: true
+      width: 3
+      height: 3
+      resolution: 0.05
+      footprint: "[[0.315, 0.255], [0.315, -0.255], [-0.315, -0.255], [-0.315, 0.255]]"
+      footprint_padding: 0.02
+      plugins: ["obstacle_layer", "inflation_layer"]
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: True
+        observation_sources: scan
+        scan:
+          topic: /scan
+          data_type: "LaserScan"
+          marking: True
+          clearing: True
+          max_obstacle_height: 2.0
+          raytrace_max_range: 3.0
+          raytrace_min_range: 0.0
+          obstacle_max_range: 2.5
+          obstacle_min_range: 0.20
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        cost_scaling_factor: 4.0         # 29-nov: antes 3.0 (el costo baja mas rapido al alejarse)
+        inflation_radius: 0.40           # 3-dic: 0.35 se acercaba demasiado (1-dic: 0.45, 29-nov: 0.55)
+      always_send_full_costmap: True
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      update_frequency: 1.0
+      publish_frequency: 1.0
+      global_frame: map
+      robot_base_frame: base_link
+      transform_tolerance: 0.3
+      resolution: 0.05
+      track_unknown_space: true
+      footprint: "[[0.315, 0.255], [0.315, -0.255], [-0.315, -0.255], [-0.315, 0.255]]"
+      footprint_padding: 0.02
+      plugins: ["static_layer", "obstacle_layer", "inflation_layer"]
+      static_layer:
+        plugin: "nav2_costmap_2d::StaticLayer"
+        map_subscribe_transient_local: True
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: True
+        observation_sources: scan
+        scan:
+          topic: /scan
+          data_type: "LaserScan"
+          marking: True
+          clearing: True
+          max_obstacle_height: 2.0
+          raytrace_max_range: 3.0
+          raytrace_min_range: 0.0
+          obstacle_max_range: 2.5
+          obstacle_min_range: 0.20
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        cost_scaling_factor: 4.0         # 29-nov: antes 3.0 (el costo baja mas rapido al alejarse)
+        inflation_radius: 0.40           # 3-dic: 0.35 se acercaba demasiado (1-dic: 0.45, 29-nov: 0.55)
+      always_send_full_costmap: True
+
+planner_server:
+  ros__parameters:
+    expected_planner_frequency: 1.0      # 29-nov: el BT replanea ~1 Hz; 20 solo llenaba el log de avisos
+    planner_plugins: ["GridBased"]
+    GridBased:
+      plugin: "nav2_navfn_planner::NavfnPlanner"
+      tolerance: 0.3
+      use_astar: true
+      allow_unknown: false
+
+behavior_server:
+  ros__parameters:
+    local_costmap_topic: local_costmap/costmap_raw
+    global_costmap_topic: global_costmap/costmap_raw
+    local_footprint_topic: local_costmap/published_footprint
+    global_footprint_topic: global_costmap/published_footprint
+    cycle_frequency: 10.0
+    behavior_plugins: ["spin", "backup", "drive_on_heading", "wait"]
+    spin:
+      plugin: "nav2_behaviors::Spin"
+    backup:
+      plugin: "nav2_behaviors::BackUp"
+    drive_on_heading:
+      plugin: "nav2_behaviors::DriveOnHeading"
+    wait:
+      plugin: "nav2_behaviors::Wait"
+    local_frame: odom
+    global_frame: map
+    robot_base_frame: base_link
+    transform_tolerance: 0.3
+    simulate_ahead_time: 2.0
+    max_rotational_vel: 0.5
+    min_rotational_vel: 0.2
+    rotational_acc_lim: 1.0
+
+velocity_smoother:
+  ros__parameters:
+    smoothing_frequency: 20.0
+    scale_velocities: False
+    feedback: "OPEN_LOOP"
+    max_velocity: [0.25, 0.20, 0.50]
+    min_velocity: [-0.15, -0.20, -0.50]
+    max_accel: [0.5, 0.5, 1.0]
+    max_decel: [-0.5, -0.5, -1.0]
+    odom_topic: "odom"
+    odom_duration: 0.1
+    deadband_velocity: [0.0, 0.0, 0.0]
+    velocity_timeout: 1.0
+
+lifecycle_manager_localization:
+  ros__parameters:
+    autostart: true
+    node_names: ["map_server", "amcl"]
+
+lifecycle_manager_navigation:
+  ros__parameters:
+    autostart: true
+    node_names: ["controller_server", "planner_server", "behavior_server", "velocity_smoother", "bt_navigator"]

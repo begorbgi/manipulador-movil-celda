@@ -1,0 +1,20 @@
+vel 2 3000
+[MOVE] ID=1 vel_salida=2000 miligrados/s max_ms=3000; PARAR o ! para cancelar.
+[MOVING] ID=1 delta_salida_mdeg=11 error=00000000
+[MOVING] ID=1 delta_salida_mdeg=191 error=00000000
+[MOVING] ID=1 delta_salida_mdeg=810 error=00000000
+IDLE enviado al motor seleccionado.
+[RESULT] ID=1 INCOMPLETO/CANCELADO delta_salida_mdeg=1039 IDLE confirmado; eje liberado.
+
+CAN[1,ID temporal]> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Linea demasiado larga: descartada completa.
+
+CAN[1,ID temporal]> estado
+bus* ID=1 presente HB=1200 state=1 error=00000000 ratio_x100=4800
+  pos_motor_mrev=-175 vel_motor_mrev_s=11 edad_enc_ms=9
+  bus_mV=24307 edad_ms=10
+
+CAN[1,ID temporal]> 
+RX=24365 rearme_fallos=0 ESR=00040080 TEC=0 REC=0 FXOSC=16MHz CAN=500k
+
+CAN[1,ID temporal]> 

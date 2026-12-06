@@ -1,0 +1,8 @@
+[ vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=1623 state=1 error=00000000 enc=16233 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=1633 state=1 error=00000000 enc=16334 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=1643 state=1 error=00000000 enc=16435 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=1653 state=1 error=00000000 enc=16535 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=1663 state=1 error=00000000 enc=16636 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=1673 state=1 error=00000000 enc=16737 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+

@@ -1,0 +1,63 @@
+[REC=0
+[DATA] MONITOR HB=989 state=1 error=00000000 enc=9890 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=999 state=1 error=00000000 enc=9991 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=1009 state=1 error=00000000 enc=10092 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=1019 state=1 error=00000000 enc=10193 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=1029 state=1 error=00000000 enc=10294 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=1039 state=1 error=00000000 enc=10395 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+
+====================================
+ NXP S32K312 - DIAGNOSTICO CAN GIM
+====================================
+CAN0: 500 kbit/s
+UART6: 115200
+Node ID: 1
+GIM8108-48: verificar enlace, habilitar y probar movimiento acotado.
+[LINK] BEGIN READ_ONLY node=1 query=Get_Bus_Voltage ID=0x037 RTR=1
+[LINK] BASELINE_2500MS voltage_frames=0 HB=26
+[LINK] REQUEST 1 RTR DLC=8
+TX terminada segun RTD (ver TEC/ESR1)
+[LINK] TX=COMPLETE response_frames=1 TEC=0 ESR=00040040
+[LINK] BUS_VOLTAGE=24346 mV
+[LINK] PASS: TX completada y respuesta especifica no observada durante baseline.
+[DATA_TX] GetBusVoltage ID=037 RTR=0 DLC=0 timing=0
+TX terminada segun RTD (ver TEC/ESR1)
+[DATA_TX] result=OK replies=1 TEC=0
+[DATA_TX] GetBusVoltage ID=037 RTR=0 DLC=4 timing=0
+TX NO confirmada, estado final=2
+TX ESR acumulado=0x000420C2 ACK=1 BIT0=0 BIT1=0 CRC=0 FORM=0 STUFF=0
+[DATA_TX] result=FAIL replies=0 TEC=16
+[DATA_TX] GetBusVoltage ID=037 RTR=0 DLC=8 timing=0
+TX NO confirmada, estado final=2
+TX ESR acumulado=0x0004A4C2 ACK=1 BIT0=0 BIT1=1 CRC=0 FORM=0 STUFF=1
+[DATA_TX] result=FAIL replies=0 TEC=16
+[DATA_TX] GetBusVoltage ID=037 RTR=0 DLC=8 timing=1
+TX NO confirmada, estado final=2
+TX ESR acumulado=0x000420C2 ACK=1 BIT0=0 BIT1=0 CRC=0 FORM=0 STUFF=0
+[DATA_TX] result=FAIL replies=0 TEC=16
+[DATA_TX] GetBusVoltage ID=037 RTR=0 DLC=8 timing=2
+TX NO confirmada, estado final=2
+TX ESR acumulado=0x0004A442 ACK=1 BIT0=0 BIT1=1 CRC=0 FORM=0 STUFF=1
+[DATA_TX] result=FAIL replies=0 TEC=16
+[DATA_TX] FAIL: RTR funciona pero no se valido trama de datos de 8 bytes.
+[MOTION] OMITIDO: enlace no confirmado.
+[DATA] MONITOR HB=10 state=1 error=00000000 enc=101 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=20 state=1 error=00000000 enc=202 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=30 state=1 error=00000000 enc=303 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=40 state=1 error=00000000 enc=403 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=50 state=1 error=00000000 enc=504 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=60 state=1 error=00000000 enc=605 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=70 state=1 error=00000000 enc=706 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=81 state=1 error=00000000 enc=807 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=91 state=1 error=00000000 enc=907 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=101 state=1 error=00000000 enc=1008 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=111 state=1 error=00000000 enc=1109 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=121 state=1 error=00000000 enc=1210 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=131 state=1 error=00000000 enc=1311 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=141 state=1 error=00000000 enc=1411 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=151 state=1 error=00000000 enc=1512 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=161 state=1 error=00000000 enc=1613 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=171 state=1 error=00000000 enc=1714 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=181 state=1 error=00000000 enc=1815 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=191 state=1 error=00000000 enc=1915 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+

@@ -1,0 +1,21 @@
+# slam_toolbox (online async) para el AMR Tlaloc: RPLidar A1 (~7 Hz, ~12 m) + odometria EKF.
+# Probado el 27-nov: /scan 7.1 Hz, /odom 28.5 Hz, CPU total ~36 % con todo corriendo.
+slam_toolbox:
+  ros__parameters:
+    odom_frame: odom
+    map_frame: map
+    base_frame: base_link
+    scan_topic: /scan
+    mode: mapping
+    resolution: 0.05              # 5 cm por celda
+    min_laser_range: 0.20         # ignora reflejos del propio robot
+    max_laser_range: 10.0         # el A1 llega a ~12 m; se recorta por confiabilidad
+    minimum_travel_distance: 0.2  # agrega un escaneo al grafo cada 20 cm ...
+    minimum_travel_heading: 0.2   # ... o cada ~11 grados de giro
+    map_update_interval: 2.0
+    transform_publish_period: 0.02
+    transform_timeout: 0.2
+    tf_buffer_duration: 30.0
+    do_loop_closing: true
+    use_scan_matching: true
+    debug_logging: false

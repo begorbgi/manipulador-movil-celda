@@ -1,0 +1,10 @@
+build/
+install/
+log/
+__pycache__/
+*.pyc
+Debug*/
+Release*/
+*.env
+*.bag
+*.db3

@@ -1,0 +1,36 @@
+[000 enc=0 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=3 state=1 error=00000000 enc=0 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=3 state=1 error=00000000 enc=0 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=3 state=1 error=00000000 enc=0 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=3 state=1 error=00000000 enc=0 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=3 state=1 error=00000000 enc=0 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+
+====================================
+ NXP S32K312 - DIAGNOSTICO CAN GIM
+====================================
+CAN0: 500 kbit/s
+UART6: 115200
+Node ID: 1
+PRUEBA DE COMUNICACION RTR: sin habilitar ni mover el motor.
+[LINK] BEGIN READ_ONLY node=1 query=Get_Bus_Voltage ID=0x037 RTR=1
+[LINK] BASELINE_2500MS voltage_frames=0 HB=26
+[LINK] REQUEST 1 RTR DLC=8
+TX terminada segun RTD (ver TEC/ESR1)
+[LINK] TX=COMPLETE response_frames=1 TEC=0 ESR=00040040
+[LINK] BUS_VOLTAGE=24349 mV
+[LINK] PASS: TX completada y respuesta especifica no observada durante baseline.
+[DATA] MONITOR HB=10 state=1 error=00000000 enc=100 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=20 state=1 error=00000000 enc=200 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=30 state=1 error=00000000 enc=301 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=40 state=1 error=00000000 enc=402 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=50 state=1 error=00000000 enc=503 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=60 state=1 error=00000000 enc=604 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=70 state=1 error=00000000 enc=704 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=81 state=1 error=00000000 enc=805 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=91 state=1 error=00000000 enc=906 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=101 state=1 error=00000000 enc=1007 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=111 state=1 error=00000000 enc=1108 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=121 state=1 error=00000000 enc=1209 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=131 state=1 error=00000000 enc=1309 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=141 state=1 error=00000000 enc=1410 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+

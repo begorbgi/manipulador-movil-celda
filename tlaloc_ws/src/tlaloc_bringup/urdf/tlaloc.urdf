@@ -1,0 +1,350 @@
+<?xml version="1.0"?>
+<!--
+  Descripcion del AMR Tlaloc (version 3, 29-nov-2026: se agrega el cobot de 4 GDL).
+
+  Convenciones (REP-103 / REP-105):
+    base_link : centro del robot (punto medio entre las 4 ruedas), a nivel del PISO.
+                x hacia el frente (lado del segundo piso / LiDAR), y hacia la izquierda, z hacia arriba.
+
+  MEDIDAS (cinta, ~1 cm):
+    - Centros de rueda: 0.424 m entre izquierda y derecha y entre frente y atras.
+    - Rueda: radio 0.10304 m, ancho 0.08366 m.
+    - Chasis inferior (perfil Bosch 20 mm): 0.57 m largo x 0.335 m ancho.
+      Cuerpo de 0.25 m de alto: de z = 0.023 (parte de abajo) a z = 0.273 (MDF de arriba).
+    - Piso de MDF intermedio (bateria y NUC): cara superior a z = 0.178.
+    - Segundo piso (perfil Bosch 20 mm + MDF), al FRENTE: 0.31 m largo x 0.33 m ancho,
+      4 patas de 0.095 m con el MDF; cara superior del MDF a z = 0.273.
+      SUPUESTO: su orilla delantera coincide con la del chasis (x = +0.285).
+    - IMU: (0.11, 0, 0.185).  LiDAR: (0.185, 0, 0.315) con giro de 90 grados en z
+      (medido: el objeto de enfrente aparecia a -90 grados en el marco del LiDAR).
+    - Cobot (atras), medido el 29-nov: base atornillada a z = 0.08; eje de q1 a 18.5 cm del
+      borde trasero (x = -0.100), centrado a lo ancho; origen DH (primer motor) a z = 0.28.
+      q1 = 0 apunta al frente. Cinematica (tabla DH del CAD, igual que el firmware de la S32K312):
+      d1 = 0.17995, a2 = 0.41761, a3 = 0.380, a4 = 0.280 (al centro de los dedos),
+      offsets th2 = +13.091, th3 = -165.361, th4 = +180 grados; signos (1, 1, -1, 1).
+      Los angulos q1..q4 (rad, desde el reposo) llegan por /tlaloc/joint_states desde brazo_nxp.
+      PENDIENTE: desfase lateral del plano del brazo (0.0755 m, no se sabe hacia que lado).
+
+  Contorno total en planta (ruedas incluidas): 0.63 m x 0.51 m (las ruedas sobresalen del chasis).
+
+  Los nombres de las articulaciones de rueda son los que publica wheel_monitor en
+  /tlaloc/joint_states, para que las ruedas giren en RViz.
+  La IMU tambien la publica el TF estatico de localization.launch.py: deben coincidir.
+-->
+<robot name="tlaloc">
+
+  <material name="aluminio"><color rgba="0.75 0.75 0.78 1.0"/></material>
+  <material name="mdf"><color rgba="0.80 0.68 0.50 1.0"/></material>
+  <material name="rueda"><color rgba="0.15 0.15 0.15 1.0"/></material>
+  <material name="sensor"><color rgba="0.10 0.35 0.80 1.0"/></material>
+
+  <link name="base_link"/>
+
+  <!-- ===================== Chasis inferior (motores, drivers) =====================
+       De z = 0.023 a z = 0.172 (0.149 m); encima va el MDF intermedio. -->
+  <link name="chassis_link">
+    <visual>
+      <geometry><box size="0.57 0.335 0.149"/></geometry>
+      <material name="aluminio"/>
+    </visual>
+    <collision>
+      <geometry><box size="0.57 0.335 0.149"/></geometry>
+    </collision>
+  </link>
+  <joint name="chassis_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="chassis_link"/>
+    <origin xyz="0 0 0.0975" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ===================== Piso intermedio de MDF (bateria + NUC) ===================== -->
+  <link name="piso_medio_link">
+    <visual>
+      <geometry><box size="0.57 0.335 0.006"/></geometry>
+      <material name="mdf"/>
+    </visual>
+  </link>
+  <joint name="piso_medio_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="piso_medio_link"/>
+    <origin xyz="0 0 0.175" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ===================== Segundo piso (al frente) =====================
+       Origen del link: centro del MDF de arriba. Patas de perfil 20 mm en las esquinas. -->
+  <link name="segundo_piso_link">
+    <visual>
+      <geometry><box size="0.31 0.33 0.006"/></geometry>
+      <material name="mdf"/>
+    </visual>
+    <visual>
+      <origin xyz="0.145 0.155 -0.0475" rpy="0 0 0"/>
+      <geometry><box size="0.02 0.02 0.089"/></geometry>
+      <material name="aluminio"/>
+    </visual>
+    <visual>
+      <origin xyz="0.145 -0.155 -0.0475" rpy="0 0 0"/>
+      <geometry><box size="0.02 0.02 0.089"/></geometry>
+      <material name="aluminio"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.145 0.155 -0.0475" rpy="0 0 0"/>
+      <geometry><box size="0.02 0.02 0.089"/></geometry>
+      <material name="aluminio"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.145 -0.155 -0.0475" rpy="0 0 0"/>
+      <geometry><box size="0.02 0.02 0.089"/></geometry>
+      <material name="aluminio"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.0445" rpy="0 0 0"/>
+      <geometry><box size="0.31 0.33 0.095"/></geometry>
+    </collision>
+  </link>
+  <joint name="segundo_piso_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="segundo_piso_link"/>
+    <origin xyz="0.13 0 0.270" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ===================== Ruedas mecanum =====================
+       rpy="1.5708 0 0" acuesta el cilindro para que su eje quede en y. -->
+  <link name="front_left_wheel_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.10304" length="0.08366"/></geometry>
+      <material name="rueda"/>
+    </visual>
+  </link>
+  <joint name="front_left_wheel" type="continuous">
+    <parent link="base_link"/>
+    <child link="front_left_wheel_link"/>
+    <origin xyz="0.212 0.212 0.10304" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <link name="front_right_wheel_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.10304" length="0.08366"/></geometry>
+      <material name="rueda"/>
+    </visual>
+  </link>
+  <joint name="front_right_wheel" type="continuous">
+    <parent link="base_link"/>
+    <child link="front_right_wheel_link"/>
+    <origin xyz="0.212 -0.212 0.10304" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <link name="rear_left_wheel_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.10304" length="0.08366"/></geometry>
+      <material name="rueda"/>
+    </visual>
+  </link>
+  <joint name="rear_left_wheel" type="continuous">
+    <parent link="base_link"/>
+    <child link="rear_left_wheel_link"/>
+    <origin xyz="-0.212 0.212 0.10304" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <link name="rear_right_wheel_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.10304" length="0.08366"/></geometry>
+      <material name="rueda"/>
+    </visual>
+  </link>
+  <joint name="rear_right_wheel" type="continuous">
+    <parent link="base_link"/>
+    <child link="rear_right_wheel_link"/>
+    <origin xyz="-0.212 -0.212 0.10304" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- ===================== IMU (MPU-6500) =====================
+       Igual al TF estatico de localization.launch.py. -->
+  <link name="imu_link">
+    <visual>
+      <geometry><box size="0.025 0.020 0.004"/></geometry>
+      <material name="sensor"/>
+    </visual>
+  </link>
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="0.11 0 0.185" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ===================== LiDAR RPLidar A1 =====================
+       Origen = plano de medicion. Montado girado 90 grados (su "0 grados" apunta a la izquierda
+       del robot). El nombre debe coincidir con header.frame_id de /scan. -->
+  <link name="laser">
+    <visual>
+      <origin xyz="0 0 -0.02" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.035" length="0.04"/></geometry>
+      <material name="sensor"/>
+    </visual>
+  </link>
+  <joint name="laser_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="laser"/>
+    <origin xyz="0.185 0 0.315" rpy="0 0 1.5708"/>
+  </joint>
+
+  <!-- ===================== COBOT 4 GDL (atras) =====================
+       Cadena: base_link -> cobot_base (fijo, origen DH) -> q1 (z) -> q2 -> q3 -> q4 -> cobot_tcp.
+       Cada articulacion de q2..q4 gira en el plano vertical del brazo. Los offsets fijos de la
+       tabla DH van en el rpy de cada <origin>, para que q = 0 sea el reposo del firmware y la
+       pose de TRABAJO (0, -29.8, -2.1, 0 grados) deje el tubo de abajo horizontal.
+       Formas simples (cilindros y cajas), no la malla del CAD. -->
+  <material name="cobot_blanco"><color rgba="0.95 0.95 0.95 1.0"/></material>
+  <material name="cobot_negro"><color rgba="0.12 0.12 0.12 1.0"/></material>
+  <material name="cobot_tubo"><color rgba="0.70 0.72 0.75 1.0"/></material>
+
+  <!-- Pedestal negro (fijo): de la base atornillada (z = 0.08) al primer motor (z = 0.28) -->
+  <link name="cobot_pedestal">
+    <visual>
+      <geometry><cylinder radius="0.07" length="0.20"/></geometry>
+      <material name="cobot_negro"/>
+    </visual>
+  </link>
+  <joint name="cobot_pedestal_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="cobot_pedestal"/>
+    <origin xyz="-0.100 0 0.18" rpy="0 0 0"/>
+  </joint>
+
+  <link name="cobot_base"/>
+  <joint name="cobot_base_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="cobot_base"/>
+    <origin xyz="-0.100 0 0.28" rpy="0 0 0"/>
+  </joint>
+
+  <!-- q1: giro de la base (positivo = hacia la izquierda) -->
+  <link name="cobot_link1">
+    <visual>
+      <origin xyz="0 0 0.0721" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.0993" length="0.1052"/></geometry>
+      <material name="cobot_negro"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0.17995" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.0552" length="0.12"/></geometry>
+      <material name="cobot_blanco"/>
+    </visual>
+  </link>
+  <joint name="cobot_q1" type="revolute">
+    <parent link="cobot_base"/>
+    <child link="cobot_link1"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.5708" upper="1.5708" effort="50" velocity="1.0"/>
+  </joint>
+
+  <!-- q2: hombro. El eje x de cobot_link2 va del hombro al codo (linea a2 de la tabla DH);
+       el tubo de abajo va 16.709 grados por debajo de esa linea. -->
+  <link name="cobot_link2">
+    <visual>
+      <origin xyz="0.1916 0 -0.0575" rpy="0 1.86242 0"/>
+      <geometry><cylinder radius="0.025" length="0.40"/></geometry>
+      <material name="cobot_tubo"/>
+    </visual>
+    <visual>
+      <origin xyz="0.40 0 -0.057" rpy="0 0 0"/>
+      <geometry><box size="0.08 0.08 0.17"/></geometry>
+      <material name="cobot_blanco"/>
+    </visual>
+  </link>
+  <joint name="cobot_q2" type="revolute">
+    <parent link="cobot_link1"/>
+    <child link="cobot_link2"/>
+    <!-- 30-nov: desfase lateral del plano del brazo (GEO_LATERAL del firmware), hacia la derecha -->
+    <origin xyz="0 -0.0755 0.17995" rpy="0 0.22848 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.1416" upper="0" effort="50" velocity="1.0"/>
+  </joint>
+
+  <!-- q3: codo (signo -1 en el firmware, por eso el eje va en -y) -->
+  <link name="cobot_link3">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.05" length="0.08"/></geometry>
+      <material name="cobot_negro"/>
+    </visual>
+    <visual>
+      <origin xyz="0.19 0 0" rpy="0 1.5708 0"/>
+      <geometry><cylinder radius="0.02" length="0.38"/></geometry>
+      <material name="cobot_tubo"/>
+    </visual>
+  </link>
+  <joint name="cobot_q3" type="revolute">
+    <parent link="cobot_link2"/>
+    <child link="cobot_link3"/>
+    <origin xyz="0.41761 0 0" rpy="0 -2.88609 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-5.4978" upper="0" effort="50" velocity="1.0"/>
+  </joint>
+
+  <!-- q4: muneca + pinza (eje x de cobot_link4 a lo largo de la pinza) -->
+  <link name="cobot_link4">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.0545" length="0.07"/></geometry>
+      <material name="cobot_negro"/>
+    </visual>
+    <visual>
+      <origin xyz="0.06 0 0" rpy="0 1.5708 0"/>
+      <geometry><cylinder radius="0.0484" length="0.12"/></geometry>
+      <material name="cobot_blanco"/>
+    </visual>
+    <visual>
+      <origin xyz="0.150 0 0.0212" rpy="0 0 0"/>
+      <geometry><box size="0.130 0.080 0.080"/></geometry>
+      <material name="cobot_negro"/>
+    </visual>
+    <visual>
+      <origin xyz="0.256 0 -0.0027" rpy="0 0 0"/>
+      <geometry><box size="0.081 0.050 0.025"/></geometry>
+      <material name="cobot_blanco"/>
+    </visual>
+  </link>
+  <joint name="cobot_q4" type="revolute">
+    <parent link="cobot_link3"/>
+    <child link="cobot_link4"/>
+    <origin xyz="0.38 0 0" rpy="0 3.14159 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-5.2360" upper="1.0472" effort="50" velocity="1.0"/>
+  </joint>
+
+  <!-- Centro de los dedos (TCP) -->
+  <link name="cobot_tcp"/>
+  <joint name="cobot_tcp_joint" type="fixed">
+    <parent link="cobot_link4"/>
+    <child link="cobot_tcp"/>
+    <origin xyz="0.28 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- 30-nov: camara (Logitech Brio 100) montada en la pinza, apuntando paralela a ella.
+       Medido con la pinza horizontal: lente 6.14 cm detras del centro de los dedos (TCP),
+       5.6 cm arriba y centrado. cobot_link4: x a lo largo de la pinza, z hacia arriba de la pinza. -->
+  <link name="camera_link"/>
+  <joint name="camera_joint" type="fixed">
+    <parent link="cobot_link4"/>
+    <child link="camera_link"/>
+    <origin xyz="0.2186 0 0.056" rpy="0 0 0"/>
+  </joint>
+  <!-- Marco optico (REP 103): z adelante, x derecha, y abajo. Es el frame_id de hw_triangulation. -->
+  <link name="camera_optical_frame"/>
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_optical_frame"/>
+    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+  </joint>
+
+</robot>

@@ -1,0 +1,82 @@
+CMD: usar 1
+usar 1
+* ID=1 presente HB=931 state=1 error=00000000 ratio_x100=4800
+  pos_motor_mrev=-294 vel_motor_mrev_s=-9 edad_enc_ms=11
+  bus_mV=24302 edad_ms=58717
+
+CAN[1]> CMD: mover 1
+mover 1
+[MOVE] ID=1 delta_salida=1000 miligrados max_ms=2133; PARAR o ! para cancelar.
+[MOVING] ID=1 delta_salida_mdeg=338 error=00000000
+[MOVING] ID=1 delta_salida_mdeg=963 error=00000000
+[RESULT] ID=1 OK delta_salida_mdeg=956 IDLE confirmado; eje liberado.
+
+CAN[1]> CMD: mover -1
+mover -1
+[MOVE] ID=1 delta_salida=-1000 miligrados max_ms=2133; PARAR o ! para cancelar.
+[MOVING] ID=1 delta_salida_mdeg=-387 error=00000000
+[MOVING] ID=1 delta_salida_mdeg=-910 error=00000000
+[MOVING] ID=1 delta_salida_mdeg=-1102 error=00000000
+[RESULT] ID=1 OK delta_salida_mdeg=-1100 IDLE confirmado; eje liberado.
+
+CAN[1]> CMD: id 2 unico
+id 2 unico
+ID temporal 1 -> 2 CONFIRMADO por heartbeat. Seleccionado=2.
+Sin guardar se pierde al reiniciar el motor. GUARDAR CONFIRMAR guarda TODA la configuracion y reinicia.
+
+CAN[2,ID temporal]> CMD: estado
+estado
+* ID=2 presente HB=6 state=1 error=00000000 ratio_x100=4800
+  pos_motor_mrev=-313 vel_motor_mrev_s=15 edad_enc_ms=8
+  bus_mV=24301 edad_ms=10
+
+CAN[2,ID temporal]> CMD: buscar
+buscar
+Buscando: escuchar heartbeat y consultar voltaje en IDs 0..62 (500 kbit/s).
+* ID=2 presente HB=41 state=1 error=00000000 ratio_x100=4800
+  pos_motor_mrev=-313 vel_motor_mrev_s=-7 edad_enc_ms=6
+  bus_mV=24301 edad_ms=3448
+IDs presentes=1 (no distingue motores que compartan ID).
+
+CAN[2,ID temporal]> CMD: usar 1
+usar 1
+Ese ID no respondio. Seleccion anterior conservada.
+
+CAN[2,ID temporal]> CMD: usar 2
+usar 2
+* ID=2 presente HB=43 state=1 error=00000000 ratio_x100=4800
+  pos_motor_mrev=-313 vel_motor_mrev_s=-11 edad_enc_ms=14
+  bus_mV=24301 edad_ms=3696
+
+CAN[2,ID temporal]> CMD: mover 1
+mover 1
+[MOVE] ID=2 delta_salida=1000 miligrados max_ms=2133; PARAR o ! para cancelar.
+[MOVING] ID=2 delta_salida_mdeg=343 error=00000000
+[MOVING] ID=2 delta_salida_mdeg=869 error=00000000
+[MOVING] ID=2 delta_salida_mdeg=1092 error=00000000
+[RESULT] ID=2 OK delta_salida_mdeg=1091 IDLE confirmado; eje liberado.
+
+CAN[2,ID temporal]> CMD: mover -1
+mover -1
+[MOVE] ID=2 delta_salida=-1000 miligrados max_ms=2133; PARAR o ! para cancelar.
+[MOVING] ID=2 delta_salida_mdeg=-370 error=00000000
+[MOVING] ID=2 delta_salida_mdeg=-995 error=00000000
+[MOVING] ID=2 delta_salida_mdeg=-1095 error=00000000
+[RESULT] ID=2 OK delta_salida_mdeg=-1095 IDLE confirmado; eje liberado.
+
+CAN[2,ID temporal]> CMD: id 1 unico
+id 1 unico
+ID temporal 2 -> 1 CONFIRMADO por heartbeat. Seleccionado=1.
+Sin guardar se pierde al reiniciar el motor. GUARDAR CONFIRMAR guarda TODA la configuracion y reinicia.
+
+CAN[1,ID temporal]> CMD: estado
+estado
+* ID=1 presente HB=7 state=1 error=00000000 ratio_x100=4800
+  pos_motor_mrev=-314 vel_motor_mrev_s=7 edad_enc_ms=12
+  bus_mV=24309 edad_ms=11
+
+CAN[1,ID temporal]> CMD: bus
+bus
+RX=11247 rearme_fallos=0 ESR=00040080 TEC=0 REC=0 FXOSC=16MHz CAN=500k
+
+CAN[1,ID temporal]> 

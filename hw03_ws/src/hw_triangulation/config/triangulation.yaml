@@ -1,0 +1,115 @@
+# Parametros de hw_triangulation.
+# Todo lo marcado PLACEHOLDER debe reemplazarse con valores medidos.
+hw_triangulation:
+  ros__parameters:
+    image_topic: /camera/image_raw
+    output_topic: /triangulation/object_position
+    frame_id: camera_optical_frame
+    # Una imagen solo se usa si su edad (ahora - header.stamp) es menor.
+    max_frame_age_s: 0.15
+    # La captura espera una imagen con stamp posterior a la llamada.
+    frame_wait_timeout_s: 1.0
+
+    # ---------------- Intrinsecos (1280x720) ----------------
+    # PLACEHOLDER: deben reemplazarse por una calibracion con tablero
+    # (calibrate_camera -> config/camera_intrinsics.yaml). Si ese archivo
+    # existe, se usa en lugar de estos valores.
+    # fx = fy = 1325 sale de un FOV diagonal de ~58 grados (dato de
+    # catalogo de la Brio 100) para 1280x720: (1468.6 / 2) / tan(29 deg).
+    fx: 1325.0        # PLACEHOLDER
+    fy: 1325.0        # PLACEHOLDER
+    cx: 640.0         # PLACEHOLDER (centro de la imagen)
+    cy: 360.0         # PLACEHOLDER (centro de la imagen)
+    # Vacio = buscar share/hw_triangulation/config/camera_intrinsics.yaml
+    intrinsics_file: ''
+
+    # ---------------- Pose de la toma 2 ----------------
+    # Toma 1 = pose A del robot = origen (0,0,0), rotacion identidad.
+    # Toma 2 = pose B: el robot sube la camara (inclinada ~35 deg bajo la
+    # horizontal) sin girarla -> la base tiene componentes en y y z.
+    #
+    # MEDIDA el 30-11-2026 con measure_baseline (tablero acostado, 8 pares,
+    # alineados con los fondos; validacion RMS 0.35 mm):
+    #   pose A = TCP (252, -75, 597) mm, pose B = TCP (252, -75, 697) mm,
+    #   pinza ~ -33 deg (robot movido por comandos).
+    # Es la base entre el FONDO A y el FONDO B (requiere align.enabled).
+    # VOLVER A MEDIR si cambian las poses A/B, si la camara se mueve en su
+    # soporte o si se recalibra la camara (README, seccion 3.3).
+    baseline_m: [0.00238, -0.08904, -0.04438]   # 2-dic tablero, RMS 0.38 mm
+    rotation_deg: [-0.150, -0.190, 0.038]    # [rx, ry, rz], R = Rz Ry Rx
+
+    # ---------------- Escena ----------------
+    distance_m: 0.50        # distancia camara-objeto (solo para el detector)
+    object_height_m: 0.07   # alto del prisma
+
+    # ---------------- Validaciones ----------------
+    min_parallax_sin: 0.001   # |d1 x d2| minimo
+    max_ray_gap_m: 0.005      # aviso si los rayos pasan a mas de 5 mm
+    # |v2 - v1| solo vale para movimiento puro en x; con el robot moviendo
+    # la camara en vertical v cambia 100-200 px -> desactivada (0).
+    max_v_shift_px: 0.0
+    # Distancia de la toma 2 a su linea epipolar (cualquier base). Detecta
+    # errores laterales de la base o de la deteccion; NO detecta errores de
+    # inclinacion ni de longitud de la base. 0 = desactivada.
+    max_epipolar_px: 16.0   # 3-dic: 6.0 rechazaba la referencia por 6.56 px
+    # Un fondo por toma: capture_background (pose A) y
+    # capture_background_2 (pose B), ambos con la mesa vacia.
+    background_per_shot: true
+    reject_on_reflection: false
+
+    # ---------------- Detector por resta de fondo ----------------
+    # TODOS son PLACEHOLDERS: calibrar con debug_snapshot en el montaje real.
+    detector:
+      diff_threshold: 0.0           # 0 = Otsu; >0 = umbral fijo (0-255)
+      min_diff_threshold: 15.0      # piso del umbral de Otsu
+      blur_ksize: 5
+      open_ksize: 5
+      close_ksize: 15
+      # 2000 px es un minimo conservador; a 50 cm el prisma ocupa
+      # aprox. 10 000-25 000 px. Subirlo si aparecen falsos blobs.
+      min_area_px: 2000
+      top_face_percentile: 0.0      # 0 = Otsu dentro del blob; >0 = percentil
+      top_face_max_local_std: 12.0  # uniformidad (desv. est. local 7x7)
+      top_face_min_fraction: 0.05   # area minima de la cara / area del blob
+      reflection_ratio: 1.6         # alto blob > 1.6 x alto esperado -> reflejo
+      # Punto reportado: plate_quad = cruce de diagonales de la placa
+      # superior (pieza final; desv. 0.1-0.4 px en las fotos del 30-11);
+      # top_face = region brillante (saltaba 16-20 px con la pieza final).
+      centroid_method: plate_quad
+      plate_min_width_fraction: 0.6
+      # 3-dic: area de interes (fraccion ignorada en cada borde). La izquierda
+      # de la foto B ve sillas/personas detras de la mesa.
+      roi_izq: 0.22
+      roi_der: 0.03
+      roi_arriba: 0.03
+      roi_abajo: 0.0
+      separar_ksize: 15             # 3-dic: elegir la pieza sin las lineas delgadas pegadas
+
+    # ---------------- Alineacion con el fondo de la pose ----------------
+    # Cada visita del robot a A o B cambia la inclinacion hasta ~0.5 deg
+    # (imagen 0-13 px en vertical). Cada toma se alinea con el fondo de su
+    # pose antes de detectar (ver pipeline.py). Sin esto la profundidad
+    # variaba 9 mm (desv.); con esto 0.2 mm.
+    align:
+      enabled: true
+      required: true             # rechazar la toma si no se puede alinear
+      max_shift_px: 200.0   # 30-11: el AMR no se estaciona igual (varios cm de lado)
+      min_cc: 0.7           # 1-dic: con 0.8 rechazo una toma buena (0.796) al cambiar la luz
+      exclude_bottom_px: 70      # la pinza se ve abajo
+      piece_margin_px: 40
+      # 3-dic: alinear solo con la mesa (sin la pared de arriba)
+      exclude_top_1: 0.30
+      exclude_top_2: 0.50
+
+    # ---------------- Depuracion ----------------
+    debug_dir: ~/triangulation_debug
+    save_shots: true
+
+# ---------------- Transformada camara -> gripper ----------------
+# PLACEHOLDER, NO DEFINIDA Y NO IMPLEMENTADA. La distancia camara-gripper y la
+# geometria del gripper aun no se conocen. El nodo NO lee este bloque y
+# publica en camera_optical_frame. Cuando se definan, se publicara un TF
+# estatico gripper <- camera_optical_frame; formato previsto:
+# camera_to_gripper:
+#   translation_m: [?, ?, ?]
+#   rotation_rpy_deg: [?, ?, ?]

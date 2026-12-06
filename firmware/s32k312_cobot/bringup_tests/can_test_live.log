@@ -1,0 +1,96 @@
+
+
+===== LOOPBACK INTERNO =====
+No manda tramas al motor.
+TX ID=0x555 inicio=0
+TX terminada segun RTD (ver TEC/ESR1)
+LOOPBACK: TX=OK RX_echo=1
+CAN restaurado a NORMAL.
+
+========== MENU ==========
+H - Estado completo
+L - Loopback interno
+T - Prueba TX IDLE (una vez)
+V/B - Velocidad +/-0.1 rev/s (2 s)
+P/N - Posicion +/-0.125 rev (2 s)
+S - Parar / IDLE
+==========================
+Opcion: 
+
+
+===== ESTADO CAN =====
+RX=3968 HB=157 ENC=1568 ultimoID=0x029 rearme=0
+Motor State=1 Error=0x00000000 Flags=0x80 HB_age=25 ms
+CAN Start=1 ListenOnly=0 ESR1=0x00040080 TEC=0 REC=0
+CAN_EN(PTC21)=1 STB_N(PTC20)=1
+PTA7_TX MSCR=0x00200004 ALT=4 OBE=1
+PTC23_ERR_N=1 MSCR87=0x00080000 IBE=1
+======================
+
+========== MENU ==========
+H - Estado completo
+L - Loopback interno
+T - Prueba TX IDLE (una vez)
+V/B - Velocidad +/-0.1 rev/s (2 s)
+P/N - Posicion +/-0.125 rev (2 s)
+S - Parar / IDLE
+==========================
+Opcion: 
+
+Intento UNICO: Set_Axis_State(IDLE)
+CAN ID=0x027
+Estado antes de TX:
+
+===== ESTADO CAN =====
+RX=4080 HB=167 ENC=1670 ultimoID=0x029 rearme=0
+Motor State=1 Error=0x00000000 Flags=0x80 HB_age=39 ms
+CAN Start=1 ListenOnly=0 ESR1=0x00040008 TEC=0 REC=0
+CAN_EN(PTC21)=1 STB_N(PTC20)=1
+PTA7_TX MSCR=0x00200004 ALT=4 OBE=1
+PTC23_ERR_N=1 MSCR87=0x00080000 IBE=1
+======================
+TX ID=0x027 inicio=0
+TX NO confirmada, estado final=2
+TX ESR acumulado=0x00242042 ACK=1 BIT0=0 BIT1=0 CRC=0 FORM=0 STUFF=0
+TX_RTD=NO CONFIRMADA TEC antes=0 despues=128 ESR1=0x00242252
+Estado despues de TX:
+
+===== ESTADO CAN =====
+RX=4084 HB=167 ENC=1674 ultimoID=0x029 rearme=0
+Motor State=1 Error=0x00000000 Flags=0x80 HB_age=86 ms
+CAN Start=1 ListenOnly=0 ESR1=0x00240292 TEC=128 REC=0
+CAN_EN(PTC21)=1 STB_N(PTC20)=1
+PTA7_TX MSCR=0x00200004 ALT=4 OBE=1
+PTC23_ERR_N=1 MSCR87=0x00080000 IBE=1
+======================
+AVISO: errores TX detectados. NO probar movimiento.
+
+========== MENU ==========
+H - Estado completo
+L - Loopback interno
+T - Prueba TX IDLE (una vez)
+V/B - Velocidad +/-0.1 rev/s (2 s)
+P/N - Posicion +/-0.125 rev (2 s)
+S - Parar / IDLE
+==========================
+Opcion: 
+
+
+===== ESTADO CAN =====
+RX=29055 HB=2437 ENC=9785 ultimoID=0x029 rearme=0
+Motor State=1 Error=0x00000000 Flags=0x80 HB_age=56 ms
+CAN Start=1 ListenOnly=0 ESR1=0x00240692 TEC=128 REC=0
+CAN_EN(PTC21)=1 STB_N(PTC20)=1
+PTA7_TX MSCR=0x00200004 ALT=4 OBE=1
+PTC23_ERR_N=1 MSCR87=0x00080000 IBE=1
+======================
+
+========== MENU ==========
+H - Estado completo
+L - Loopback interno
+T - Prueba TX IDLE (una vez)
+V/B - Velocidad +/-0.1 rev/s (2 s)
+P/N - Posicion +/-0.125 rev (2 s)
+S - Parar / IDLE
+==========================
+Opcion: 

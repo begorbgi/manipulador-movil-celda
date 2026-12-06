@@ -1,0 +1,191 @@
+[enc=10947 pos_mrev=-301 vel_mrev_s=5 TEC=0 REC=0
+[DATA] MONITOR HB=1105 state=1 error=00000000 enc=11048 pos_mrev=-301 vel_mrev_s=-1 TEC=0 REC=0
+[DATA] MONITOR HB=1115 state=1 error=00000000 enc=11149 pos_mrev=-301 vel_mrev_s=5 TEC=0 REC=0
+[DATA] MONITOR HB=1125 state=1 error=00000000 enc=11250 pos_mrev=-301 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=1135 state=1 error=00000000 enc=11351 pos_mrev=-301 vel_mrev_s=-3 TEC=0 REC=0
+[DATA] MONITOR HB=1145 state=1 error=00000000 enc=11451 pos_mrev=-301 vel_mrev_s=7 TEC=0 REC=0
+[DATA] MONITOR HB=1155 state=1 error=00000000 enc=11552 pos_mrev=-301 vel_mrev_s=-5 TEC=0 REC=0
+[DATA] MONITOR HB=1165 state=1 error=00000000 enc=11653 pos_mrev=-301 vel_mrev_s=7 TEC=0 REC=0
+[DATA] MONITOR HB=1176 state=1 error=00000000 enc=11754 pos_mrev=-301 vel_mrev_s=3 TEC=0 REC=0
+
+====================================
+ NXP S32K312 - DIAGNOSTICO CAN GIM
+====================================
+CAN0: 500 kbit/s
+UART6: 115200
+Node ID: 1
+CAN_A = FXOSC 16 MHz, 500 kbit/s; autotest de movimiento una vez.
+[LINK] BEGIN READ_ONLY node=1 query=Get_Bus_Voltage ID=0x037 RTR=1
+[LINK] BASELINE_2500MS voltage_frames=0 HB=26
+[LINK] REQUEST 1 RTR DLC=8
+TX terminada segun RTD (ver TEC/ESR1)
+[LINK] TX=COMPLETE response_frames=1 TEC=0 ESR=000400C0
+[LINK] BUS_VOLTAGE=24310 mV
+[LINK] PASS: TX completada y respuesta especifica no observada durante baseline.
+[TEST] BEGIN AUTOTEST v2; no simulacion del hardware.
+
+===== LOOPBACK INTERNO =====
+No manda tramas al motor.
+TX terminada segun RTD (ver TEC/ESR1)
+LOOPBACK: TX=OK RX_echo=1
+CAN restaurado a NORMAL.
+[PASS] LOOPBACK
+[DATA] BEFORE_TX HB=1 state=1 error=00000000 enc=3 pos_mrev=-301 vel_mrev_s=13 TEC=0 REC=0
+
+Intento UNICO: Set_Axis_State(IDLE)
+CAN ID=0x027
+Estado antes de TX:
+
+===== ESTADO CAN =====
+RX=327 HB=1 ENC=5 ultimoID=0x029 rearme=0
+Motor State=1 Error=0x00000000 Flags=0x80 HB_age=14 ms
+CAN Start=1 ListenOnly=0 ESR1=0x00040080 TEC=0 REC=0
+CAN_EN(PTC21)=1 STB_N(PTC20)=1
+PTA7_TX MSCR=0x00200004 ALT=4 OBE=1
+PTC23_ERR_N=1 MSCR87=0x00080000 IBE=1
+======================
+TX terminada segun RTD (ver TEC/ESR1)
+TX_RTD=SUCCESS TEC antes=0 despues=0 ESR1=0x00040080
+Estado despues de TX:
+
+===== ESTADO CAN =====
+RX=331 HB=1 ENC=9 ultimoID=0x029 rearme=0
+Motor State=1 Error=0x00000000 Flags=0x80 HB_age=52 ms
+CAN Start=1 ListenOnly=0 ESR1=0x00040080 TEC=0 REC=0
+CAN_EN(PTC21)=1 STB_N(PTC20)=1
+PTA7_TX MSCR=0x00200004 ALT=4 OBE=1
+PTC23_ERR_N=1 MSCR87=0x00080000 IBE=1
+======================
+[PASS] TX_IDLE y heartbeat nuevo.
+TX terminada segun RTD (ver TEC/ESR1)
+[CMD] id=02B words=00000002/00000001 TX=OK
+TX terminada segun RTD (ver TEC/ESR1)
+[CMD] id=02D words=00000000/00000000 TX=OK
+TX terminada segun RTD (ver TEC/ESR1)
+[CMD] id=027 words=00000008/00000000 TX=OK
+TX terminada segun RTD (ver TEC/ESR1)
+[CMD] id=02D words=3DCCCCCD/00000000 TX=OK
+[START] origin_mrev=-301 max_ms=2000
+[DATA] MOVING HB=5 state=8 error=00000000 enc=45 pos_mrev=-301 vel_mrev_s=22 TEC=0 REC=0
+[DATA] MOVING HB=7 state=8 error=00000000 enc=65 pos_mrev=-301 vel_mrev_s=-1 TEC=0 REC=0
+[DATA] MOVING HB=9 state=8 error=00000000 enc=86 pos_mrev=-301 vel_mrev_s=-15 TEC=0 REC=0
+[DATA] MOVING HB=11 state=8 error=00000000 enc=107 pos_mrev=-300 vel_mrev_s=1 TEC=0 REC=0
+[DATA] MOVING HB=13 state=8 error=00000000 enc=128 pos_mrev=-300 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MOVING HB=15 state=8 error=00000000 enc=149 pos_mrev=-289 vel_mrev_s=257 TEC=0 REC=0
+[DATA] MOVING HB=17 state=8 error=00000000 enc=169 pos_mrev=-260 vel_mrev_s=9 TEC=0 REC=0
+[DATA] MOVING HB=19 state=8 error=00000000 enc=190 pos_mrev=-221 vel_mrev_s=381 TEC=0 REC=0
+[DATA] MOVING HB=21 state=8 error=00000000 enc=211 pos_mrev=-206 vel_mrev_s=-1 TEC=0 REC=0
+TX terminada segun RTD (ver TEC/ESR1)
+[CMD] id=027 words=00000001/00000000 TX=OK
+IDLE enviado; H permite comprobar estado 1.
+[DATA] VELOCITY_END HB=26 state=1 error=00000000 enc=253 pos_mrev=-206 vel_mrev_s=15 TEC=0 REC=0
+[RESULT] VELOCITY dir=1 delta_mrev=95 PASS
+TX terminada segun RTD (ver TEC/ESR1)
+[CMD] id=02B words=00000002/00000001 TX=OK
+TX terminada segun RTD (ver TEC/ESR1)
+[CMD] id=02D words=00000000/00000000 TX=OK
+TX terminada segun RTD (ver TEC/ESR1)
+[CMD] id=027 words=00000008/00000000 TX=OK
+TX terminada segun RTD (ver TEC/ESR1)
+[CMD] id=02D words=BDCCCCCD/00000000 TX=OK
+[START] origin_mrev=-206 max_ms=2000
+[DATA] MOVING HB=29 state=8 error=00000000 enc=285 pos_mrev=-207 vel_mrev_s=-20 TEC=0 REC=0
+[DATA] MOVING HB=31 state=8 error=00000000 enc=305 pos_mrev=-209 vel_mrev_s=-11 TEC=0 REC=0
+[DATA] MOVING HB=33 state=8 error=00000000 enc=326 pos_mrev=-210 vel_mrev_s=-5 TEC=0 REC=0
+[DATA] MOVING HB=35 state=8 error=00000000 enc=347 pos_mrev=-210 vel_mrev_s=9 TEC=0 REC=0
+[DATA] MOVING HB=37 state=8 error=00000000 enc=368 pos_mrev=-210 vel_mrev_s=3 TEC=0 REC=0
+[DATA] MOVING HB=39 state=8 error=00000000 enc=389 pos_mrev=-235 vel_mrev_s=-19 TEC=0 REC=0
+[DATA] MOVING HB=41 state=8 error=00000000 enc=409 pos_mrev=-262 vel_mrev_s=-345 TEC=0 REC=0
+[DATA] MOVING HB=43 state=8 error=00000000 enc=430 pos_mrev=-266 vel_mrev_s=-1 TEC=0 REC=0
+[DATA] MOVING HB=45 state=8 error=00000000 enc=451 pos_mrev=-266 vel_mrev_s=-1 TEC=0 REC=0
+TX terminada segun RTD (ver TEC/ESR1)
+[CMD] id=027 words=00000001/00000000 TX=OK
+IDLE enviado; H permite comprobar estado 1.
+[DATA] VELOCITY_END HB=50 state=1 error=00000000 enc=493 pos_mrev=-265 vel_mrev_s=-5 TEC=0 REC=0
+[RESULT] VELOCITY dir=-1 delta_mrev=58 PASS
+TX terminada segun RTD (ver TEC/ESR1)
+[CMD] id=02B words=00000002/00000001 TX=OK
+TX terminada segun RTD (ver TEC/ESR1)
+[CMD] id=02D words=00000000/00000000 TX=OK
+TX terminada segun RTD (ver TEC/ESR1)
+[CMD] id=027 words=00000008/00000000 TX=OK
+TX terminada segun RTD (ver TEC/ESR1)
+[CMD] id=031 words=3E800000/00000000 TX=OK
+TX terminada segun RTD (ver TEC/ESR1)
+[CMD] id=032 words=3F000000/3F000000 TX=OK
+TX terminada segun RTD (ver TEC/ESR1)
+[CMD] id=02C words=BE87F0A0/00000000 TX=OK
+TX terminada segun RTD (ver TEC/ESR1)
+[CMD] id=02B words=00000003/00000005 TX=OK
+TX terminada segun RTD (ver TEC/ESR1)
+[CMD] id=02C words=BE0FE140/00000000 TX=OK
+[START] origin_mrev=-265 max_ms=2000
+[DATA] MOVING HB=53 state=8 error=00000000 enc=528 pos_mrev=-265 vel_mrev_s=1 TEC=0 REC=0
+[DATA] MOVING HB=55 state=8 error=00000000 enc=548 pos_mrev=-227 vel_mrev_s=425 TEC=0 REC=0
+[DATA] MOVING HB=57 state=8 error=00000000 enc=569 pos_mrev=-173 vel_mrev_s=457 TEC=0 REC=0
+[DATA] MOVING HB=59 state=8 error=00000000 enc=590 pos_mrev=-149 vel_mrev_s=3 TEC=0 REC=0
+[DATA] MOVING HB=61 state=8 error=00000000 enc=611 pos_mrev=-123 vel_mrev_s=215 TEC=0 REC=0
+[DATA] MOVING HB=63 state=8 error=00000000 enc=632 pos_mrev=-121 vel_mrev_s=3 TEC=0 REC=0
+[DATA] MOVING HB=65 state=8 error=00000000 enc=652 pos_mrev=-122 vel_mrev_s=-19 TEC=0 REC=0
+[DATA] MOVING HB=67 state=8 error=00000000 enc=673 pos_mrev=-138 vel_mrev_s=9 TEC=0 REC=0
+[DATA] MOVING HB=70 state=8 error=00000000 enc=694 pos_mrev=-138 vel_mrev_s=-3 TEC=0 REC=0
+TX terminada segun RTD (ver TEC/ESR1)
+[CMD] id=027 words=00000001/00000000 TX=OK
+IDLE enviado; H permite comprobar estado 1.
+[DATA] POSITION_END HB=74 state=1 error=00000000 enc=733 pos_mrev=-137 vel_mrev_s=1 TEC=0 REC=0
+[RESULT] POSITION dir=1 delta_mrev=128 PASS
+TX terminada segun RTD (ver TEC/ESR1)
+[CMD] id=02B words=00000002/00000001 TX=OK
+TX terminada segun RTD (ver TEC/ESR1)
+[CMD] id=02D words=00000000/00000000 TX=OK
+TX terminada segun RTD (ver TEC/ESR1)
+[CMD] id=027 words=00000008/00000000 TX=OK
+TX terminada segun RTD (ver TEC/ESR1)
+[CMD] id=031 words=3E800000/00000000 TX=OK
+TX terminada segun RTD (ver TEC/ESR1)
+[CMD] id=032 words=3F000000/3F000000 TX=OK
+TX terminada segun RTD (ver TEC/ESR1)
+[CMD] id=02C words=BE0C9760/00000000 TX=OK
+TX terminada segun RTD (ver TEC/ESR1)
+[CMD] id=02B words=00000003/00000005 TX=OK
+TX terminada segun RTD (ver TEC/ESR1)
+[CMD] id=02C words=BE864BB0/00000000 TX=OK
+[START] origin_mrev=-137 max_ms=2000
+[DATA] MOVING HB=77 state=8 error=00000000 enc=768 pos_mrev=-137 vel_mrev_s=11 TEC=0 REC=0
+[DATA] MOVING HB=79 state=8 error=00000000 enc=788 pos_mrev=-179 vel_mrev_s=-478 TEC=0 REC=0
+[DATA] MOVING HB=81 state=8 error=00000000 enc=809 pos_mrev=-226 vel_mrev_s=19 TEC=0 REC=0
+[DATA] MOVING HB=83 state=8 error=00000000 enc=830 pos_mrev=-258 vel_mrev_s=15 TEC=0 REC=0
+[DATA] MOVING HB=85 state=8 error=00000000 enc=851 pos_mrev=-258 vel_mrev_s=5 TEC=0 REC=0
+[DATA] MOVING HB=87 state=8 error=00000000 enc=872 pos_mrev=-259 vel_mrev_s=-1 TEC=0 REC=0
+[DATA] MOVING HB=89 state=8 error=00000000 enc=892 pos_mrev=-267 vel_mrev_s=11 TEC=0 REC=0
+[DATA] MOVING HB=91 state=8 error=00000000 enc=913 pos_mrev=-267 vel_mrev_s=-3 TEC=0 REC=0
+[DATA] MOVING HB=94 state=8 error=00000000 enc=934 pos_mrev=-267 vel_mrev_s=5 TEC=0 REC=0
+TX terminada segun RTD (ver TEC/ESR1)
+[CMD] id=027 words=00000001/00000000 TX=OK
+IDLE enviado; H permite comprobar estado 1.
+[DATA] POSITION_END HB=98 state=1 error=00000000 enc=973 pos_mrev=-266 vel_mrev_s=1 TEC=0 REC=0
+[RESULT] POSITION dir=-1 delta_mrev=129 PASS
+[PASS] AUTOTEST_COMPLETO: velocidad +/-, posicion +/-, IDLE confirmado.
+[DATA] MONITOR HB=108 state=1 error=00000000 enc=1075 pos_mrev=-266 vel_mrev_s=-9 TEC=0 REC=0
+[DATA] MONITOR HB=118 state=1 error=00000000 enc=1176 pos_mrev=-266 vel_mrev_s=5 TEC=0 REC=0
+[DATA] MONITOR HB=128 state=1 error=00000000 enc=1277 pos_mrev=-266 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=138 state=1 error=00000000 enc=1378 pos_mrev=-266 vel_mrev_s=3 TEC=0 REC=0
+[DATA] MONITOR HB=148 state=1 error=00000000 enc=1479 pos_mrev=-266 vel_mrev_s=7 TEC=0 REC=0
+[DATA] MONITOR HB=158 state=1 error=00000000 enc=1580 pos_mrev=-266 vel_mrev_s=1 TEC=0 REC=0
+[DATA] MONITOR HB=168 state=1 error=00000000 enc=1680 pos_mrev=-266 vel_mrev_s=-3 TEC=0 REC=0
+[DATA] MONITOR HB=178 state=1 error=00000000 enc=1781 pos_mrev=-266 vel_mrev_s=-3 TEC=0 REC=0
+[DATA] MONITOR HB=188 state=1 error=00000000 enc=1882 pos_mrev=-266 vel_mrev_s=-7 TEC=0 REC=0
+[DATA] MONITOR HB=198 state=1 error=00000000 enc=1983 pos_mrev=-266 vel_mrev_s=1 TEC=0 REC=0
+[DATA] MONITOR HB=209 state=1 error=00000000 enc=2084 pos_mrev=-266 vel_mrev_s=-3 TEC=0 REC=0
+[DATA] MONITOR HB=219 state=1 error=00000000 enc=2185 pos_mrev=-266 vel_mrev_s=15 TEC=0 REC=0
+[DATA] MONITOR HB=229 state=1 error=00000000 enc=2286 pos_mrev=-266 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=239 state=1 error=00000000 enc=2386 pos_mrev=-266 vel_mrev_s=3 TEC=0 REC=0
+[DATA] MONITOR HB=249 state=1 error=00000000 enc=2487 pos_mrev=-266 vel_mrev_s=-1 TEC=0 REC=0
+[DATA] MONITOR HB=259 state=1 error=00000000 enc=2588 pos_mrev=-266 vel_mrev_s=5 TEC=0 REC=0
+[DATA] MONITOR HB=269 state=1 error=00000000 enc=2689 pos_mrev=-266 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=279 state=1 error=00000000 enc=2790 pos_mrev=-266 vel_mrev_s=11 TEC=0 REC=0
+[DATA] MONITOR HB=289 state=1 error=00000000 enc=2891 pos_mrev=-266 vel_mrev_s=7 TEC=0 REC=0
+[DATA] MONITOR HB=299 state=1 error=00000000 enc=2992 pos_mrev=-266 vel_mrev_s=7 TEC=0 REC=0
+[DATA] MONITOR HB=309 state=1 error=00000000 enc=3092 pos_mrev=-266 vel_mrev_s=1 TEC=0 REC=0
+[DATA] MONITOR HB=319 state=1 error=00000000 enc=3193 pos_mrev=-266 vel_mrev_s=-5 TEC=0 REC=0
+

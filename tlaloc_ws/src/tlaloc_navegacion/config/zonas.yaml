@@ -1,0 +1,10 @@
+# Zonas de la celda en el marco "map" (metros y grados).
+# El mapa se hace ARRANCANDO en la zona de INICIO, asi que INICIO es el origen (0, 0, 0).
+# Las demas se llenan despues de hacer el mapa (con RViz: "Publish Point", o midiendo).
+# Mientras una zona tenga null, el AMR responde que no tiene coordenadas.
+#
+# Copiar a ~/mapas/zonas.yaml y editar ahi (optix_bridge lee esa ruta por defecto).
+zonas:
+  INICIO: {x: 0.000, y: 0.120, yaw_deg: 1.2}
+  UR3:    {x: null, y: null, yaw_deg: null}
+  CARGA:  {x: null, y: null, yaw_deg: null}

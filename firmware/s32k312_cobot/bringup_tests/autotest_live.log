@@ -1,0 +1,75 @@
+
+====================================
+ NXP S32K312 - DIAGNOSTICO CAN GIM
+====================================
+CAN0: 500 kbit/s
+UART6: 115200
+Node ID: 1
+AUTOTEST UNA VEZ: movimiento solo si TX y heartbeat son correctos.
+[TEST] BEGIN AUTOTEST v2; no simulacion del hardware.
+
+===== LOOPBACK INTERNO =====
+No manda tramas al motor.
+TX terminada segun RTD (ver TEC/ESR1)
+LOOPBACK: TX=OK RX_echo=1
+CAN restaurado a NORMAL.
+[PASS] LOOPBACK
+[DATA] BEFORE_TX HB=1 state=1 error=00000000 enc=6 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+
+Intento UNICO: Set_Axis_State(IDLE)
+CAN ID=0x027
+Estado antes de TX:
+
+===== ESTADO CAN =====
+RX=18 HB=1 ENC=8 ultimoID=0x029 rearme=0
+Motor State=1 Error=0x00000000 Flags=0x80 HB_age=14 ms
+CAN Start=1 ListenOnly=0 ESR1=0x00040080 TEC=0 REC=0
+CAN_EN(PTC21)=1 STB_N(PTC20)=1
+PTA7_TX MSCR=0x00200004 ALT=4 OBE=1
+PTC23_ERR_N=1 MSCR87=0x00080000 IBE=1
+======================
+TX NO confirmada, estado final=2
+TX ESR acumulado=0x00042042 ACK=1 BIT0=0 BIT1=0 CRC=0 FORM=0 STUFF=0
+TX_RTD=NO CONFIRMADA TEC antes=0 despues=16 ESR1=0x00040082
+Estado despues de TX:
+
+===== ESTADO CAN =====
+RX=23 HB=1 ENC=13 ultimoID=0x029 rearme=0
+Motor State=1 Error=0x00000000 Flags=0x80 HB_age=58 ms
+CAN Start=1 ListenOnly=0 ESR1=0x00040082 TEC=16 REC=0
+CAN_EN(PTC21)=1 STB_N(PTC20)=1
+PTA7_TX MSCR=0x00200004 ALT=4 OBE=1
+PTC23_ERR_N=1 MSCR87=0x00080000 IBE=1
+======================
+AVISO: errores TX detectados. NO probar movimiento.
+[TEST] IDLE DLC=4 tras reiniciar FlexCAN local.
+TX NO confirmada, estado final=2
+TX ESR acumulado=0x0004A44A ACK=1 BIT0=0 BIT1=1 CRC=0 FORM=0 STUFF=1
+[DATA] AFTER_IDLE_DLC4 HB=1 state=1 error=00000000 enc=1 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[FAIL] TX_DLC8; AUTOTEST detenido. No se enviaron ordenes de movimiento.
+
+===== ESTADO CAN =====
+RX=30 HB=1 ENC=3 ultimoID=0x029 rearme=0
+Motor State=1 Error=0x00000000 Flags=0x80 HB_age=24 ms
+CAN Start=1 ListenOnly=0 ESR1=0x00040082 TEC=16 REC=0
+CAN_EN(PTC21)=1 STB_N(PTC20)=1
+PTA7_TX MSCR=0x00200004 ALT=4 OBE=1
+PTC23_ERR_N=1 MSCR87=0x00080000 IBE=1
+======================
+[DATA] MONITOR HB=11 state=1 error=00000000 enc=106 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=21 state=1 error=00000000 enc=207 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=31 state=1 error=00000000 enc=307 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=41 state=1 error=00000000 enc=408 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=51 state=1 error=00000000 enc=509 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=61 state=1 error=00000000 enc=610 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=72 state=1 error=00000000 enc=711 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=82 state=1 error=00000000 enc=811 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=92 state=1 error=00000000 enc=912 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=102 state=1 error=00000000 enc=1013 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=112 state=1 error=00000000 enc=1114 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=122 state=1 error=00000000 enc=1215 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=132 state=1 error=00000000 enc=1316 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=142 state=1 error=00000000 enc=1416 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=152 state=1 error=00000000 enc=1517 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=162 state=1 error=00000000 enc=1618 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+

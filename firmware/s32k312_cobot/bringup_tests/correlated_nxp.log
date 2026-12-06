@@ -1,0 +1,45 @@
+
+====================================
+ NXP S32K312 - DIAGNOSTICO CAN GIM
+====================================
+CAN0: 500 kbit/s
+UART6: 115200
+Node ID: 1
+GIM8108-48: correlacion CAN con USB, sin habilitar potencia.
+[LINK] BEGIN READ_ONLY node=1 query=Get_Bus_Voltage ID=0x037 RTR=1
+[LINK] BASELINE_2500MS voltage_frames=0 HB=26
+[LINK] REQUEST 1 RTR DLC=8
+TX terminada segun RTD (ver TEC/ESR1)
+[LINK] TX=COMPLETE response_frames=1 TEC=0 ESR=00040040
+[LINK] BUS_VOLTAGE=24315 mV
+[LINK] PASS: TX completada y respuesta especifica no observada durante baseline.
+[CORRELATE] BEFORE: Set_Controller_Mode(control=3,input=5), no habilitacion.
+TX NO confirmada, estado final=2
+TX ESR acumulado=0x0004A442 ACK=1 BIT0=0 BIT1=1 CRC=0 FORM=0 STUFF=1
+[CMD] id=02B words=00000003/00000005 TX=FAIL
+[CORRELATE] SET_3_5 TX=FAIL; observar USB durante 5s.
+[DATA] AFTER_MODE_3_5 HB=51 state=1 error=00000000 enc=507 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[CORRELATE] Restaurar modo inicial control=2,input=1 por CAN.
+TX NO confirmada, estado final=2
+TX ESR acumulado=0x00042042 ACK=1 BIT0=0 BIT1=0 CRC=0 FORM=0 STUFF=0
+[CMD] id=02B words=00000002/00000001 TX=FAIL
+[CORRELATE] RESTORE_2_1 TX=FAIL; sin CLOSED_LOOP en toda la prueba.
+[DATA] MONITOR HB=34 state=1 error=00000000 enc=343 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=44 state=1 error=00000000 enc=443 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=54 state=1 error=00000000 enc=544 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=64 state=1 error=00000000 enc=645 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=74 state=1 error=00000000 enc=746 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=85 state=1 error=00000000 enc=847 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=95 state=1 error=00000000 enc=947 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=105 state=1 error=00000000 enc=1048 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=115 state=1 error=00000000 enc=1149 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=125 state=1 error=00000000 enc=1250 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=135 state=1 error=00000000 enc=1351 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=145 state=1 error=00000000 enc=1452 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=155 state=1 error=00000000 enc=1552 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=165 state=1 error=00000000 enc=1653 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=175 state=1 error=00000000 enc=1754 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=185 state=1 error=00000000 enc=1855 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=195 state=1 error=00000000 enc=1956 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=206 state=1 error=00000000 enc=2056 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+

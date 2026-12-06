@@ -1,0 +1,55 @@
+CMD: lista
+lista
+  ID=1 presente HB=308 state=1 error=00000000 ratio_x100=4800
+  pos_motor_mrev=-294 vel_motor_mrev_s=-9 edad_enc_ms=12
+IDs presentes=1 (no distingue motores que compartan ID).
+
+CAN[sin seleccionar]> CMD: buscar
+buscar
+Buscando: escuchar heartbeat y consultar voltaje en IDs 0..62 (500 kbit/s).
+  ID=1 presente HB=343 state=1 error=00000000 ratio_x100=4800
+  pos_motor_mrev=-294 vel_motor_mrev_s=-1 edad_enc_ms=8
+  bus_mV=24307 edad_ms=2145
+IDs presentes=1 (no distingue motores que compartan ID).
+
+CAN[sin seleccionar]> CMD: usar 1
+usar 1
+* ID=1 presente HB=343 state=1 error=00000000 ratio_x100=4800
+  pos_motor_mrev=-294 vel_motor_mrev_s=-3 edad_enc_ms=13
+  bus_mV=24307 edad_ms=2200
+
+CAN[1]> CMD: estado
+estado
+* ID=1 presente HB=344 state=1 error=00000000 ratio_x100=4800
+  pos_motor_mrev=-294 vel_motor_mrev_s=-5 edad_enc_ms=15
+  bus_mV=24302 edad_ms=11
+
+CAN[1]> CMD: bus
+bus
+RX=3782 rearme_fallos=0 ESR=00040080 TEC=0 REC=0 FXOSC=16MHz CAN=500k
+
+CAN[1]> CMD: usar 2
+usar 2
+Ese ID no respondio. Seleccion anterior conservada.
+
+CAN[1]> CMD: usar 64
+usar 64
+Comando/argumentos invalidos. Usar ayuda.
+
+CAN[1]> CMD: mover nan
+mover nan
+Comando/argumentos invalidos. Usar ayuda.
+
+CAN[1]> CMD: mover 31
+mover 31
+Comando/argumentos invalidos. Usar ayuda.
+
+CAN[1]> CMD: id 1 unico
+id 1 unico
+Ese ya es el ID seleccionado.
+
+CAN[1]> CMD: guardar
+guardar
+Usar GUARDAR CONFIRMAR: guarda todos los parametros actuales (no solo ID) y reinicia.
+
+CAN[1]> 

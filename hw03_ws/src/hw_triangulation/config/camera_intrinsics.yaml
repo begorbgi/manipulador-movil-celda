@@ -1,0 +1,68 @@
+# Generado por hw_triangulation/calibration.py
+image_width: 1280
+image_height: 720
+fx: 1343.0672967694372
+fy: 1351.6516472727042
+cx: 623.9406596989019
+cy: 342.2174063212833
+distortion_model: plumb_bob
+distortion_coefficients:
+- 0.1449984896731343
+- -0.5457068826861408
+- -0.00011986443557789805
+- 0.0016672076523656894
+- 0.0
+reprojection_rms_px: 0.6884995988629701
+square_size_m: 0.01
+images_used: 40
+points_per_image:
+- 283
+- 283
+- 283
+- 283
+- 283
+- 277
+- 283
+- 283
+- 283
+- 283
+- 246
+- 196
+- 191
+- 283
+- 283
+- 273
+- 265
+- 282
+- 213
+- 122
+- 283
+- 283
+- 205
+- 177
+- 271
+- 219
+- 268
+- 283
+- 283
+- 283
+- 155
+- 175
+- 283
+- 272
+- 69
+- 206
+- 252
+- 160
+- 165
+- 247
+fx_std_bootstrap_px: 6.920148013084154
+fy_std_bootstrap_px: 7.106039857996489
+k3_fixed: true
+excluded_images:
+- '20261118_162756_004241_calib04.png: no detectado'
+- '20261118_162810_505608_calib05.png: no detectado'
+- '20261118_195608_392453_tilt309.png: no detectado'
+- '20261118_195633_336205_tilt314.png: movida (nitidez 53)'
+- '20261118_202021_594666_tilt412.png: movida (nitidez 39)'
+- '20261118_163023_511396_calib19.png: error 1.67 px'

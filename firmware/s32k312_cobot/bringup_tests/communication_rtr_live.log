@@ -1,0 +1,52 @@
+[rev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=3431 state=1 error=00000000 enc=34316 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=3441 state=1 error=00000000 enc=34417 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=3451 state=1 error=00000000 enc=34518 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=3461 state=1 error=00000000 enc=34619 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=3472 state=1 error=00000000 enc=34720 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=3482 state=1 error=00000000 enc=34820 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+
+====================================
+ NXP S32K312 - DIAGNOSTICO CAN GIM
+====================================
+CAN0: 500 kbit/s
+UART6: 115200
+Node ID: 1
+PRUEBA DE COMUNICACION RTR: sin habilitar ni mover el motor.
+[LINK] BEGIN READ_ONLY node=1 query=Get_Bus_Voltage ID=0x037 RTR=1
+[LINK] BASELINE_2500MS voltage_frames=0 HB=26
+[LINK] REQUEST 1 RTR DLC=8
+TX terminada segun RTD (ver TEC/ESR1)
+[LINK] TX=COMPLETE response_frames=0 TEC=0 ESR=00040040
+[LINK] REQUEST 2 RTR DLC=0
+TX terminada segun RTD (ver TEC/ESR1)
+[LINK] TX=COMPLETE response_frames=0 TEC=0 ESR=00040040
+[LINK] FAIL: no se demostro ida/vuelta; revisar soporte RTR del firmware y enlace CAN.
+
+===== ESTADO CAN =====
+RX=349 HB=3 ENC=0 ultimoID=0x029 rearme=0
+Motor State=1 Error=0x00000000 Flags=0x80 HB_age=1060 ms
+CAN Start=1 ListenOnly=0 ESR1=0x00040080 TEC=0 REC=0
+CAN_EN(PTC21)=1 STB_N(PTC20)=1
+PTA7_TX MSCR=0x00200004 ALT=4 OBE=1
+PTC23_ERR_N=1 MSCR87=0x00080000 IBE=1
+======================
+[DATA] MONITOR HB=3 state=1 error=00000000 enc=0 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=3 state=1 error=00000000 enc=0 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=3 state=1 error=00000000 enc=0 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=3 state=1 error=00000000 enc=0 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=3 state=1 error=00000000 enc=0 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=3 state=1 error=00000000 enc=0 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=3 state=1 error=00000000 enc=0 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=3 state=1 error=00000000 enc=0 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=3 state=1 error=00000000 enc=0 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=3 state=1 error=00000000 enc=0 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=3 state=1 error=00000000 enc=0 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=3 state=1 error=00000000 enc=0 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=3 state=1 error=00000000 enc=0 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=3 state=1 error=00000000 enc=0 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=3 state=1 error=00000000 enc=0 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=3 state=1 error=00000000 enc=0 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=3 state=1 error=00000000 enc=0 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+[DATA] MONITOR HB=3 state=1 error=00000000 enc=0 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+

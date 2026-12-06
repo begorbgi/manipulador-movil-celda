@@ -1,0 +1,25 @@
+[
+
+=== CONSOLA CANSimple, SIN MOVIMIENTO AL ARRANCAR ===
+ayuda                 Mostrar comandos
+buscar                Detectar motores por HB y consulta RTR
+lista                 Mostrar IDs presentes (*=seleccionado)
+usar <id>             Seleccionar motor 0..62
+estado                Estado, encoder y voltaje del seleccionado
+reductor <relacion>   Relacion motor/salida, 1..200 (GIM8108-48: 48)
+mover <grados>        Paso relativo de SALIDA, -30..30; luego IDLE
+vel <grados/s> <ms>   Velocidad SALIDA, +/-7.5, durante 100..3000 ms
+parar [todos]         Solicitar IDLE (libera eje)
+!                     Cancelar/parar inmediatamente, sin Enter
+id <nuevo> unico      Cambiar ID temporal. UNICO afirma que no hay IDs duplicados
+guardar confirmar     Guarda TODA configuracion del seleccionado y reinicia
+bus                   Diagnostico de FlexCAN
+recuperar             Reiniciar CAN local, sin reiniciar motores
+Cada comando termina con Enter (CR, LF o CRLF). Punto decimal.
+Dos motores con el mismo ID no se pueden distinguir; asignarlos de uno en uno.
+Escucha inicial sin transmitir ni habilitar motores...
+  ID=1 presente HB=14 state=1 error=00000000 ratio_x100=4800
+  pos_motor_mrev=-294 vel_motor_mrev_s=-7 edad_enc_ms=14
+IDs presentes=1 (no distingue motores que compartan ID).
+
+CAN[sin seleccionar]> 

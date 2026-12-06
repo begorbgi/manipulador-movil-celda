@@ -1,0 +1,89 @@
+[os_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=1403 state=1 error=00000000 enc=14021 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=1413 state=1 error=00000000 enc=14122 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=1423 state=1 error=00000000 enc=14223 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+
+====================================
+ NXP S32K312 - DIAGNOSTICO CAN GIM
+====================================
+CAN0: 500 kbit/s
+UART6: 115200
+Node ID: 1
+AUTOTEST UNA VEZ: movimiento solo si TX y heartbeat son correctos.
+[TEST] BEGIN AUTOTEST v2; no simulacion del hardware.
+
+===== LOOPBACK INTERNO =====
+No manda tramas al motor.
+TX terminada segun RTD (ver TEC/ESR1)
+LOOPBACK: TX=OK RX_echo=1
+CAN restaurado a NORMAL.
+[PASS] LOOPBACK
+[DATA] BEFORE_TX HB=1 state=1 error=00000000 enc=6 pos_mrev=0 vel_mrev_s=0 TEC=0 REC=0
+
+Intento UNICO: Set_Axis_State(IDLE)
+CAN ID=0x027
+Estado antes de TX:
+
+===== ESTADO CAN =====
+RX=18 HB=1 ENC=8 ultimoID=0x029 rearme=0
+Motor State=1 Error=0x00000000 Flags=0x80 HB_age=14 ms
+CAN Start=1 ListenOnly=0 ESR1=0x00040080 TEC=0 REC=0
+CAN_EN(PTC21)=1 STB_N(PTC20)=1
+PTA7_TX MSCR=0x00200004 ALT=4 OBE=1
+PTC23_ERR_N=1 MSCR87=0x00080000 IBE=1
+======================
+TX NO confirmada, estado final=2
+TX ESR acumulado=0x0004A442 ACK=1 BIT0=0 BIT1=1 CRC=0 FORM=0 STUFF=1
+TX_RTD=NO CONFIRMADA TEC antes=0 despues=16 ESR1=0x00040082
+Estado despues de TX:
+
+===== ESTADO CAN =====
+RX=23 HB=1 ENC=13 ultimoID=0x029 rearme=0
+Motor State=1 Error=0x00000000 Flags=0x80 HB_age=58 ms
+CAN Start=1 ListenOnly=0 ESR1=0x00040082 TEC=16 REC=0
+CAN_EN(PTC21)=1 STB_N(PTC20)=1
+PTA7_TX MSCR=0x00200004 ALT=4 OBE=1
+PTC23_ERR_N=1 MSCR87=0x00080000 IBE=1
+======================
+AVISO: errores TX detectados. NO probar movimiento.
+[TEST] IDLE DLC=4 tras reiniciar FlexCAN local.
+TX NO confirmada, estado final=2
+TX ESR acumulado=0x0004204A ACK=1 BIT0=0 BIT1=0 CRC=0 FORM=0 STUFF=0
+[DATA] AFTER_IDLE_DLC4 HB=1 state=1 error=00000000 enc=1 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[TEST] TJA1043: flag local en listen-only y regreso a normal.
+[PHY] ERR_N_local=1 (0 indica fallo local TJA1043)
+[TEST] IDLE DLC=8 TX_MB=8, transceptor normal.
+TX NO confirmada, estado final=2
+TX ESR acumulado=0x0004A442 ACK=1 BIT0=0 BIT1=1 CRC=0 FORM=0 STUFF=1
+[DATA] AFTER_MB8 HB=1 state=1 error=00000000 enc=7 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[FAIL] TX_DLC8; AUTOTEST detenido. No se enviaron ordenes de movimiento.
+
+===== ESTADO CAN =====
+RX=42 HB=1 ENC=9 ultimoID=0x029 rearme=0
+Motor State=1 Error=0x00000000 Flags=0x80 HB_age=27 ms
+CAN Start=1 ListenOnly=0 ESR1=0x00040082 TEC=16 REC=0
+CAN_EN(PTC21)=1 STB_N(PTC20)=1
+PTA7_TX MSCR=0x00200004 ALT=4 OBE=1
+PTC23_ERR_N=1 MSCR87=0x00080000 IBE=1
+======================
+[DATA] MONITOR HB=11 state=1 error=00000000 enc=111 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=21 state=1 error=00000000 enc=212 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=31 state=1 error=00000000 enc=313 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=41 state=1 error=00000000 enc=414 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=51 state=1 error=00000000 enc=514 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=61 state=1 error=00000000 enc=615 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=72 state=1 error=00000000 enc=716 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=82 state=1 error=00000000 enc=817 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=92 state=1 error=00000000 enc=918 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=102 state=1 error=00000000 enc=1018 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=112 state=1 error=00000000 enc=1119 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=122 state=1 error=00000000 enc=1220 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=132 state=1 error=00000000 enc=1321 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=142 state=1 error=00000000 enc=1422 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=152 state=1 error=00000000 enc=1523 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=162 state=1 error=00000000 enc=1623 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=172 state=1 error=00000000 enc=1724 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=182 state=1 error=00000000 enc=1825 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=193 state=1 error=00000000 enc=1926 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+[DATA] MONITOR HB=203 state=1 error=00000000 enc=2027 pos_mrev=0 vel_mrev_s=0 TEC=16 REC=0
+
