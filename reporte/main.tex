@@ -40,10 +40,14 @@
  {\fbox{\parbox[c][2.6cm][c]{0.28\columnwidth}{\centering\scriptsize Falta\\\texttt{\detokenize{#2}}}}}}
 \begin{document}
 \title{Diseño e integración de un manipulador móvil omnidireccional para el transporte autónomo de piezas en una celda de inspección industrial}
-\author{Juan~Pablo~Angulo~Díaz, Rosalía~Begoña~Gutiérrez~Ize, Jorge~Eduardo~Lerma~Álvarez,\\ Héctor~Manuel~Salazar~Franco y Adriana~Lizeth~González~Jiménez%
-\thanks{Proyecto final de Programación para Robótica, Concentración en Sistemas Ciberfísicos, diciembre de 2026. Código, firmware, datos y documentación: \repo.}%
-\thanks{Los autores pertenecen a la Escuela de Ingeniería y Ciencias del Tecnológico de Monterrey, Campus Guadalajara, Jalisco, México (correos: A01743162@tec.mx; A00572570@tec.mx; A01643511@tec.mx; A00573226@tec.mx; A01645145@tec.mx).}}
-\markboth{Proyecto final de Programación para Robótica --- Equipo 3, diciembre de 2026}{Manipulador móvil omnidireccional para transporte de piezas}
+\author{\IEEEauthorblockN{Juan Pablo Angulo Díaz, Rosalía Begoña Gutiérrez Ize, Jorge Eduardo Lerma Álvarez,\\
+Héctor Manuel Salazar Franco y Adriana Lizeth González Jiménez}
+\IEEEauthorblockA{Tecnológico de Monterrey, Campus Guadalajara --- Programación para Robótica, Equipo 3\\
+A01743162, A00572570, A01643511, A00573226, A01645145}}
+
+\markboth{Programación para Robótica --- Equipo 3 --- Reporte final}%
+{Manipulador móvil omnidireccional para transporte de piezas}
+
 \maketitle
 \begin{abstract}
 Se presenta el diseño e integración de un robot móvil autónomo (AMR) de cuatro ruedas mecanum con un manipulador de cuatro grados de libertad y una cámara web monocular montada en la pinza. El sistema automatiza la recolección de una pieza de aluminio, su transporte y entrega a una estación UR3, y el retorno del AMR a su posición inicial. La integración de la celda incorpora un UR3 con perfilómetro Cognex, un PLC ControlLogix, FactoryTalk Optix y un Kinova sobre riel lineal para la clasificación prevista; se verificaron interfaces de adquisición y transferencia de coordenadas. La arquitectura distribuye el control entre dos microcontroladores NXP S32K y una computadora Intel NUC con ROS 2 Jazzy; incorpora odometría, fusión sensorial, navegación omnidireccional, alineación con LiDAR y triangulación de dos vistas para corregir el agarre. La ejecución integra una máquina de estados y mecanismos de inhibición del movimiento ante fallas. En los registros del 2 y 3 de diciembre se reportan errores de acoplamiento longitudinal de hasta 3 mm y angulares inferiores a 0.5 grados. Una comparación de dos estimaciones de una pieza inmóvil presentó diferencias de 0.2 mm en el eje horizontal de cámara y 1.1 mm en profundidad. En banco sin carga, la base respondió en $97\pm20$ ms; el intervalo de detención desde la recepción del estado de paro de emergencia fue de 0.11 s. Se documentó un ciclo completo de 568 s. Los resultados demuestran la ejecución del ciclo de transporte en el entorno preparado, sin establecer una tasa de éxito general, exactitud absoluta de manipulación ni desempeño de la celda completa de inspección y clasificación.
@@ -868,7 +872,7 @@ R.~Hartley y A.~Zisserman, \emph{Multiple View Geometry in Computer Vision}, 2a~
 OASIS, \emph{MQTT Version 3.1.1}, OASIS Standard, 2014.
 
 \bibitem{bitacora}
-J. P. Angulo Díaz, notas de seguimiento de la integración de la celda de manufactura, pruebas y diagnósticos reportados durante las sesiones de laboratorio, noviembre--diciembre de 2026. Documentación interna del proyecto; registros crudos no adjuntos.
+J.~P. Angulo Díaz, ``Notas de integración de la celda de manufactura,'' documentación interna del proyecto, nov.--dic. 2026.
 
 \end{thebibliography}
 \end{document}
