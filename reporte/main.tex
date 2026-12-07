@@ -1,144 +1,106 @@
-%% Reporte final - Equipo 3 - Programacion para Robotica
-%% Formato IEEEtran (journal). Maximo 15 paginas.
-%% Pendientes: buscar "PENDIENTE" (enlace del video).
-
+%% Reporte unificado: main.tex + bare_jrnl.tex
+%% Equipo 3 — Programación para Robótica — diciembre de 2026.
+%% Compilar con pdfLaTeX (modo de compilación Normal, no Draft).
+%% Las imágenes van en figs/. figs/01_robot.png y figs/gripper_TPU.png se
+%% conservan del proyecto de Overleaf; si faltan, se muestra un recuadro.
+%% PENDIENTE: completar los enlaces de video (Tabla de material complementario).
+%% Se usa el nombre Tlaloc, en concordancia con bare_jrnl.tex y README.md.
 \documentclass[journal]{IEEEtran}
-
-\usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
 \usepackage[spanish,es-nodecimaldot,es-noquoting,es-tabla]{babel}
-\usepackage{amsmath,amssymb}
-\usepackage{graphicx}
-\usepackage{booktabs}
-\usepackage{array}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx,booktabs,tabularx,array}
 \usepackage{xcolor}
+\usepackage{cite}
 \usepackage{url}
-\usepackage[hidelinks]{hyperref}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,fit,calc}
-
-\newcommand{\pendiente}[1]{\colorbox{yellow}{\textbf{[PENDIENTE: #1]}}}
+\tikzset{
+ caja/.style={draw,rounded corners=2pt,align=center,font=\scriptsize,
+              minimum height=6mm,inner sep=2pt,fill=white},
+ flecha/.style={-{Stealth[length=1.6mm]},thin},
+ grupo/.style={draw,dashed,rounded corners=3pt,inner sep=4pt}
+}
 \newcommand{\repo}{\url{https://github.com/begorbgi/tlaloc-celda-autonoma}}
 
-\tikzset{
-  caja/.style={draw, rounded corners=2pt, align=center, font=\scriptsize,
-               minimum height=6mm, inner sep=2pt, fill=white},
-  flecha/.style={-{Stealth[length=1.6mm]}, thin},
-  grupo/.style={draw, dashed, rounded corners=3pt, inner sep=4pt}
-}
-
-\markboth{Programaci\'on para Rob\'otica, Equipo 3, Reporte final}%
-{Tlaloc: celda aut\'onoma de recoger y entregar}
-
+\usepackage[hidelinks]{hyperref}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\pendiente}[1]{\textcolor{blue!65!black}{\textbf{[PENDIENTE: #1]}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.10}
+% Incluye la imagen si existe; si no, deja un recuadro con el nombre del archivo.
+\newcommand{\figopc}[2]{\IfFileExists{#2}{\includegraphics[#1]{#2}}%
+ {\fbox{\parbox[c][2.6cm][c]{0.28\columnwidth}{\centering\scriptsize Falta\\\texttt{\detokenize{#2}}}}}}
 \begin{document}
-
-\title{Tlaloc: celda aut\'onoma de recoger y entregar con un AMR mecanum, un brazo de cuatro grados de libertad y visi\'on por triangulaci\'on}
-
-\author{Juan Pablo Angulo D\'iaz (A01743162),
-Rosal\'ia Bego\~na Guti\'errez Ize (A00572570),
-Jorge Eduardo Lerma \'Alvarez (A01643511),
-H\'ector Manuel Salazar Franco (A00573226)
-y Adriana Lizeth Gonz\'alez Jim\'enez (A01645145)%
-\thanks{Tecnol\'ogico de Monterrey, Escuela de Ingenier\'ia y Ciencias. Programaci\'on para Rob\'otica, Equipo~3. Diciembre de 2026.}}
-
+\title{Diseño e integración de un manipulador móvil omnidireccional para el transporte autónomo de piezas en una celda de inspección industrial}
+\author{Juan Pablo Angulo Díaz, A01743162; Rosalía Begoña Gutiérrez Ize, A00572570;\\ Jorge Eduardo Lerma Álvarez, A01643511; Héctor Manuel Salazar Franco, A00573226;\\ y Adriana Lizeth González Jiménez, A01645145%
+\thanks{Equipo 3, Tecnológico de Monterrey, Campus Guadalajara. Concentración en Sistemas Ciberfísicos. Proyecto final de Programación para Robótica, diciembre de 2026. Código, firmware, datos y documentación: \repo.}}
+\markboth{Proyecto final de Programación para Robótica --- Equipo 3, diciembre de 2026}{Tlaloc: manipulación móvil autónoma}
 \maketitle
-
 \begin{abstract}
-Este reporte documenta el proyecto final del Equipo~3. Tlaloc es un robot m\'ovil omnidireccional con ruedas mecanum que lleva a bordo un brazo de cuatro grados de libertad dise\~nado por el equipo. El sistema ejecuta sin intervenci\'on un ciclo completo: toma un prisma de aluminio en la mesa RECOGER, lo lleva a la mesa de un UR3 situada a unos 8~m, lo deja ah\'i, avisa a la celda y regresa a su punto de inicio. Todo el c\'omputo de alto nivel corre en un Intel NUC con ROS~2 Jazzy. Dos microcontroladores NXP con firmware propio controlan la base (S32K344) y el brazo (S32K312). La localizaci\'on combina odometr\'ia de ruedas, una IMU, un EKF y AMCL sobre un mapa construido con SLAM. Frente a cada mesa el robot se acopla con el LiDAR y queda a no m\'as de 3~mm y 0.5$^\circ$ de la posici\'on objetivo. La posici\'on de la pieza se obtiene triangulando dos fotos de la misma c\'amara, tomadas desde dos poses del brazo, con sustracci\'on de fondo. En pruebas de banco, la base respondi\'o a un comando en $97\pm20$~ms y se detuvo en 0.11~s ante el paro de emergencia. El ciclo completo registrado dur\'o 568~s. Al final se discuten las limitaciones: el mapa previo, la calibraci\'on dependiente de la iluminaci\'on y un detector que no distingue objetos.
+Se presenta el diseño e integración de un robot móvil autónomo (AMR) de cuatro ruedas mecanum con un manipulador de cuatro grados de libertad y una cámara web monocular montada en la pinza. El sistema automatiza la recolección de una pieza de aluminio, su transporte y entrega a una estación UR3, y el retorno del AMR a su posición inicial. La integración de la celda incorpora un UR3 con perfilómetro Cognex, un PLC ControlLogix, FactoryTalk Optix y un Kinova sobre riel lineal para la clasificación prevista; se verificaron interfaces de adquisición y transferencia de coordenadas. La arquitectura distribuye el control entre dos microcontroladores NXP S32K y una computadora Intel NUC con ROS 2 Jazzy; incorpora odometría, fusión sensorial, navegación omnidireccional, alineación con LiDAR y triangulación de dos vistas para corregir el agarre. La ejecución integra una máquina de estados y mecanismos de inhibición del movimiento ante fallas. En los registros del 2 y 3 de diciembre se reportan errores de acoplamiento longitudinal de hasta 3 mm y angulares inferiores a 0.5 grados. Una comparación de dos estimaciones de una pieza inmóvil presentó diferencias de 0.2 mm en el eje horizontal de cámara y 1.1 mm en profundidad. En banco sin carga, la base respondió en $97\pm20$ ms; el intervalo de detención desde la recepción del estado de paro de emergencia fue de 0.11 s. Se documentó un ciclo completo de 568 s. Los resultados demuestran la ejecución del ciclo de transporte en el entorno preparado, sin establecer una tasa de éxito general, exactitud absoluta de manipulación ni desempeño de la celda completa de inspección y clasificación.
 \end{abstract}
-
 \begin{IEEEkeywords}
-ROS~2, Nav2, robot m\'ovil mecanum, manipulador m\'ovil, triangulaci\'on, MQTT, NXP S32K, manufactura.
+Sistemas ciberfísicos, robótica móvil, cinemática mecanum, manipulación, ROS 2, triangulación, MQTT, manufactura inteligente.
 \end{IEEEkeywords}
 
-%% ============================================================
-\section{Introducci\'on}
+\section{Introducción}
+\IEEEPARstart{L}{a} coordinación de robots de transporte, manipulación e inspección constituye un problema de integración de sistemas ciberfísicos: no basta con desplazar una plataforma hacia una coordenada, sino que el robot debe estimar su estado, identificar la posición de una pieza y ejecutar una transferencia físicamente viable. En una celda de manufactura, la incertidumbre en la localización de la base se transmite al manipulador y puede impedir la toma de la pieza, aunque el navegador declare alcanzada la meta.
 
-\IEEEPARstart{E}{n} una celda de manufactura, mover piezas entre estaciones con un robot m\'ovil exige resolver tres problemas al mismo tiempo. El robot debe saber d\'onde est\'a en un espacio que comparte con personas y muebles. Debe detenerse frente a cada estaci\'on con la precisi\'on que necesita una pinza y no solo con la que basta para navegar. Y debe encontrar la pieza aunque nadie la haya puesto exactamente en su marca.
+El reto aborda este problema mediante un manipulador móvil (MOMA, \emph{mobile manipulator}) desarrollado por el equipo. La celda general incorpora además un UR3 con perfilómetro Cognex 3D-L4300 y un Kinova Gen3 sobre un riel de 3 m para la clasificación de piezas \cite{previo}. El trabajo caracteriza el subsistema móvil y documenta la implementación de las interfaces de la celda de inspección y clasificación. Se distingue la demostración del ciclo de transporte de la validación de las distintas interfaces industriales, sin atribuir a la celda resultados de calidad o productividad no medidos.
 
-El reto del curso fue cerrar ese ciclo con Tlaloc, un AMR omnidireccional que construimos con un brazo de cuatro grados de libertad (4~GDL) sobre la plataforma (Fig.~\ref{fig:robot}). El robot debe ir a la mesa RECOGER, tomar la pieza, llevarla a la mesa del UR3, dejarla y regresar a INICIO. No puede haber correcci\'on humana, y solo se usa el c\'omputo del propio robot.
+La solución integra navegación global, acoplamiento local y corrección visual en niveles sucesivos de precisión. Se privilegia el cómputo a bordo, de modo que los controladores locales conservan la autoridad sobre los actuadores y la red externa se utiliza para supervisión. La plataforma se muestra en la Fig.~\ref{fig:robot}. El objetivo es cerrar el ciclo INICIO--RECOGER--UR3--INICIO mediante una rutina autónoma, conservando mecanismos de diagnóstico y recuperación ante errores de percepción o comunicación.
 
-\begin{figure}[!t]
+\subsection{Objetivos y criterios de validación}
+Los objetivos específicos son: (i) desarrollar un modelo cinemático de la base y el brazo compatible con sus geometrías físicas; (ii) implementar navegación y estacionamiento con retroalimentación sensorial; (iii) estimar el desplazamiento de una pieza mediante visión y corregir su agarre; (iv) integrar control embebido, ROS 2 y mensajería MQTT; (v) caracterizar el desempeño con registros experimentales; y (vi) integrar adquisición 3D, transformación de coordenadas y supervisión industrial para la clasificación. Se distinguen resultados de banco, pruebas de visión y ejecución integral del AMR. El software final y el informe técnico previo constituyen las fuentes primarias \cite{repo,previo}.
+
+\begin{figure}[h]
 \centering
-\includegraphics[width=0.48\columnwidth]{figs/robot.jpg}\hfill
-\includegraphics[width=0.48\columnwidth]{figs/cad_amr_brazo.jpg}
-\caption{Tlaloc con el brazo de 4~GDL sobre la base mecanum: robot real (izquierda) y ensamble en CAD (derecha).}
+\includegraphics[width=0.32\columnwidth,height=3.0cm,keepaspectratio]{figs/robot.jpg}\hfill
+\figopc{width=0.32\columnwidth,height=3.0cm,keepaspectratio}{figs/01_robot.png}\hfill
+\includegraphics[width=0.32\columnwidth,height=3.0cm,keepaspectratio]{figs/cad_amr_brazo.jpg}
+\caption{Tlaloc con el brazo de 4 GDL sobre la base mecanum: dos vistas del robot real (izquierda y centro) y ensamble CAD (derecha).}
 \label{fig:robot}
 \end{figure}
 
-El proyecto combina varios temas del curso en un solo lazo cerrado (Tabla~\ref{tab:temas}). La c\'amara decide hacia d\'onde se corrige el agarre, el LiDAR decide c\'omo se estaciona la base y el estado del brazo decide si la base puede moverse. Ninguno de estos bloques funciona como un programa aparte; cada uno depende del resultado del anterior.
 
-\begin{table}[!t]
-\caption{Temas del curso y su implementaci\'on en Tlaloc}
-\label{tab:temas}
-\centering\small
-\begin{tabular}{@{}>{\raggedright}p{0.36\columnwidth}>{\raggedright\arraybackslash}p{0.56\columnwidth}@{}}
-\toprule
-Tema del curso & Implementaci\'on \\
-\midrule
-Navegaci\'on aut\'onoma (Nav2) & Mapa con SLAM Toolbox, AMCL omnidireccional, planificador NavFn y controlador MPPI en modo \emph{Omni} \\
-Visi\'on en ROS~2 & C\'amara a $1280\times720$ y 30~FPS con QoS de sensor; triangulaci\'on de dos tomas \\
-Microcontroladores e interfaz Tlaloc & Firmware propio en NXP S32K344 (base, MQTT sobre lwIP) y S32K312 (brazo, CAN); puentes MQTT y serie hacia ROS~2 \\
-Gemelo digital (parcial) & URDF con base, ruedas, brazo y c\'amara en RViz2, movido por las articulaciones reales; sin simulaci\'on f\'isica \\
-\bottomrule
-\end{tabular}
-\end{table}
 
-Las aportaciones de este trabajo son cuatro: una arquitectura que deja el tiempo real en los microcontroladores y la supervisi\'on en el NUC; un acoplamiento con LiDAR seguido de una correcci\'on del agarre por triangulaci\'on, con verificaci\'on posterior del agarre; firmware propio para la base y el brazo con una compuerta de movimiento que bloquea por defecto; y mediciones de tiempos, precisi\'on y comunicaci\'on obtenidas de los registros del robot.
 
-%% ============================================================
-\section{Descripci\'on del reto}
+\section{Arquitectura de la celda y del robot}
+\subsection{Flujo de material y alcance}
+Las mesas de RECOGER y UR3 están separadas unos 8 m. La pieza de aluminio se coloca aproximadamente sobre una referencia de cinta en la mesa RECOGER. El AMR navega desde INICIO, se alinea con la mesa, localiza la pieza, la toma y la transporta hasta la mesa UR3. Tras liberarla y retirar el brazo, emite el evento de entrega y regresa a INICIO. En la arquitectura general, el supervisor habilita la inspección y recibe la posición y el veredicto del UR3/Cognex; posteriormente ordena al Kinova la clasificación. La inspección no controla directamente al Kinova. La Fig.~\ref{fig:celda} muestra la celda de manufactura; la implementación de sus interfaces se desarrolla en la Sección~\ref{sec:celda_impl}.
 
-La celda tiene dos mesas separadas unos 8~m (Fig.~\ref{fig:mapa}). En RECOGER, una persona coloca un prisma peque\~no de aluminio arenado sobre una cruz de cinta. En la otra mesa, un UR3 de otro equipo espera la pieza. El robot parte de INICIO y debe llegar a RECOGER sin chocar, alinearse con la mesa, localizar la pieza, tomarla, llevarla a la mesa del UR3, dejarla, avisar a la celda y volver.
-
-\begin{figure}[!t]
+\begin{figure}[h]
 \centering
 \includegraphics[width=0.95\columnwidth]{figs/celda_ur3.jpg}
-\caption{Celda de manufactura del laboratorio, con el UR3 que recibe la pieza.}
+\caption{Celda de manufactura del laboratorio, con el UR3 que recibe la pieza y las estaciones de trabajo.}
 \label{fig:celda}
 \end{figure}
 
-La pieza nunca queda exactamente en el mismo lugar, y el robot tampoco se estaciona igual dos veces. Por eso no bastaba con repetir un movimiento ense\~nado: hab\'ia que medir d\'onde qued\'o la pieza respecto al robot en cada ciclo.
-
-\begin{figure}[!t]
-\centering
-\includegraphics[width=0.92\columnwidth]{figs/mapa_zonas.png}
-\caption{Mapa \texttt{celda\_v1} del laboratorio ($241\times223$ celdas de 5~cm), construido con SLAM Toolbox, con las zonas INICIO, RECOGER y UR3.}
-\label{fig:mapa}
-\end{figure}
-
-El ciclo se inicia con un solo comando (\texttt{rutina ciclo}) o desde el HMI de FactoryTalk Optix por MQTT. Adem\'as de la vuelta completa, el sistema centra la base de lado con las ruedas mecanum cuando se estaciona desplazado y revisa con la c\'amara que la pieza ya no est\'e en la mesa despu\'es de levantarla. Si sigue ah\'i, reintenta hasta tres veces y, si no lo logra, se detiene en lugar de ir al UR3 con la pinza vac\'ia. El paro de emergencia, la p\'erdida de localizaci\'on o un comando vencido bloquean los motores, y el paro tambi\'en cancela la rutina. Hacia la celda se publica el estado a 2~Hz y un evento \texttt{PiezaEntregada} en cuanto el brazo deja libre la mesa del UR3.
-
-%% ============================================================
-\section{Arquitectura del sistema}
-
-\subsection{Hardware y electr\'onica}
-
-La Tabla~\ref{tab:hw} resume los componentes. La base usa dos controladores RoboClaw, cada uno con dos motores, configurados en Motion Studio. Las velocidades m\'aximas (QPPS) se obtuvieron por autoajuste con el robot armado; en las ruedas traseras resultaron de 8250 y 9240. Las aceleraciones se ajustaron para Nav2, y el \emph{serial timeout} de unos 0.5~s hace que los motores se detengan solos si dejan de recibir comandos. Cada motor entrega 4270 cuentas por vuelta y cada encoder Omron 2000. Cuando el robot se volte\'o para dejar las ruedas en X, el 26 de noviembre, los cuatro encoders se reasignaron por posici\'on en el firmware.
-
+\subsection{Hardware y responsabilidades}
+La Tabla~\ref{tab:hw} resume el hardware del robot. La geometría de la plataforma se obtuvo del diseño mecánico y de las constantes del firmware. La masa de 22.7 kg corresponde al CAD del conjunto, no a un pesaje experimental. Los rodillos de TPU y la reducción total de 62.72:1 se documentaron en el informe previo \cite{previo}.
 \begin{table}[!t]
-\caption{Componentes del sistema}
-\label{tab:hw}
-\centering\small
-\begin{tabular}{@{}>{\raggedright}p{0.50\columnwidth}>{\raggedright\arraybackslash}p{0.42\columnwidth}@{}}
-\toprule
-Componente & Funci\'on \\
-\midrule
-Base con 4 ruedas mecanum de 206~mm, 2 RoboClaw, 4 encoders Omron, IMU MPU6500, bater\'ia LiPo 6S y paro de emergencia & Plataforma m\'ovil; firmware en NXP S32K344 \\
-Intel NUC (Core i3-7100U, 2 n\'ucleos/4 hilos, 7.6~GB, Ubuntu~24.04) & Todos los nodos de ROS~2 \\
-RPLidar A1 (USB) & SLAM, AMCL, costmaps y acoplamiento \\
-Brazo de 4~GDL con pinza, 4 motores SteadyWin GIM8108-48 por CAN, sensores Hall, NXP S32K312 & Manipulaci\'on; cinem\'atica, colisiones y homing en el microcontrolador \\
-C\'amara Logitech Brio~100 en el brazo (USB) & Detecci\'on y triangulaci\'on de la pieza \\
-PC con FactoryTalk Optix y broker Mosquitto & Supervisi\'on de la celda (otro equipo) \\
-\bottomrule
-\end{tabular}
+\caption{Componentes y funciones del manipulador móvil}\label{tab:hw}\centering
+\begin{tabularx}{\columnwidth}{@{}p{0.39\columnwidth}Y@{}}\toprule
+Componente & Función / especificación \\\midrule
+Base mecanum & Cuatro ruedas de 206.08 mm; centros a 424 mm en ambos ejes. Huella de 630 por 507 mm (CAD previo).\\
+NXP S32K344 & Firmware v32; cinemática, adquisición, MQTT/lwIP y consignas de ruedas.\\
+RoboClaw y encoders Omron & Control de velocidad y medición independiente de ruedas; 2000 cuentas/vuelta Omron.\\
+MPU6500 y RPLIDAR A1 & Velocidad angular y escaneo planar para localización y acoplamiento.\\
+Intel NUC & Core i3-7100U, 2 núcleos/4 hilos, 7.6 GB RAM; Ubuntu 24.04, ROS 2 Jazzy.\\
+NXP S32K312 y GIM8108-48 & Control del brazo; cuatro actuadores CAN, sensores Hall, pinza y compensación gravitacional.\\
+Logitech Brio 100 & Cámara USB; 1280 por 720 px, 30 FPS.\\
+LiPo 6S, paro físico & Alimentación y mecanismos locales de inhibición.\\\bottomrule
+\end{tabularx}
 \end{table}
 
-La alimentaci\'on parte de la bater\'ia 6S, pasa por un fusible de 40~A y un antichispa, y llega a una bornera de distribuci\'on (Fig.~\ref{fig:elec}). De ah\'i salen las entradas B+ de las dos RoboClaw (direcciones 128 y 129); un fusible de 5~A hacia el convertidor del NUC; uno de 2~A hacia un reductor de 24 a 5~V para los encoders; uno de 1~A hacia el divisor de voltaje de la bater\'ia; y la alimentaci\'on de 24~V del brazo. Todas las tierras son comunes. La tarjeta S32K344 se alimenta por USB desde el NUC, y la IMU desde la tarjeta, por I$^2$C en PTC6/PTC7.
+La base utiliza dos RoboClaw de dos motores cada una (direcciones 128 y 129), configuradas en Motion Studio. Las velocidades máximas QPPS se obtuvieron mediante autoajuste con el robot armado (8250 y 9240 en las ruedas traseras); el \emph{serial timeout} es aproximadamente 0.5 s. Cada motor entrega 4270 cuentas por vuelta y cada encoder Omron 2000; se reasignaron los cuatro encoders al cambiar la orientación física de las ruedas a configuración X.
 
-El paro de emergencia tiene dos contactos. Uno act\'ua sobre la entrada S3 de las RoboClaw y detiene los motores por hardware, sin pasar por software. El otro, normalmente cerrado, va a PTE23 de la S32K344, que lo lee con un antirrebote de 20~ms y publica su estado. As\'i, ROS~2 se entera del paro, pero el paro no depende de ROS~2.
+\subsection{Alimentación, electrónica y paro físico}
+La batería LiPo 6S alimenta la bornera de distribución mediante fusible de 40 A y antichispa. De ella salen las ramas de las RoboClaw, el convertidor del NUC (fusible de 5 A), el reductor 24--5 V de encoders (2 A), el divisor de batería (1 A) y el brazo de 24 V. Todas las tierras son comunes. El S32K344 se alimenta por USB desde el NUC y la IMU se conecta por I$^2$C a PTC6/PTC7. El paro tiene dos contactos: uno actúa en S3 de las RoboClaw y el otro, normalmente cerrado, se lee en PTE23 con antirrebote de 20 ms. Así, el paro de los motores no depende de ROS 2.
 
-La bater\'ia se mide con un divisor de 100~k$\Omega$/10~k$\Omega$ hacia el ADC (PTA13), que sustituy\'o a un INA226. Esa lectura todav\'ia no es v\'alida: el ADC se satura y marca unos 37~V aparentes, lo que apunta a que falta la resistencia inferior o la tierra del divisor. Mientras se corrige, el firmware v32 usa como respaldo el voltaje que mide la RoboClaw (unos 25.1~V) y publica de qu\'e fuente viene el dato.
+La medición de batería mediante ADC PTA13 y divisor de 100 k$\Omega$/10 k$\Omega$ sustituyó al INA226, pero presenta saturación (aproximadamente 37 V aparentes), por lo que no se considera válida. El firmware v32 usa el voltaje reportado por la RoboClaw como respaldo (unos 25.1 V) y publica la fuente del dato. La Fig.~\ref{fig:elec} resume el diseño eléctrico documentado.
 
 \begin{figure*}[!t]
 \centering
@@ -195,12 +157,8 @@ La bater\'ia se mide con un divisor de 100~k$\Omega$/10~k$\Omega$ hacia el ADC (
 \label{fig:elec}
 \end{figure*}
 
-La comunicaci\'on entre el NUC y la S32K344 va por Ethernet en la red 192.168.50.0/24. El NUC (192.168.50.122) corre el broker Mosquitto y la tarjeta (192.168.50.200) es un cliente MQTT sobre lwIP. El brazo se conecta al NUC por USB (P\&E Multilink), igual que la c\'amara y el LiDAR. La c\'amara va directa al NUC, porque a trav\'es de un concentrador USB se desconectaba.
-
-\subsection{Software y flujo de datos}
-
-El software est\'a en dos \emph{workspaces} de ROS~2 Jazzy \cite{ros2}. \texttt{tlaloc\_ws} contiene los puentes MQTT con la base, la odometr\'ia, la compuerta de movimiento, la navegaci\'on, la rutina, el puente con el brazo y el puente con Optix. \texttt{hw03\_ws} contiene la c\'amara y la triangulaci\'on. La Fig.~\ref{fig:arq} muestra el flujo de datos.
-
+\subsection{Comunicaciones y separación de control}
+El enlace interno NUC--S32K344 utiliza Ethernet y MQTT. El controlador móvil transmite encoders, IMU y estado, y recibe velocidades de cuerpo. El S32K344 comunica las consignas de rueda a los RoboClaw por serie de paquetes a 38400 Bd. El NUC se comunica con el S32K312 mediante USB serie a 460800 Bd, 8N1; el brazo acciona sus motores mediante CAN a 500 kbit/s. La red Wi-Fi conecta al NUC con el supervisor externo y el HMI FactoryTalk Optix. La Fig.~\ref{fig:arch} muestra las fronteras entre control y supervisión.
 \begin{figure*}[!t]
 \centering
 \resizebox{\textwidth}{!}{%
@@ -218,10 +176,10 @@ El software est\'a en dos \emph{workspaces} de ROS~2 Jazzy \cite{ros2}. \texttt{
 \node[n] (sb)  at (3.4,-2.4) {status\_bridge};
 \node[n] (cvb) at (3.4,-3.6) {cmd\_vel\_bridge};
 % estimacion y compuerta
-\node[n] (odo) at (6.8,0)    {mecanum\_odometry};
+\node[n] (odo) at (6.8,0)    {mecanum\_\\odometry};
 \node[n] (ekf) at (6.8,-1.2) {EKF (30~Hz)};
 \node[n] (sup) at (6.8,-2.4) {localization\_\\supervisor};
-\node[n, fill=green!10] (gate) at (6.8,-3.6) {motion\_safety\_gate};
+\node[n, fill=green!10] (gate) at (6.8,-3.6) {motion\_safety\_\\gate};
 % navegacion
 \node[n] (lid) at (10.2,0)    {RPLidar A1 +\\filtro\_cuerpo};
 \node[n] (amcl) at (10.2,-1.2) {AMCL};
@@ -229,7 +187,7 @@ El software est\'a en dos \emph{workspaces} de ROS~2 Jazzy \cite{ros2}. \texttt{
 \node[n] (aj)  at (10.2,-3.6) {ajuste\_mesa\\(usa \texttt{/scan})};
 % vision y rutina
 \node[n] (cam) at (13.6,0)    {camera\_node\\1280$\times$720};
-\node[n] (tri) at (13.6,-1.2) {triangulation\_node};
+\node[n] (tri) at (13.6,-1.2) {triangulation\_\\node};
 \node[n, fill=yellow!20] (rut) at (13.6,-2.4) {\textbf{rutina}\\(m\'aquina de estados)};
 % brazo y celda
 \node[n] (hmi) at (17.0,-1.2) {FactoryTalk Optix\\(HMI de la celda)};
@@ -266,135 +224,257 @@ El software est\'a en dos \emph{workspaces} de ROS~2 Jazzy \cite{ros2}. \texttt{
 \draw[flecha] (br) -- node[l, right]{USB, \texttt{\$cmd*HH}} (s312);
 \end{tikzpicture}}
 \caption{Flujo de datos de Tlaloc. Nav2, el acoplamiento (\texttt{ajuste\_mesa}) y el centrado lateral de la rutina publican en \texttt{/cmd\_vel\_nav}; toda orden de movimiento de la base pasa por \texttt{motion\_safety\_gate}, que la reenv\'ia como \texttt{/tlaloc/cmd\_vel\_safe} a \texttt{cmd\_vel\_bridge}.}
-\label{fig:arq}
+\label{fig:arch}
 \end{figure*}
 
-Hay una sola ruta hacia los motores: \texttt{/cmd\_vel\_nav} $\rightarrow$ \texttt{motion\_safety\_gate} $\rightarrow$ \texttt{/tlaloc/cmd\_vel\_safe} $\rightarrow$ \texttt{cmd\_vel\_bridge} $\rightarrow$ MQTT. Nav2, el acoplamiento, el centrado lateral de la rutina y el teleoperador publican en la misma entrada, as\'i que ninguno puede saltarse el paro ni la revisi\'on de localizaci\'on.
+El broker interno Mosquitto corre en el NUC (192.168.50.122); la S32K344 (192.168.50.200) es cliente MQTT sobre lwIP en la red 192.168.50.0/24. La cámara USB se conecta directamente al NUC para evitar las desconexiones observadas con un concentrador. La red Wi-Fi se reserva para supervisión y SSH; el cómputo del AMR se ejecuta a bordo.
 
-Tres decisiones dieron forma a esta arquitectura. La primera fue correr todo en el NUC: la red Wi-Fi del laboratorio no es nuestra y se cay\'o varias veces durante las pruebas, as\'i que solo se usa para SSH y para Optix, y un ciclo ya iniciado termina aunque se pierda. La segunda fue dejar el tiempo real en los microcontroladores. El control de motores, el muestreo de encoders y el paro viven en la S32K344; la cinem\'atica, las colisiones y el homing del brazo, en la S32K312. El NUC solo env\'ia metas y supervisa. La tercera fue no transmitir la imagen cruda: a $1280\times720$ p\'ixeles, 3~bytes por p\'ixel y 30~FPS, ser\'ian unos 83~MB/s. La c\'amara publica con el perfil QoS de sensores (\emph{best effort}) dentro del NUC, y para depurar desde otra computadora se usa la versi\'on comprimida de \texttt{image\_transport}. Adem\'as, la triangulaci\'on no procesa cada cuadro: toma el m\'as reciente cuando se llama su servicio y descarta cuadros con m\'as de 150~ms.
+La estructura evita depender de la latencia del NUC para cada paso del movimiento articular. Los controladores embebidos ejecutan las consignas y supervisan sus restricciones; ROS 2 decide qué acción realizar y cuándo \cite{ros2}. El broker interno requiere autenticación y control de acceso por tópico. Aunque se documentó un listener TLS, el enlace actual con el microcontrolador y el puente Optix no están cifrados \cite{previo,repo}. Esto debe distinguirse de una arquitectura de seguridad certificada.
 
-Cada paso de la rutina es un servicio \texttt{Trigger} bloqueante que responde OK o el motivo del fallo; el estado y los eventos van por t\'opicos, de modo que Optix escucha sin formar parte del lazo de control. Los datos con varios campos (el resultado de la triangulaci\'on y el estado de la rutina) viajan como JSON en \texttt{std\_msgs/String}. Esto nos permiti\'o agregar campos durante la integraci\'on sin recompilar interfaces en los dos \emph{workspaces}; a cambio, el tipo no se verifica, por lo que los campos se validan al leerlos.
+\section{Modelo cinemático y control de la base}
+\subsection{Cinemática inversa y directa}
+Se define el marco de cuerpo con $x$ hacia el frente, $y$ hacia la izquierda y giro positivo alrededor de $z$. El orden de las ruedas es FL, FR, RL y RR (delantera izquierda, delantera derecha, trasera izquierda y trasera derecha). Las constantes finales son $r=0.10304$ m y $a=b=0.212$ m, donde $a$ y $b$ son las semidistancias entre ruedas. Sea $L=a+b=0.424$ m y $\bm{v}_b=[v_x,v_y,\omega_z]^T$. El modelo ideal implementado en \code{mecanum.c} es
+\begin{equation}\label{eq:ikbase}
+\begin{bmatrix}\omega_{FL}\\\omega_{FR}\\\omega_{RL}\\\omega_{RR}\end{bmatrix}
+=\frac{1}{r}\underbrace{\begin{bmatrix}1&-1&-L\\1&1&L\\1&1&-L\\1&-1&L\end{bmatrix}}_{M}\bm{v}_b.
+\end{equation}
+La matriz tiene rango tres para $L>0$: la plataforma puede comandar tres velocidades independientes en el plano. En el modelo ideal, avanzar produce signos iguales en las cuatro ruedas; trasladarse lateralmente produce el patrón $[-,+,+,-]$; girar produce $[-,+,-,+]$. Estas relaciones se emplean para convertir las metas de Nav2 en consignas de actuadores.
 
-%% ============================================================
-\section{Implementaci\'on}
+La cinemática directa utiliza la pseudoinversa de $M$. Como $M^TM=\operatorname{diag}(4,4,4L^2)$, se obtiene
+\begin{equation}\label{eq:fkbase}
+\bm{v}_b=\frac{r}{4}\begin{bmatrix}1&1&1&1\\-1&1&1&-1\\-1/L&1/L&-1/L&1/L\end{bmatrix}\bm{\omega}.
+\end{equation}
+Si alguna referencia excede el 25\% de la velocidad obtenida durante el autoajuste, el firmware escala proporcionalmente las cuatro consignas (aproximadamente 0.31 m/s en la rueda más lenta), conservando la dirección del movimiento ideal. Los controladores RoboClaw cierran el lazo de velocidad de los motores; no se atribuye al S32K344 un controlador PID propio ni ganancias que no estén documentadas. En el robot real, la fricción y el deslizamiento lateral violan las hipótesis ideales, lo cual motiva el uso del EKF y del LiDAR.
 
-\subsection{Firmware de la base}
+% PENDIENTE: agregar CAD superior con la geometría y los ejes de las ruedas si se dispone de la imagen.
 
-El firmware de la S32K344 corre sin sistema operativo, con la pila lwIP y su cliente MQTT. Lo desarrollamos por versiones; la v32, del 1 de diciembre, es la que se us\'o en las pruebas finales. Un comando de velocidad es un JSON con $(v_x, v_y, \omega_z)$, un n\'umero de secuencia, una marca de tiempo y una vigencia de a lo m\'as 300~ms. El firmware descarta secuencias repetidas o desordenadas, detiene las ruedas cuando vence el \'ultimo comando v\'alido y, despu\'es de cualquier paro, solo acepta movimiento tras recibir un comando en cero.
+\subsection{Odometría y estimación de estado}
+La conversión de cuentas del encoder a velocidad angular es $\omega_i=2\pi\Delta n_i/(N_i\Delta t)$, donde $N_i$ es el número efectivo de cuentas por vuelta de rueda. Se aplica (\ref{eq:fkbase}) a las mediciones y se transforma la velocidad de cuerpo al marco de odometría:
+\begin{equation}\label{eq:odom}
+\begin{bmatrix}\dot{x}\\\dot{y}\\\dot{\psi}\end{bmatrix}=
+\begin{bmatrix}\cos\psi&-\sin\psi&0\\\sin\psi&\cos\psi&0\\0&0&1\end{bmatrix}\bm{v}_b.
+\end{equation}
+El firmware dispone de integración por punto medio; en ROS 2 se obtiene odometría de ruedas mediante \code{mecanum\_odometry}. La acumulación del error es inevitable si se integra sin referencia externa. El filtro de Kalman extendido (EKF) \cite{ekf} de \code{robot\_localization}, configurado a 30 Hz en modo planar, utiliza únicamente $v_x,v_y$ de la odometría y $\omega_z$ del giroscopio. No fusiona aceleración ni orientación absoluta. Su actualización puede expresarse en forma general como
+\begin{align}
+\hat{\bm{x}}^-_k&=f(\hat{\bm{x}}_{k-1}),\\ P^-_k&=F_kP_{k-1}F_k^T+Q_k,\\
+G_k&=P^-_kH_k^T(H_kP^-_kH_k^T+R_k)^{-1},\\
+\hat{\bm{x}}_k&=\hat{\bm{x}}^-_k+G_k(\bm{z}_k-h(\hat{\bm{x}}^-_k)).
+\end{align}
+Aquí $P$ representa la incertidumbre de estado y $Q,R$ la del proceso y medición, respectivamente. La formulación explica la fusión utilizada, no implica que se haya desarrollado un EKF desde cero. El giroscopio MPU6500 carece de magnetómetro; se observó un sesgo de aproximadamente $-0.001$ rad/s, equivalente a cerca de 4 grados por minuto en reposo; el puente de IMU vuelve a estimar su sesgo cuando las ruedas permanecen detenidas durante 0.5 s. El supervisor de localización exige que las entradas tengan menos de 0.75 s y la salida del EKF menos de 0.5 s; tras una falla requiere 10 ciclos sanos consecutivos antes de volver a habilitar el movimiento.
 
-La cinem\'atica inversa mecanum convierte el comando en cuatro velocidades de rueda. Si alguna supera el 25\% de la velocidad obtenida en el autoajuste de su controlador, las cuatro se escalan por el mismo factor para conservar la direcci\'on del movimiento (unos 0.31~m/s en el borde de la rueda m\'as lenta). Las referencias se env\'ian a las RoboClaw cada 50~ms, y si un controlador no responde durante 300~ms el firmware entra en falla.
-
-Hacia el NUC, la tarjeta publica las cuentas de los encoders cada 20~ms en \texttt{tlaloc/encoders}, con el tiempo exacto de la lectura y un identificador de arranque (\texttt{boot\_id}) para detectar reinicios. La IMU se publica a 10~Hz en \texttt{tlaloc/imu}, y el estado (paro, motores activos y bater\'ia) cada segundo en \texttt{tlaloc/status}. Al principio el estado sal\'ia cada 5~s; lo bajamos a 1~s para que ROS~2 viera el paro m\'as r\'apido.
-
-\subsection{Enlace MQTT con ROS~2}
-
-La Tabla~\ref{tab:mqtt} resume los t\'opicos entre el NUC y la tarjeta. Los enlaces usan MQTT~3.1.1 \cite{mqtt}. Los comandos de velocidad salen del NUC con QoS~0 a 20~Hz. Elegimos QoS~0 porque, con QoS~1, una reconexi\'on puede entregar comandos viejos tarde, y un comando de velocidad viejo es peor que uno perdido; la secuencia y la vigencia cubren lo dem\'as. El puente rechaza adem\'as comandos por encima de 0.4~m/s o 0.7~rad/s y, si ROS~2 deja de publicar, sigue enviando ceros.
+\subsection{Navegación global y local}
+SLAM Toolbox genera un mapa de ocupación \cite{slam}, mientras que AMCL localiza el robot en dicho mapa con un modelo omnidireccional. Solo el EKF publica la transformación \code{odom} a \code{base\_link}, evitando publicadores duplicados. La cadena TF es \code{map} $\rightarrow$ \code{odom} $\rightarrow$ \code{base\_link}; AMCL corrige la deriva global y el EKF aporta continuidad local. NavFn con A* busca una ruta evitando celdas desconocidas \cite{nav2}; MPPI \cite{mppi} genera comandos locales de tres componentes aprovechando la capacidad holonómica. MPPI evalúa secuencias de control perturbadas sobre un horizonte finito, penalizando trayectorias incompatibles con obstáculos y objetivos. Se ejecuta el primer comando y se vuelve a optimizar con las nuevas mediciones.
 
 \begin{table}[!t]
-\caption{T\'opicos MQTT entre el NUC y la S32K344}
-\label{tab:mqtt}
-\centering\small
-\begin{tabular}{@{}>{\raggedright}p{0.24\columnwidth}>{\raggedright}p{0.17\columnwidth}>{\raggedright\arraybackslash}p{0.49\columnwidth}@{}}
-\toprule
-T\'opico & Sentido y periodo & Contenido \\
-\midrule
-\texttt{tlaloc/cmd\_vel} & NUC$\rightarrow$tarjeta, 20~Hz & $v_x$, $v_y$, $\omega_z$, secuencia, marca de tiempo y vigencia ($\le$300~ms) \\
-\texttt{tlaloc/encoders} & tarjeta$\rightarrow$NUC, 50~Hz & Cuentas de las 4 ruedas, tiempo de lectura y \texttt{boot\_id} \\
-\texttt{tlaloc/imu} & tarjeta$\rightarrow$NUC, 10~Hz & Giroscopio y aceler\'ometro de la MPU6500 \\
-\texttt{tlaloc/status} & tarjeta$\rightarrow$NUC, 1~Hz & Paro, motores activos, fallas, bater\'ia y su fuente, \texttt{boot\_id}; tambi\'en es el \emph{last will} de la tarjeta \\
-\bottomrule
-\end{tabular}
+\caption{Parámetros finales de navegación}\label{tab:nav}\centering
+\begin{tabularx}{\columnwidth}{@{}Yl@{}}\toprule
+Parámetro & Valor \\\midrule
+Resolución / tamaño del mapa & 0.05 m; 241 por 223\\
+AMCL: partículas & 500--1000\\
+Tolerancia de meta de Nav2 & 0.10 m; 0.15 rad\\
+MPPI: modelo / frecuencia objetivo & Omni / 10 Hz\\
+Pasos / intervalo / lote & 30 / 0.1 s / 1000\\
+Horizonte predictivo & 3 s\\
+Radio de inflado / escala & 0.40 m / 4.0\\
+Límite del puente de velocidad & 0.4 m/s; 0.7 rad/s\\\bottomrule
+\end{tabularx}
 \end{table}
-
-Las credenciales MQTT se leen de un archivo con permisos 600 o de variables de entorno, y no est\'an en el c\'odigo. Si faltan, el puente no arranca, y sin el puente de estado la compuerta sigue bloqueada. Tambi\'en configuramos y probamos en el broker del NUC un esquema con TLS y listas de acceso por usuario, que pas\'o sus cinco pruebas; los puentes de la demostraci\'on, sin embargo, usan MQTT sin cifrar dentro de la red del robot.
-
-\subsection{Estimaci\'on de estado}
-
-\texttt{mecanum\_odometry} calcula la velocidad del cuerpo a partir de las cuatro ruedas (radio 0.103~m). El EKF de \texttt{robot\_localization} \cite{ekf} fusiona solo $v_x$ y $v_y$ de las ruedas y la velocidad angular $\omega_z$ del giroscopio, en modo 2D a 30~Hz. La MPU6500 no tiene magnet\'ometro, as\'i que no hay un rumbo absoluto que fusionar. Las ruedas mecanum patinan m\'as al girar que al avanzar, y por eso el giro se toma del giroscopio. Medimos un sesgo de unos $-0.001$~rad/s en el eje $z$, que con el robot quieto equivale a unos 4$^\circ$ de giro falso por minuto; \texttt{imu\_bridge} vuelve a estimarlo cada vez que las ruedas llevan 0.5~s detenidas. Solo el EKF publica la transformaci\'on \texttt{odom}$\rightarrow$\texttt{base\_link}, para que dos nodos no publiquen la misma transformaci\'on.
-
-\texttt{localization\_supervisor} revisa por separado la edad de los datos de ruedas, de la IMU y del EKF, y publica si la pose es v\'alida. La compuerta no conf\'ia solo en que el EKF siga publicando, porque el EKF extrapola aunque sus entradas se hayan perdido (Secci\'on~\ref{sec:banco}).
-
-\subsection{Compuerta de movimiento}
-
-\texttt{motion\_safety\_gate} tiene tres estados: \texttt{BLOCKED}, \texttt{ARMED} y \texttt{FAULT}. Arranca bloqueada y se arma solo con una llamada expl\'icita a un servicio, que se acepta si el paro est\'a liberado (con un estado de a lo m\'as 3~s de antig\"uedad) y la pose es v\'alida. Despu\'es espera un comando en cero, para que un comando viejo distinto de cero no arranque los motores. Un paro presionado, una pose inv\'alida o vencida, o un comando de movimiento que no se renueva en 0.30~s la llevan a \texttt{FAULT}, de donde solo sale con un rearme manual. Si el campo del paro falta en el estado, se interpreta como paro activo. Son medidas operativas del proyecto y no una funci\'on de seguridad certificada. La Fig.~\ref{fig:gate} resume las transiciones.
-
-\begin{figure}[!t]
+\begin{figure}[h]
 \centering
-\begin{tikzpicture}[node distance=8mm and 16mm, est/.style={draw, rounded corners=6pt, minimum width=15mm, minimum height=7mm, font=\scriptsize\ttfamily}]
-\node[est, fill=gray!15] (b) {BLOCKED};
-\node[est, fill=green!15, right=24mm of b] (a) {ARMED};
-\node[est, fill=red!15, below=12mm of $(b)!0.5!(a)$] (f) {FAULT};
-\draw[flecha] (b) to[bend left=15] node[above, font=\tiny, align=center]{servicio armar\\(sin paro y pose v\'alida)} (a);
-\draw[flecha] (a) to[bend left=15] node[below, font=\tiny]{desarmar} (b);
-\draw[flecha] (a) -- node[right, font=\tiny, align=left]{paro, pose inv\'alida\\o comando vencido} (f);
-\draw[flecha] (f) -- node[left, font=\tiny]{rearme manual} (b);
-\draw[flecha] (a) edge[loop right] node[right, font=\tiny, align=left]{espera\\cero} (a);
-\end{tikzpicture}
-\caption{Estados de \texttt{motion\_safety\_gate}. Solo en \texttt{ARMED} pasan comandos distintos de cero a los motores.}
-\label{fig:gate}
+\includegraphics[width=0.92\columnwidth]{figs/mapa_zonas.png}
+\caption{Mapa \texttt{celda\_v1} del laboratorio ($241\times223$ celdas de 5~cm), construido con SLAM Toolbox, con las zonas INICIO, RECOGER y UR3.}
+\label{fig:mapa}
 \end{figure}
 
-\subsection{Navegaci\'on}
+El mapa se muestra en la Fig.~\ref{fig:mapa}. La Tabla~\ref{tab:nav} recoge los parámetros del archivo \code{nav2\_tlaloc.yaml}. La frecuencia original de 20 Hz y el lote de 2000 trayectorias excedían la capacidad de cómputo del NUC. La reducción a 10 Hz mantiene un horizonte cercano a 3 s con menor carga. El mapa se construyó desde INICIO y las poses de las zonas se guardan en YAML. AMCL se actualiza cada 10 cm o 0.10 rad. Se eligió MPPI en modo Omni frente al seguimiento diferencial de Regulated Pure Pursuit y al mayor ajuste de críticos requerido por DWB. El radio de inflado evolucionó de 0.55 a 0.45 y 0.35 m, hasta fijarse en 0.40 m por la cercanía a una pared. El nodo \code{filtro\_cuerpo} elimina retornos del propio robot y sus cables antes de AMCL y los costmaps. La navegación global aproxima el robot a cada estación, pero su tolerancia no es suficiente para la manipulación fina.
 
-El mapa se construy\'o con SLAM Toolbox \cite{slam}, partiendo de INICIO para que quedara como origen. Las zonas nombradas (INICIO, RECOGER y UR3) se guardan en un archivo YAML con su pose en el mapa.
+\subsection{Acoplamiento de precisión mediante LiDAR}
+El nodo \code{ajuste\_mesa} filtra los puntos del escaneo frontal y ajusta por mínimos cuadrados la línea $x=\alpha+\beta y$ que representa la falda colocada en el frente de la mesa. La distancia perpendicular y el error angular son
+\begin{equation}
+ d=\frac{\alpha}{\sqrt{1+\beta^2}},\qquad e_\theta=\arctan(\beta).
+\end{equation}
+Con $e_d=d-d^*$, se implementan dos acciones proporcionales saturadas:
+\begin{equation}\label{eq:dock}
+ v_x=\operatorname{sat}(0.8e_d),\quad v_y=0,\quad
+ \omega_z=\operatorname{sat}(-1.2e_\theta).
+\end{equation}
+El signo negativo del giro corrige la orientación de la base respecto de la mesa. El nodo \code{ajuste\_mesa} exige cinco lecturas consecutivas dentro de 3 mm y 0.5 grados antes de declarar éxito. El límite nominal es 0.05 m/s y 0.15 rad/s; se impone un mínimo adaptativo para superar la fricción estática. Si el error no mejora al menos 1 mm o 0.1 grados en 0.8 s, el mínimo aumenta por un factor de 1.3 hasta 2.5 veces el inicial. En caso de no alcanzar el objetivo en 40 s se retorna una falla. La posición tangencial a la línea no es observable con esta medición; se corrige mediante visión. La compensación adaptativa de fricción también se aplica en el centrado lateral.
+% PENDIENTE: incorporar captura de escaneo y ajuste de recta si se dispone de la evidencia.
 
-Para localizar usamos AMCL de Nav2 \cite{nav2} con el modelo de movimiento omnidireccional, entre 500 y 1000 part\'iculas (el ejemplo usa 2000) y una actualizaci\'on cada 10~cm o 0.10~rad. Al llegar a una meta, su error fue de 5 a 8~cm. El planificador global es NavFn con A* y sin cruzar zonas desconocidas; con un mapa de este tama\~no planear tarda muy poco.
+\section{Manipulador de cuatro grados de libertad}
+\subsection{Modelo geométrico y convenciones}
+El brazo incorpora giro de base, hombro, codo y muñeca, además de una pinza accionada independientemente. El modelo proviene del CAD y de la convención Denavit--Hartenberg usada en el desarrollo previo. En la versión final del firmware (\code{Directa} e \code{Inversa} en \code{main.c}) se utiliza una forma geométrica equivalente con los parámetros de la Tabla~\ref{tab:arm}. La Fig.~\ref{fig:arm} presenta los parámetros físicos. El desplazamiento lateral $h$ es importante: el plano del brazo no pasa exactamente por el centro de la base de giro.
+\begin{table}[!t]
+\caption{Geometría y límites articulares del firmware final}\label{tab:arm}\centering
+\begin{tabularx}{\columnwidth}{@{}Yrr@{}}\toprule
+Dimensión & Símbolo & m \\\midrule
+Altura del hombro & $d_1$ & 0.17995\\
+Eslabón 2 & $a_2$ & 0.41761\\
+Eslabón 3 & $a_3$ & 0.38000\\
+Muñeca a TCP & $a_4$ & 0.28000\\
+Desfase lateral & $h$ & 0.07550\\\midrule
+Articulación & Mín. (grados) & Máx. (grados)\\\midrule
+$q_1$ & -90 & 90\\
+$q_2$ & -180 & 0\\
+$q_3$ & -315 & 0\\
+$q_4$ & -300 & 60\\\bottomrule
+\end{tabularx}
+\end{table}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.80\columnwidth]{figs/cad_brazo_cotas.jpg}
+\caption{Cotas del brazo en el ensamble de SolidWorks, de donde se tomaron los par\'ametros DH.}
+\label{fig:arm}
+\end{figure}
 
-Como controlador elegimos MPPI \cite{mppi} en modo \emph{Omni}, porque la base es mecanum y quer\'iamos aprovechar el movimiento lateral al acercarse a una mesa. Regulated Pure Pursuit solo maneja como diferencial, y DWB pod\'ia moverse de lado pero requer\'ia ajustar muchos cr\'iticos. El costo de MPPI en el i3-7100U fue alto. Con los valores del ejemplo de Nav2 (20~Hz, 56 pasos y lotes de 2000 trayectorias) el controlador solo alcanzaba entre 6 y 12~Hz. Lo bajamos a 10~Hz, con 30 pasos de 0.1~s (el mismo horizonte de 3~s) y lotes de 1000. Aun as\'i, el aviso de frecuencia no alcanzada apareci\'o 27 veces el 3 de diciembre, con ca\'idas a entre 5.4 y 7.2~Hz. Lo aceptamos: a 0.25~m/s, 7~Hz equivale a un comando cada 3.5~cm.
+Se emplean ángulos articulares $q_i$ referidos a la postura calibrada. En grados, los ángulos geométricos son $\theta_2=q_2+13.091$, $\theta_3=-q_3-165.361$ y $\theta_4=q_4+180$. Para evaluar las funciones trigonométricas se convierten a radianes y se definen $e_2=-\theta_2$, $e_3=e_2-\theta_3$, $e_4=e_3-\theta_4$. Con $\rho=a_2\cos e_2+a_3\cos e_3+a_4\cos e_4$, la cinemática directa del TCP es
+\begin{align}\label{eq:fkarm}
+ x&=\rho\cos q_1+h\sin q_1,\\
+ y&=\rho\sin q_1-h\cos q_1,\\
+ z&=d_1+a_2\sin e_2+a_3\sin e_3+a_4\sin e_4.
+\end{align}
+La orientación de la pinza respecto al piso, en grados y módulo 360, es $\phi=-(q_2-q_3+q_4+27.73)$. Por tanto, cuando se solicita una pinza horizontal, la muñeca satisface
+\begin{equation}\label{eq:wrist}
+q_4=q_3-q_2-27.73^\circ+360^\circ k,
+\end{equation}
+con $k$ entero seleccionado para respetar límites y minimizar el desplazamiento respecto al ángulo actual. Esta restricción reduce el problema de posicionamiento a tres coordenadas cartesianas y permite conservar la orientación de agarre.
 
-El radio de inflado de los costmaps se ajust\'o en campo: 0.55~m el 29 de noviembre, 0.45~m el 1 de diciembre, 0.35~m y finalmente 0.40~m el 3 de diciembre, porque con 0.35~m la base pasaba demasiado cerca de una pared. El factor de escala del costo qued\'o en 4.0. El LiDAR ve partes del propio brazo y de los cables; el nodo \texttt{filtro\_cuerpo} elimina los puntos que caen dentro del rect\'angulo del robot antes de pasarlos a AMCL y a los costmaps.
+\subsection{Cinemática inversa analítica del firmware final}
+Para una meta $\bm{p}=[x,y,z]^T$ y pinza horizontal, se recupera la proyección radial $\rho=\sqrt{x^2+y^2-h^2}$ y el giro de base
+\begin{equation}
+ q_1=\operatorname{atan2}(y,x)+\operatorname{atan2}(h,\rho).
+\end{equation}
+El centro de muñeca en el plano de movimiento se expresa como $w_x=\rho-a_4$ y $w_z=z-d_1$. Por ley de cosenos,
+\begin{align}
+ C&=\frac{w_x^2+w_z^2-a_2^2-a_3^2}{2a_2a_3},\\
+ \gamma&=\operatorname{atan2}(\pm\sqrt{1-C^2},C),\\
+ e_2&=\operatorname{atan2}(w_z,w_x)\nonumber\\
+ &\quad-\operatorname{atan2}(a_3\sin\gamma,a_2+a_3\cos\gamma).
+\end{align}
+Si $x^2+y^2-h^2\leq0$ o $|C|>1$, el algoritmo rechaza el punto. Las dos ramas corresponden a codo arriba y codo abajo. Se convierten los resultados a las referencias articulares del firmware, se calcula $q_4$ con (\ref{eq:wrist}) y se descartan las configuraciones que exceden los límites o producen colisión. Entre las válidas se escoge la que minimiza $\max_i|q_i-q_{i,actual}|$. La rutina utiliza comandos \code{XYZ} y \code{Q}; una meta cartesiana no implica que la trayectoria intermedia del TCP sea una recta, pues el movimiento se ejecuta con perfiles articulares.
 
-\subsection{Acoplamiento con LiDAR}
+\subsection{Del control diferencial a la implementación embebida}
+Durante el desarrollo previo se estudió el control cinemático diferencial (CLIK) con mínimos cuadrados amortiguados \cite{previo,wampler}. Para una tarea $\bm{x}=[x,y,z,\phi]^T$, error $\bm{e}=\bm{x}_d-\bm{x}(\bm{q})$ y Jacobiano $J=\partial\bm{x}/\partial\bm{q}$, la ley propuesta era
+\begin{equation}\label{eq:clik}
+\dot{\bm{q}}=J^T(JJ^T+\lambda^2I)^{-1}K_p\bm{e}.
+\end{equation}
+Se documentaron $\lambda=0.02$, $K_p=3$ s$^{-1}$ y un límite de velocidad de tarea de 0.15 m/s. El amortiguamiento evita amplificar excesivamente velocidades cerca de singularidades. Como análisis ideal, para $V=\bm{e}^T\bm{e}/2$ y una meta fija se obtiene $\dot V=-K_p\bm{e}^TJ J^T(J J^T+\lambda^2I)^{-1}\bm{e}\leq0$ si $K_p$ es escalar positivo. Esta propiedad local del modelo continuo no prueba estabilidad global del robot físico con saturaciones, contactos y perfiles discretos.
 
-Nav2 se detiene dentro de su tolerancia (10~cm y 9$^\circ$), pero la pinza necesita alrededor de $\pm$1~cm. El nodo \texttt{ajuste\_mesa} ajusta una recta $x = a + b\,y$ a los puntos del escaneo frente al robot, aprovechando que el frente de cada mesa tiene una falda de cart\'on a la altura del LiDAR. La distancia es $a/\sqrt{1+b^2}$ y el \'angulo $\arctan b$. El robot avanza despacio hasta que ambas son correctas.
+En la primera versión, el puente Python del NUC calculaba la cinemática y las colisiones, enviaba movimientos por UART y transmitía un byte de vigilancia cada 200 ms. El controlador final no ejecuta (\ref{eq:clik}) como ley de movimiento de \code{XYZ}; emplea la solución geométrica anterior, perfiles articulares sincronizados y control de posición en los actuadores. Esta distinción es fundamental para reproducir la versión entregada. El traslado del cálculo al microcontrolador reduce la dependencia de la carga del NUC frente al puente Python anterior.
 
-Con correcciones muy peque\~nas aparec\'io un problema f\'isico: el comando quedaba por debajo de la fricci\'on est\'atica y las ruedas no se mov\'ian. Es coherente con las pruebas de banco, donde el error de seguimiento a 0.05~m/s fue mucho mayor que a 0.10--0.20~m/s (Tabla~\ref{tab:banco}). Lo resolvimos con una regla simple: si en 0.8~s la base no avanza 1~mm o 0.1$^\circ$, la velocidad m\'inima se multiplica, hasta por 2.5. La misma regla se usa en el centrado lateral.
+\subsection{Homing, compensación gravitacional y colisiones}
+Cuatro sensores Hall establecen las referencias articulares en el orden J4, J3, J2, J1. Hasta completar el homing no se consideran válidos los ángulos para el movimiento normal. El brazo realiza comprobaciones previas del camino y supervisa colisiones a 50 Hz durante la ejecución. El modelo CAD discretiza la silueta del eslabón 2 mediante una rejilla de 2.5 mm y la silueta de muñeca/pinza mediante puntos de 5 mm; incluye piso, pedestal, hombro y eslabones. Las mesas externas no están incorporadas en esta geometría, por lo que la rutina utiliza puntos de aproximación y perfiles reducidos cerca de ellas.
 
-\subsection{Visi\'on y triangulaci\'on}
+La compensación gravitacional calcula pares adicionales dependientes de la postura y la carga; en forma general $\bm{\tau}_g=\partial U/\partial\bm{q}$, donde $U$ es la energía potencial. El firmware la actualiza cada 50 ms y limita el par adicional a 1 N\,m referido al motor. El análisis previo de Newton--Euler estimó un pico de 12.5 N\,m en el hombro sin carga y 13.9 N\,m con una pieza de 0.3 kg; son estimaciones de modelo, no mediciones de torque, y excluyen fricción e inercia del rotor \cite{previo}. La rutina ajusta la carga tras el cierre y la apertura de la pinza.
 
-En una pr\'actica anterior usamos MobileNet-SSD con OpenVINO en un Neural Compute Stick para detectar personas. Para este reto no era la herramienta adecuada. La pieza es un prisma gris sobre una mesa de madera brillante, no pertenece a ninguna clase de COCO, y una caja delimitadora no basta: el agarre necesita el centro de la pieza con precisi\'on cercana a 1~mm. Tampoco ten\'iamos un conjunto de im\'agenes etiquetadas para reentrenar.
+\subsection{Accionamiento y diseño de la pinza}
+La pinza se acciona mediante un servomotor JX CLS-12V7346, controlado por una señal PWM generada en el periférico eMIOS1 del S32K312. Se utiliza el canal 23 como base de tiempo y el canal 19 como salida en PTA2, con una frecuencia aproximada de 330 Hz. El firmware define el ancho de pulso como $t_{\mathrm{PWM}}=(620+10p)\,\mu\mathrm{s}$, donde $p$ es la posición lógica (0--180), no el ángulo físico del servo. Las posiciones de apertura y cierre son 130 y 40, correspondientes a pulsos de 1920 y 1020~$\mu\mathrm{s}$, respectivamente \cite{repo}. La verificación del agarre se realiza indirectamente mediante visión, sin medición directa de la fuerza de sujeción.
 
-La escena, en cambio, es fija: la misma mesa, con la base acoplada a $\pm$3~mm. Por eso la sustracci\'on de fondo contra una foto guardada de la mesa vac\'ia resulta confiable y barata. Como la c\'amara no es est\'ereo, tomamos dos fotos desde dos poses del brazo, A y B (Fig.~\ref{fig:tomas}). La l\'inea base entre ellas, medida con un tablero de ajedrez, es $[0.0024,\,-0.0890,\,-0.0444]$~m, con un error RMS de 0.38~mm, y el punto 3D se toma como el punto medio entre los dos rayos \cite{hartley}.
-
+Aunque el servomotor tiene un par de bloqueo reportado de 46~kgf\,cm (aproximadamente 4.5~N\,m) a 14~V \cite{servo_jx}, este valor no representa la capacidad de carga de la pinza. Ante las dificultades de sujeción de la pieza, se diseñaron insertos flexibles de poliuretano termoplástico (TPU) con un perfil de contacto adaptado a su curvatura y una geometría interna inspirada en el efecto \emph{Fin Ray} \cite{finray}. El objetivo fue favorecer la deformación de los insertos y la adaptación al contorno de la pieza durante el cierre. La Fig.~\ref{fig:gripper_tpu} muestra el diseño CAD; no se cuantificó experimentalmente la fuerza de agarre atribuible a los insertos.
+% CONFIRMAR CON EL EQUIPO: indicar si los insertos se instalaron en la versión final y añadir resultados de simulación si se dispone de ellos.
 \begin{figure}[!t]
+    \centering
+    \figopc{width=0.68\columnwidth}{figs/gripper_TPU.png}
+    \caption{Modelo CAD de la pinza en posición abierta, con insertos flexibles de TPU de perfil curvo y estructura interna inspirada en el efecto Fin Ray.}
+    \label{fig:gripper_tpu}
+\end{figure}
+
+\section{Percepción y corrección de agarre}
+\subsection{Calibración intrínseca}
+Se seleccionó una cámara monocular en la pinza, reutilizando la infraestructura ROS 2 de HW03. La pieza no pertenece a las clases del detector MobileNet-SSD utilizado en aquella práctica y no se contó con un conjunto de entrenamiento específico. Se adoptó visión geométrica y sustracción de fondo para una escena controlada.
+
+La calibración con tablero de cuadros de 10 mm y 40 imágenes válidas estimó la matriz intrínseca $K$ y los coeficientes de distorsión. El archivo \code{camera\_intrinsics.yaml} registra un RMS de reproyección de 0.6885 px y
+\begin{equation}\label{eq:K}
+K=\begin{bmatrix}1343.067&0&623.941\\0&1351.652&342.217\\0&0&1\end{bmatrix}.
+\end{equation}
+Los elementos $f_x,f_y$ son distancias focales expresadas en píxeles y $c_x,c_y$ el punto principal. Se usa el modelo plumb\_bob, con $(k_1,k_2,p_1,p_2,k_3)=(0.1450,-0.5457,-0.000120,0.001667,0)$. El error de reproyección describe el ajuste de la calibración, no la exactitud cartesiana del agarre.
+% PENDIENTE: imágenes del tablero de calibración y esquinas detectadas.
+
+\subsection{Extracción de la pieza}
+La cámara adquiere imágenes de 1280 por 720 px a 30 FPS con parámetros de exposición, balance y ganancia fijados. Se conserva el cuadro reciente (se rechaza si supera 150 ms). El flujo RGB sin comprimir sería de aproximadamente 83 MB/s a 30 FPS, por lo que la triangulación se ejecuta localmente, bajo demanda. El procesamiento consta de:
+\begin{enumerate}
+\item Alinear la imagen al fondo vacío correspondiente a la pose mediante ECC (\emph{enhanced correlation coefficient}), estimando traslación subpíxel y excluyendo la pared, los bordes y los 70 px inferiores donde aparece la pinza.
+\item Calcular la diferencia absoluta de intensidades y binarizar mediante Otsu, con umbral mínimo 15 \cite{ecc,otsu}.
+\item Aplicar operaciones morfológicas y separar objetos unidos por líneas delgadas mediante una apertura de tamaño 15 px. Se descartan regiones menores de 2000 px.
+\item Seleccionar la placa superior de la pieza y calcular el cruce de diagonales (\code{plate\_quad}), evitando el sesgo causado por el vástago y los reflejos.
+\end{enumerate}
+La alineación compensa desplazamientos ocasionados por pequeñas diferencias de estacionamiento y orientación del brazo (hasta 0.5 grados en cabeceo y 13 px de desplazamiento de imagen). Su costo es superior al de la segmentación, pero mejora la consistencia de la detección. La configuración exige una correlación ECC mínima de 0.7; si no se logra, se rechaza la toma.
+% PENDIENTE: imágenes intermedias de la sustracción de fondo y la máscara.
+
+\subsection{Triangulación a partir de dos vistas}
+El brazo coloca la cámara en dos poses A y B. La pieza permanece inmóvil mientras se toman las imágenes. La transformación relativa se midió con un tablero, obteniendo un desplazamiento de B expresado en A de $\bm{b}=[0.00238,-0.08904,-0.04438]^T$ m, de norma aproximada 99.5 mm, y ángulos de rotación $(-0.150,-0.190,0.038)$ grados en la convención $R=R_zR_yR_x$. El ajuste de la base reportó RMS de 0.38 mm. Este valor no equivale al error del punto triangulado.
+
+A partir de los píxeles corregidos por distorsión $\tilde{\bm{u}}_i=[u_i,v_i,1]^T$, se forman los rayos unitarios en el marco A:
+\begin{align}
+\bm{d}_1&=\frac{K^{-1}\tilde{\bm{u}}_1}{\|K^{-1}\tilde{\bm{u}}_1\|},\\
+\bm{d}_2&=R\frac{K^{-1}\tilde{\bm{u}}_2}{\|K^{-1}\tilde{\bm{u}}_2\|}.
+\end{align}
+Los puntos sobre los rayos son $\bm{p}_1=s\bm{d}_1$ y $\bm{p}_2=\bm{b}+t\bm{d}_2$. Se resuelve por mínimos cuadrados
+\begin{equation}
+(s^*,t^*)=\arg\min_{s,t}\|s\bm{d}_1-t\bm{d}_2-\bm{b}\|^2,
+\end{equation}
+y se reporta el punto medio
+\begin{equation}\label{eq:tri}
+\hat{\bm{p}}=\tfrac12(s^*\bm{d}_1+\bm{b}+t^*\bm{d}_2).
+\end{equation}
+La Fig.~\ref{fig:tri} muestra ambas tomas con la detección de la placa superior. El método evita asumir que los rayos se intersectan exactamente \cite{hartley}. Se calcula el paralaje y la distancia epipolar; se rechazan puntos detrás de la cámara, rayos casi paralelos o error epipolar mayor de 16 px. La separación entre rayos mayor de 5 mm genera una advertencia, no un rechazo automático, según \code{geometry.py}. Por ello pueden existir triangulaciones registradas con separación superior a dicho valor.
+\begin{figure}[h]
 \centering
 \includegraphics[width=0.49\columnwidth]{figs/shot_A_annotated.jpg}\hfill
 \includegraphics[width=0.49\columnwidth]{figs/shot_B_annotated.jpg}
 \caption{Tomas A (izquierda) y B (derecha) del 3 de diciembre, con la placa superior de la pieza detectada y su centro.}
-\label{fig:tomas}
+\label{fig:tri}
 \end{figure}
 
-Cada toma pasa por cinco etapas. Primero se alinea con el fondo de su misma pose mediante ECC \cite{ecc}, estimando una traslaci\'on con precisi\'on de subp\'ixel. Esto es necesario porque la base nunca se estaciona igual y el brazo regresa a la pose~A con hasta 0.5$^\circ$ de diferencia en cabeceo, lo que desplaza la imagen hasta 13 p\'ixeles. Para alinear solo se usa la mesa: se excluyen la pared del fondo, los bordes y los 70 p\'ixeles inferiores, donde aparece la pinza. Despu\'es se resta el fondo con un umbral de Otsu \cite{otsu} con piso de 15. Luego se elige la mancha sobre una m\'ascara abierta con un n\'ucleo de 15 p\'ixeles, para que las cintas delgadas que tocan la pieza no se unan a ella. Se calcula el centro de la placa superior y no el de toda la mancha, porque el v\'astago desplaza el centroide. Por \'ultimo se triangula, rechazando el resultado si los rayos pasan lejos, el paralaje es peque\~no o el error epipolar supera 16 p\'ixeles.
+\subsection{Transferencia de la medición al agarre}
+En lugar de depender de una transformación mano--ojo absoluta, la rutina trabaja con una referencia diferencial calibrada. Se guarda el punto de cámara $\bm{p}_{ref}$ cuando la pieza ocupa la posición enseñada, junto con el TCP de agarre. Para una nueva medición, $\bm{d}=\hat{\bm{p}}-\bm{p}_{ref}$. El código añade al eje horizontal una corrección del corrimiento de alineación,
+\begin{equation}
+ d_x\leftarrow d_x+(\Delta u-\Delta u_{ref})\hat p_z/f_x.
+\end{equation}
+La conversión a los ejes de trabajo utiliza el cabeceo $\alpha_c=29.3^\circ$ y la convención lateral verificada físicamente en el brazo:
+\begin{equation}
+\begin{bmatrix}b_x\\b_y\\b_z\end{bmatrix}=\begin{bmatrix}0&-\sin\alpha_c&\cos\alpha_c\\1&0&0\\0&-\cos\alpha_c&-\sin\alpha_c\end{bmatrix}\bm{d}.
+\end{equation}
+Esta matriz expresa la conversión de signos implementada; no es una transformación rígida mano--ojo calibrada de seis grados de libertad. Se aplica además un giro planar empírico de 9.7 grados a $(b_x,b_y)$ y se suma la corrección al TCP enseñado. El código limita la corrección planar a 0.37 m y rechaza una diferencia de altura superior a 0.03 m. La altura del agarre se conserva; no se ejecuta una corrección vertical libre. En el archivo de referencia final, el TCP de agarre es $(834,-24,434)$ mm y el de entrega $(765,-90,466)$ mm.
 
-La correcci\'on del agarre es la diferencia entre el punto medido y una referencia tomada con la pieza en su marca. Se rota al marco del brazo con el cabeceo de la c\'amara y un desfase de gui\~nada de 9.7$^\circ$, medido comparando posiciones reales con las calculadas, y se compara contra sus l\'imites antes de mover el brazo.
+Si el desplazamiento lateral supera 8 px, el AMR realiza un centrado lateral por odometría, usando un factor de 0.00025 m/px, limitado a 5 cm por movimiento y 12 cm acumulados. La equivalencia nominal del umbral es 2 mm según ese factor; la documentación lo aproxima a 3 mm en campo. El desfase se mide por correlación con una franja de mesa, ya que ECC fallaba con desplazamientos grandes. Se vuelve a acoplar antes de triangular. Después de levantar la pieza, una nueva fotografía comprueba si permanece una detección a menos de 80 px de su posición anterior. Se permiten tres intentos de agarre; ante falla persistente se interrumpe la rutina. Esta verificación observa la ausencia de la pieza en la mesa, no la fuerza de cierre de la pinza.
 
-Si la toma~A indica que la base qued\'o m\'as de 8 p\'ixeles (unos 3~mm) fuera de su referencia, el robot se desplaza de lado con la odometr\'ia de ruedas, a raz\'on de 0.00025~m por p\'ixel, con un m\'aximo de 5~cm por movimiento y 12~cm en total, y luego se vuelve a acoplar. Ese desfase se mide por correlaci\'on con una franja de la mesa y no con ECC, porque ECC fallaba cuando el desfase era grande.
+\section{Integración en ROS 2 y supervisión}
+\subsection{Organización del software}
+La implementación está dividida en dos espacios de trabajo. \code{tlaloc\_ws} contiene los puentes, odometría, navegación y rutina; \code{hw03\_ws} contiene cámara y triangulación. La Tabla~\ref{tab:nodes} resume los nodos principales. La separación de los tópicos de articulaciones de base (\code{/tlaloc/joint\_states}) y brazo (\code{/cobot/joint\_states}, válido tras homing) evita que la odometría consuma mensajes incompletos. El 29 de noviembre, al mezclar ambos tópicos, la ausencia de velocidad de ruedas invalidó la odometría y bloqueó la compuerta. Para visualización, un nodo combina los estados y los publica como \code{/joint\_states}. El URDF permite representar el robot real en RViz2; no constituye una simulación física ni un gemelo digital validado.
+\begin{table}[!t]
+\caption{Componentes principales de software}\label{tab:nodes}\centering
+\begin{tabularx}{\columnwidth}{@{}p{0.45\columnwidth}Y@{}}\toprule
+Paquete / nodo & Responsabilidad \\\midrule
+\code{tlaloc\_mqtt\_bridge} & Encoders, IMU, batería, estado, consignas.\\
+\code{tlaloc\_odometry} & Odometría, EKF, supervisión y compuerta.\\
+\code{tlaloc\_bringup} & Lanzamiento, URDF y transformaciones.\\
+\code{tlaloc\_navegacion} & Nav2, \code{ajuste\_mesa}, \code{rutina}, \code{brazo\_nxp}, \code{optix\_bridge}.\\
+\code{hw03\_camera} & Adquisición y transporte de imagen.\\
+\code{hw\_triangulation} & Calibración, detección y cálculo 3D.\\\bottomrule
+\end{tabularx}
+\end{table}
+% PENDIENTE: captura de RViz2 con URDF, mapa, LiDAR y ruta.
 
-Despu\'es de levantar la pieza, el brazo vuelve a la pose~A y toma otra foto. Si aparece una mancha a menos de 80 p\'ixeles de donde estaba la pieza, el agarre fall\'o y se reintenta.
-
-\subsection{Brazo}
-
-El brazo es un dise\~no propio de cuatro articulaciones con motores SteadyWin GIM8108-48 controlados por CAN a 500~kbit/s (Fig.~\ref{fig:robot}). Sus par\'ametros de Denavit--Hartenberg se extrajeron del ensamble en SolidWorks: $d_1=0.180$~m, $a_2=0.418$~m, $a_3=0.380$~m y $a_4=0.280$~m, este \'ultimo medido del eje de la mu\~neca al centro de la pinza. En MATLAB, el equipo model\'o el brazo con cinem\'atica inversa en lazo cerrado por m\'inimos cuadrados amortiguados \cite{wampler}, con $\lambda=0.02$, $K_p=3$~s$^{-1}$ y la velocidad de tarea limitada a 0.15~m/s. Con un modelo de din\'amica inversa de Newton--Euler, cuyas masas e inercias vienen del CAD, el par m\'aximo en la trayectoria de recoger y dejar result\'o en el hombro: 12.5~N$\cdot$m sin carga y 13.9~N$\cdot$m con una pieza de 0.3~kg. Ese modelo no incluye fricci\'on ni la inercia del rotor (Fig.~\ref{fig:cadbrazo}).
-
-\begin{figure}[!t]
+\subsection{Máquina de estados y secuenciación}
+La rutina invoca acciones de navegación y servicios de acoplamiento, cámara y brazo. Un \code{MultiThreadedExecutor} de ocho hilos con grupo de callbacks reentrante permite esperar respuestas sin bloquear la recepción de estados; un candado impide ejecutar dos rutinas simultáneas. La secuencia se resume en la Tabla~\ref{tab:fsm} y Fig.~\ref{fig:fsm}. La compuerta de la base se inhibe durante la manipulación para evitar movimientos concurrentes no coordinados. El centrado visual se realiza como una acción separada, antes del agarre. Tras verificar la toma, el robot retrocede 25 cm antes de navegar al UR3. Los servicios devuelven OK o el motivo de falla; los estados y resultados con múltiples campos se intercambian en JSON sobre \code{std\_msgs/String}, con validación de campos al recibir.
+\begin{table}[!t]
+\caption{Secuencia de ejecución y condiciones de transición}\label{tab:fsm}\centering
+\begin{tabularx}{\columnwidth}{@{}p{0.31\columnwidth}Y@{}}\toprule
+Estado & Condición de avance \\\midrule
+Inicialización & Nav2 activo, homing y pose de trabajo; base armada explícitamente.\\
+Ir a RECOGER & Meta Nav2 alcanzada y acoplamiento válido.\\
+Percepción & Centrado, tomas A/B y corrección aceptada.\\
+Agarre & Cierre, elevación, verificación visual; reintento si procede.\\
+Ir a UR3 & Retroceso, navegación y acoplamiento.\\
+Entrega & Apertura y retirada del brazo; evento a la celda.\\
+Retorno & Navegación hasta INICIO.\\
+Falla / cancelación & Detener, informar causa; no avanzar a la siguiente etapa.\\\bottomrule
+\end{tabularx}
+\end{table}
+\begin{figure}[h]
 \centering
-\includegraphics[width=0.80\columnwidth]{figs/cad_brazo_cotas.jpg}
-\caption{Cotas del brazo en el ensamble de SolidWorks, de donde se tomaron los par\'ametros DH.}
-\label{fig:cadbrazo}
-\end{figure}
-
-La primera versi\'on del puente en el NUC era una traducci\'on a Python de ese modelo. El NUC calculaba la cinem\'atica y las colisiones, enviaba los movimientos por UART y deb\'ia mandar un byte de vigilancia cada 200~ms o el brazo se deten\'ia. El brazo depend\'ia as\'i del tiempo del NUC, que tambi\'en corre Nav2, AMCL y la c\'amara.
-
-En la versi\'on final, la S32K312 hace todo el trabajo del brazo. Usa la misma tabla DH, pero con la pinza siempre paralela al piso, la mu\~neca queda determinada ($q_4 = q_3 - q_2 - 27.73^\circ$) y la cinem\'atica inversa se resuelve en forma cerrada. Se prueban las soluciones de codo arriba y codo abajo, y se elige la que est\'a dentro de los l\'imites, no choca y queda m\'as cerca de la postura actual. Antes de cada movimiento se simula el camino contra modelos del piso, el pedestal y el hombro, y durante el movimiento la revisi\'on se repite a 50~Hz. La tarjeta tambi\'en hace el homing con cuatro sensores Hall, la compensaci\'on de gravedad y el control de la pinza. Un paro detiene y sostiene las articulaciones; nunca las suelta.
-
-El nodo \texttt{brazo\_nxp} se comunica por USB a 460\,800~baudios con comandos de texto verificados con suma XOR (\texttt{\$comando*HH}). Un movimiento completo viaja en un solo mensaje, de modo que la carga del NUC ya no afecta c\'omo se mueve el brazo. Dos reglas salieron de las pruebas. La primera: el brazo solo publica \texttt{/cobot/joint\_states} despu\'es del homing, porque antes sus \'angulos no significan nada. La segunda: esas articulaciones nunca se publican en \texttt{/tlaloc/joint\_states}, porque el 29 de noviembre, al mezclarlas, la odometr\'ia recibi\'o un mensaje sin velocidades de rueda, se invalid\'o y la compuerta bloque\'o el robot.
-
-\subsection{Rutina e integraci\'on con la celda}
-
-El nodo \texttt{rutina} es una m\'aquina de estados que llama a Nav2, al acoplamiento, a la triangulaci\'on, al brazo y al puente con Optix. El ciclo va as\'i: Nav2 lleva el robot a RECOGER y el LiDAR lo acopla. El brazo toma la foto~A, la base se centra si hace falta, y luego la foto~B. Con la posici\'on triangulada, el brazo ejecuta el agarre ense\~nado m\'as la correcci\'on, levanta la pieza y verifica que la mesa qued\'o vac\'ia. El robot retrocede 25~cm, navega al UR3, se acopla, deja la pieza, publica \texttt{PIEZA\_ENTREGADA} y regresa a INICIO. Mientras el brazo se mueve, la base queda desarmada, de modo que nunca se mueven los dos a la vez. La Fig.~\ref{fig:rutina} muestra la secuencia y sus salidas por falla.
-
-\begin{figure}[!t]
-\centering
+\resizebox{\columnwidth}{!}{%
 \begin{tikzpicture}[node distance=2.2mm, paso/.style={caja, minimum width=34mm}]
 \node[paso] (s1) {Nav2 a RECOGER};
 \node[paso, below=of s1] (s2) {Acoplamiento con LiDAR};
@@ -409,216 +489,377 @@ El nodo \texttt{rutina} es una m\'aquina de estados que llama a Nav2, al acoplam
 \foreach \i/\j in {1/2,2/3,3/4,4/5,5/6,6/7,7/8,8/9,9/10} \draw[flecha] (s\i) -- (s\j);
 \draw[flecha] (s6.west) -- ++(-4mm,0) |- node[pos=0.25, left, font=\tiny, align=right]{pieza sigue\\en la mesa\\(hasta 3\\intentos)} (s3.west);
 \node[caja, right=5mm of s5, fill=red!10, align=left, font=\tiny] (err) {Detener y reportar:\\Nav2 falla 3 veces,\\no hay pieza,\\3 agarres fallidos\\o paro de emergencia};
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{Secuencia de la rutina. Cualquier paso que falla, o el paro de emergencia, detiene la rutina con el motivo.}
-\label{fig:rutina}
+\label{fig:fsm}
 \end{figure}
 
-Como un servicio de la rutina debe esperar resultados de Nav2, respuestas del brazo y mensajes de la c\'amara, el nodo usa un \texttt{MultiThreadedExecutor} de ocho hilos con un grupo de \emph{callbacks} reentrante, y un candado garantiza que solo corra una tarea a la vez.
-
-Con Optix, el puente intercambia JSON en el formato de Optix por tres t\'opicos MQTT. Por \texttt{amr/comando} recibe INICIAR, DETENER, ARMAR, IR\_A, PIEZA\_LISTA, MESA\_LIBRE y ESTADO. Por \texttt{amr/estado} publica cada 0.5~s, retenido, el modo, el paro, la localizaci\'on, la bater\'ia, el paso de la rutina, los ciclos y la pose, con un \emph{last will} que avisa si el NUC se desconecta. Por \texttt{amr/pieza\_entregada} anuncia cada entrega. Estos mensajes usan QoS~1, porque aqu\'i importa m\'as que lleguen que su frescura. La primera vuelta supone que la pieza ya est\'a lista y la mesa del UR3 libre; las siguientes esperan PIEZA\_LISTA y MESA\_LIBRE.
-
-%% ============================================================
-\section{Resultados}
-
-\subsection{Pruebas de banco de la base}
-\label{sec:banco}
-
-La Tabla~\ref{tab:banco} resume las pruebas del 24 de noviembre con el firmware v31, con el robot levantado, las ruedas libres y sin carga. Un script se conect\'o directamente a la S32K344 por MQTT y registr\'o cada mensaje con el reloj del NUC. La latencia va desde que se publica un comando distinto de cero hasta que llega el estado que reporta motores activos; 16 de 20 ensayos cayeron entre 87 y 101~ms, lo que es coherente con el periodo de 50~ms hacia las RoboClaw m\'as el regreso del mensaje de estado. Los tres mecanismos de paro se comportaron como se dise\~naron, y los 25 ensayos terminaron con las ruedas detenidas. El paro de emergencia es el m\'as r\'apido, probablemente porque su contacto act\'ua directo sobre los controladores; se mide desde que el NUC recibe el estado de paro, as\'i que desde el bot\'on el tiempo es algo mayor.
+\subsection{MQTT y HMI}
+\label{sec:amr_hmi}
+El protocolo MQTT \cite{mqtt} permite separar publicadores y suscriptores. Las consignas de velocidad utilizan QoS 0 a 20 Hz con número de secuencia y vigencia máxima de 300 ms. Se prioriza la frescura sobre la retransmisión de una orden antigua. El firmware descarta duplicados o secuencias desordenadas, refresca referencias a los motores cada 50 ms y declara falla ante 300 ms sin respuesta del controlador. Si ROS 2 deja de generar consignas, el puente envía ceros. La telemetría de encoders se reporta a 50 Hz, IMU a 10 Hz y estado a 1 Hz. El estado se publicaba inicialmente a 0.2 Hz; se aumentó para detectar el paro más rápido. La Tabla~\ref{tab:mqtt} especifica los tópicos internos. Las credenciales se leen de variables de entorno o de un archivo con permisos 600; sin ellas no arranca el puente y la compuerta permanece bloqueada. Se documentaron cinco pruebas satisfactorias del esquema TLS/ACL, distinto de los enlaces no cifrados utilizados en la demostración. Los mensajes del brazo por UART usan tramas \code{\$comando*HH}, con checksum XOR; los errores de integridad se rechazan.
 
 \begin{table}[!t]
-\caption{Pruebas de banco de la base (firmware v31, 24 de noviembre)}
-\label{tab:banco}
-\centering\small
-\begin{tabular}{@{}>{\raggedright}p{0.56\columnwidth}>{\raggedright\arraybackslash}p{0.36\columnwidth}@{}}
-\toprule
-Prueba & Resultado \\
-\midrule
-Comando a motores activos ($n=20$) & $97\pm20$~ms (55--145) \\
-Paro tras comando en cero ($n=10$) & $0.27\pm0.03$~s \\
-Paro por p\'erdida de comandos ($n=10$) & $0.50\pm0.02$~s \\
-Paro de emergencia ($n=5$) & $0.11\pm0.03$~s \\
-Error de velocidad de rueda, 0.10--0.20~m/s & 1.3\% medio, 3.5\% m\'ax. \\
-Error de velocidad de rueda, 0.05~m/s & 3.4\% medio, 8.1\% m\'ax. \\
-Encoders a 50~Hz durante 10~min & 29\,866 mensajes (99.6\%) \\
-IMU a 10~Hz durante 10~min & 5974 mensajes (99.6\%) \\
-Ping NUC--tarjeta (3000) & 0 p\'erdidas; 2.7~ms medio, 131~ms m\'ax. \\
-Deriva del rumbo del EKF en reposo, 10~min & 0.95$^\circ$ \\
-\bottomrule
-\end{tabular}
+\caption{Tópicos MQTT entre el NUC y el S32K344}
+\label{tab:mqtt}\centering\small
+\begin{tabularx}{\columnwidth}{@{}p{0.32\columnwidth}Y@{}}\toprule
+Tópico & Sentido, frecuencia y contenido \\\midrule
+\code{tlaloc/cmd\_vel} & NUC a tarjeta, 20 Hz: $v_x,v_y,\omega_z$, secuencia, tiempo y vigencia $\leq300$ ms.\\
+\code{tlaloc/}\allowbreak\code{encoders} & Tarjeta a NUC, 50 Hz: cuentas, tiempo de lectura y \code{boot\_id}.\\
+\code{tlaloc/imu} & Tarjeta a NUC, 10 Hz: giroscopio y acelerómetro.\\
+\code{tlaloc/status} & Tarjeta a NUC, 1 Hz: paro, motores, fallas, batería, fuente y \code{boot\_id}; también \emph{last will}.\\\bottomrule
+\end{tabularx}
 \end{table}
 
-\begin{figure}[!t]
+En la red de supervisión se usa QoS 1 para comandos y eventos, con mensajes de estado retenidos y \emph{last will} de desconexión. Los tópicos principales son \code{amr/comando}, \code{amr/estado} (2 Hz) y \code{amr/pieza\_entregada}. El HMI admite los comandos INICIAR, DETENER, ARMAR, IR\_A, PIEZA\_LISTA, MESA\_LIBRE y ESTADO. El estado incluye modo, paro, localización, batería, paso, ciclos y pose. La primera vuelta supone pieza lista y mesa UR3 libre; las siguientes esperan PIEZA\_LISTA y MESA\_LIBRE. La interfaz se verificó en el broker real; los ciclos de demostración se iniciaron desde terminal \cite{repo}.
+% PENDIENTE: captura de FactoryTalk Optix junto con los mensajes MQTT de entrega.
+
+\subsection{Inhibición de movimiento y manejo de fallas}
+Los productores de movimiento normal publican en \code{/cmd\_vel\_nav}. La compuerta \code{motion\_safety\_gate} valida armado, localización, paro y vigencia antes de publicar en \code{/tlaloc/cmd\_vel\_safe}; el puente MQTT transforma esa salida en consignas del S32K344. La compuerta arranca bloqueada (\emph{fail-closed}), interpreta la ausencia del campo de paro o de estado durante 3 s como paro activo y exige un comando cero posterior al armado explícito. El paro físico también actúa sobre las entradas S3 de los controladores, independientemente de la mensajería. El brazo conserva la posición de sus articulaciones ante un paro. La compuerta dispone de los estados \code{BLOCKED}, \code{ARMED} y \code{FAULT}. Un paro, pose inválida o vencida, o una consigna sin actualizar durante 0.30 s provocan \code{FAULT}; se requiere rearme manual y comando cero. La Fig.~\ref{fig:gate} muestra las transiciones. Estas capas mitigan fallas operativas, pero no sustituyen una evaluación de riesgos ni certifican seguridad funcional.
+
+\begin{figure}[h]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[node distance=8mm and 16mm, est/.style={draw, rounded corners=6pt, minimum width=15mm, minimum height=7mm, font=\scriptsize\ttfamily}]
+\node[est, fill=gray!15] (b) {BLOCKED};
+\node[est, fill=green!15, right=24mm of b] (a) {ARMED};
+\node[est, fill=red!15, below=12mm of $(b)!0.5!(a)$] (f) {FAULT};
+\draw[flecha] (b) to[bend left=15] node[above, font=\tiny, align=center]{servicio armar\\(sin paro y pose v\'alida)} (a);
+\draw[flecha] (a) to[bend left=15] node[below, font=\tiny]{desarmar} (b);
+\draw[flecha] (a) -- node[right, font=\tiny, align=left]{paro, pose inv\'alida\\o comando vencido} (f);
+\draw[flecha] (f) -- node[left, font=\tiny]{rearme manual} (b);
+\draw[flecha] (a) edge[loop right] node[right, font=\tiny, align=left]{espera\\cero} (a);
+\end{tikzpicture}}
+\caption{Estados de \texttt{motion\_safety\_gate}. Solo en \texttt{ARMED} pasan comandos distintos de cero a los motores.}
+\label{fig:gate}
+\end{figure}
+
+\section{Implementación de la celda de manufactura}
+\label{sec:celda_impl}
+La celda integra transporte (Tlaloc), adquisición 3D (UR3/Cognex), procesamiento industrial (PLC), supervisión (Optix) y clasificación prevista (Kinova sobre riel). Cada controlador conserva autoridad sobre sus actuadores. La implementación se documenta a partir de las pruebas de laboratorio \cite{bitacora}, distinguiendo las interfaces verificadas de la operación integral.
+
+\subsection{Arquitectura de automatización y red industrial}
+La estación integra UR3 CB3 (PolyScope 3.15.5), perfilómetro Cognex In-Sight 3D-L4300, ControlLogix 1756-L71 (Studio 5000), Kinova Gen3 (Kortex), servodrive Delta ASD-A2-0721-E y riel de 3 m. La PC Windows ejecuta FactoryTalk Optix Studio 1.7.5.13 (proyecto \code{Celda\_laboratorio\_MQTT}). La Fig.~\ref{fig:celda_control} delimita los enlaces de la celda.
+
+\begin{figure}[h]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+ n/.style={caja,minimum width=23mm,minimum height=9mm,text width=21mm},
+ link/.style={{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]},thin},
+ txt/.style={font=\tiny,fill=white,inner sep=1pt,align=center}]
+% fila 1
+\node[n,fill=blue!8,minimum width=28mm,text width=26mm] (optix) at (0,0) {FactoryTalk Optix\\HMI, broker MQTT, C\#};
+% fila 2
+\node[n] (amr) at (-3.5,-1.6) {Tlaloc (NUC)\\ROS 2};
+\node[n] (plc) at ( 3.5,-1.6) {ControlLogix\\1756-L71, ST};
+% fila 3
+\node[n] (ur)  at (-3.5,-3.4) {UR3 CB3\\URScript};
+\node[n] (cog) at ( 0.0,-3.4) {Cognex\\3D-L4300};
+\node[n] (kin) at ( 3.5,-3.4) {Kinova Gen3\\API Kortex};
+% fila 4
+\node[n,dashed] (rail) at (3.5,-5.0) {Riel lineal\\Delta ASDA-A2};
+% enlaces
+\draw[link] (optix.west) -| node[txt,pos=0.25,above=1pt]{MQTT (TCP 1884)} (amr.north);
+\draw[link] (optix.east) -| node[txt,pos=0.25,above=1pt]{EtherNet/IP (44818)} (plc.north);
+\draw[link] (optix.south) -- node[txt,pos=0.45]{TCP 3000} (cog.north);
+\draw[link] (-1.0,-0.45) -- (-1.0,-2.45) -- node[txt,pos=0.5]{Dashboard\\TCP 29999} (-3.0,-2.45) -- (-3.0,-2.95);
+\draw[flecha] (ur.east) -- node[txt,above=1pt]{DO0} (cog.west);
+\draw[link] (plc.south) -- node[txt,right=2pt,fill=none]{objetivo\\(tags)} (kin.north);
+\draw[flecha,dashed] (plc.east) -- (5.2,-1.6) |- node[txt,pos=0.25,right=1pt,fill=none]{E/S\\(previsto)} (rail.east);
+\draw[thin,dashed] (kin.south) -- (rail.north);
+\draw[flecha,dashed,very thick,gray] (-4.1,-2.05) -- node[txt,left=2pt,fill=none,text=black]{entrega\\física} (-4.1,-2.95);
+\end{tikzpicture}}
+\caption{Arquitectura de comunicación de la celda. Optix concentra los enlaces: recibe el estado del AMR por MQTT, consulta al UR3 y al Cognex por TCP y escribe en el PLC por EtherNet/IP; la lógica del Kinova toma su objetivo de los tags del PLC. Las líneas punteadas indican el riel (enlace previsto) y la entrega física de la pieza.}
+\label{fig:celda_control}
+\end{figure}
+
+Los enlaces probados fueron MQTT (Optix TCP 1884, AMR), Dashboard TCP 29999 (UR3), TCP 3000 (Cognex), EtherNet/IP TCP 44818 (ControlLogix, backplane ranura 0) y Modbus TCP/Kortex TCP 10000 (Kinova). El control Delta por E/S discretas permanece por validar.
+
+Primero se usó \code{192.168.10.0/24} (UR3 .3, Cognex .2, PLC .4); después \code{192.168.1.0/24} (UR3 .3, PLC .4, Kinova .10). El intento de migrar Kinova a otra subred no se confirmó; tampoco se dispone de la IP final de PC y Cognex. Se deben comprobar direcciones únicas, máscara y puertos. El broker integrado de Optix se probó vía Wi-Fi en \code{10.43.63.241:1884}, independiente del broker interno AMR \code{192.168.50.0/24}; la dirección de sesión no es una configuración permanente.
+
+\subsection{Supervisión FactoryTalk Optix e integración de interfaces}
+La HMI reúne estados, comandos, número de escaneo, coordenadas y diagnósticos. Los NetLogic C\#/.NET \code{UR3Communication} (consulta Dashboard cada 3000 ms) y \code{CognexCommunication} (socket TCP) gestionan conexión, estado del robot/programa y respuesta/error. Una solicitud de botón se consume una sola vez; no equivale a confirmación de ejecución. Se probó publicación Paho desde NUC en \code{amr/estado} y recepción de JSON con \code{TagName} y \code{Comando}; fue necesario autorizar el TCP 1884 en el firewall Windows. Se usa el broker de Optix, no un broker externo adicional en la PC. El evento \code{amr/pieza\_entregada} coordina la entrega, no certifica calidad; véase Sección~\ref{sec:amr_hmi}. Los drivers EtherNet/IP y Modbus enlazan variables HMI con datos de campo. Se emplearon licencias de demostración de 120 min; el despliegue exige las habilitaciones definitivas.
+
+\subsection{Adquisición 3D con UR3 y Cognex}
+URScript y Optix se comunicaron con In-Sight Vision Suite (Spreadsheet) mediante \code{TCPServer(3000)}, \code{ReadDevice} y \code{WriteDevice}: peticiones \code{HOLA\_COGNEX} y \code{HOLA\_OPTIX}, respuesta \code{COGNEX\_OK} y transferencia X/Y/Z. Se activó adquisición por DO0 del UR3; se planteó migrar a DO4, asignación final por confirmar. El perfilómetro montado en UR3 obtiene perfiles sucesivos mediante una trayectoria lineal preestablecida; se reportó un desplazamiento de prueba de 303.17 mm, no una medida de exactitud del sensor.
+
+En el job Cognex se definieron ROI, plano de referencia y \code{ExtractBlob3D} para calcular el centro de la pieza; \code{NumEscaneo} identifica cada adquisición. La ROI limita detecciones y el plano permite evaluar alturas. La reconstrucción 3D exige sincronizar perfiles con movimiento y conocer el marco exportado. En cinco lecturas iniciales se observaron amplitudes de 0.019, 0.153 y 0.019 mm en X/Y/Z (máximo menos mínimo); sin condiciones de repetición ni patrón de referencia documentados, no representan exactitud metrológica. No se dispone de validación de la nube ni tolerancias de clasificación.
+
+\subsection{Intercambio de coordenadas con el PLC}
+Se verificó transferencia X/Y/Z Cognex--Optix--ControlLogix, usando tags REAL (p. ej., \code{CentroX\_Optix}). Los errores de escritura de \code{EscaneoValido} se asociaron al alcance/acceso externo y al acceso a bits de un BOOL escalar: se debe importar el tag con alcance y tipo correctos, externo lectura/escritura, sin selección de bit. La lógica debe escribir X/Y/Z antes del identificador y validez del nuevo escaneo para no mezclar componentes.
+
+\subsection{Calibración Cognex--Kinova y generación del objetivo}
+Se midieron correspondencias entre centro Cognex (mm) y TCP Kinova (m), con el mismo punto físico de referencia. Un par de la segunda captura fue $\bm{c}_1=(0.857,104.033,278.980)$ mm y $\bm{k}_1=(0.365918,-0.283575,-0.289068)$ m (dato de entrada, no error). Con $\bm{k}_i'=1000\bm{k}_i$, Kabsch ajusta una rotación propia y traslación:
+
+\begin{equation}
+\min_{R^TR=I,\,\det R=1,\,\bm{t}}
+ \sum_{i=1}^{n}\|R\bm{c}_i+\bm{t}-\bm{k}_i'\|^2.
+\end{equation}
+Con centroides $\bar{\bm{c}}$ y $\bar{\bm{k}}'$, se forma $H=\sum_i(\bm{c}_i-\bar{\bm{c}})(\bm{k}_i'-\bar{\bm{k}}')^T=U\Sigma V^T$ y se obtiene
+\begin{align}
+R_{KC}&=V\operatorname{diag}(1,1,\det(VU^T))U^T,\\
+\bm{t}_{KC}&=\bar{\bm{k}}'-R_{KC}\bar{\bm{c}}.
+\end{align}
+La conversión numérica implementada en Structured Text (ST) calcula, para cada eje $j\in\{1,2,3\}$,
+\begin{equation}\label{eq:cell_transform}
+p_{K,j}[\mathrm{m}]=\frac{\sum_{i=1}^{3}R_{KC,ji}c_i+t_{KC,j}}{1000}.
+\end{equation}
+En ST se emplearon \code{R\_KC}, \code{T\_KC}, \code{X\_Calculada}, \code{Y\_Calculada}, \code{Z\_Calculada}; los valores calculados se visualizaron en Optix. Para validar, se requieren distancias entre pares, $R^TR=I$, $\det R=1$, distribución espacial y RMS de puntos independientes. No se reproducen coeficientes ni RMS finales porque no se cuenta con matriz y conjunto completos.
+
+La Ec.~(\ref{eq:cell_transform}) exige el mismo marco de escaneo, referencia de base y TCP de la calibración. Si ambos robots cambian de pose, una extensión debe considerar $\tilde{\bm{p}}_K={}^{K}T_W(s){}^{W}T_C(q_{UR3})\tilde{\bm{p}}_C$ en coordenadas homogéneas y unidades consistentes, con $s$ posición del riel. Alternativamente se inmoviliza el riel en la referencia calibrada y se usa el marco de nube reconstruida. No se confunde este ajuste con la visión diferencial del AMR.
+
+\subsection{Kinova Gen3 y eje lineal}
+Se confirmó conectividad Kinova e instalación de la API Python Kortex 2.8.0.post5. En Modbus se detectaron un registro de entrada de solo lectura y un límite de tamaño de trabajo; se deben verificar mapa, tipo y orden de palabras, distinguiendo telemetría de consignas. Los módulos \code{KinovaMotion} y \code{KinovaGripper} separan pose y pinza. Las variables de la Tabla~\ref{tab:celda_tags} definen el objetivo; su escritura no autoriza movimiento sin permiso explícito, orientación y alcance válidos e identificador nuevo. El registro del 3 de diciembre muestra movimiento y pinza inhibidos al arranque; no demuestra clasificación física autónoma.
+
+\begin{table}[h]
+\caption{Variables y contrato de datos de integración}
+\label{tab:celda_tags}\centering\footnotesize
+\begin{tabularx}{\columnwidth}{@{}p{0.44\columnwidth}Y@{}}\toprule
+Dato (nombre representativo) & Tipo, significado \\\midrule
+\code{CentroX\_Optix} / Y / Z & REAL; centro Cognex en mm.\\
+\code{NumEscaneo}, \code{EscaneoValido} & DINT, BOOL; identificación y validez.\\
+\code{X\_Calculada} / Y / Z & REAL; resultado de transformación en m.\\
+\code{Kinova\_TargetX} / Y / Z & REAL; objetivo cartesiano en m.\\
+\code{Kinova\_ThetaX} / Y / Z & REAL; orientación solicitada; convención a verificar contra Kortex.\\
+\code{Kinova\_NumComando} & DINT; distinguir objetivos nuevos.\\
+\code{Kinova\_Solicitar}\newline\code{Movimiento} & BOOL; solicitud consumida una vez.\\
+Estado, aceptación, fin, error & Retroalimentación requerida en el contrato de secuencia; nombres finales por confirmar.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Se estudiaron señales del ASDA-A2: \code{POS0}, \code{POS1}, \code{CTRG}, \code{SON} y \code{STOP} (NC original). Se probaron módulos de salida 1756 y se consideró un relevador de interfaz, sin conexión eléctrica final confirmada. Se requiere verificar tipo de salida, tensión y común. Si se utiliza control por pulsos, con avance mecánico $L$ por revolución de salida, relación $g$ (revoluciones motor/salida) y $N_p$ pulsos de mando efectivos por revolución de motor:
+
+\begin{equation}
+N_{cmd}=\operatorname{round}(\Delta x\,g\,N_p/L).
+\end{equation}
+Faltan parámetros mecánicos/electrónicos y mediciones para obtener pulsos numéricos. En modo de posiciones almacenadas, POS/CTRG seleccionan y ejecutan la posición; relevadores o E/S discretas no sustituyen trenes de pulsos de alta frecuencia. Validar origen, finales de carrera, recorrido, estado del servo y pérdida de mando.
+
+\subsection{Secuencia de coordinación, enclavamientos y trazabilidad}
+La máquina de estados propuesta (Tabla~\ref{tab:celda_fsm}) condiciona cada transición a una confirmación nueva, no a un temporizador aislado. Se debe registrar ID de pieza/ciclo, escaneo, hora, centro, validez, veredicto, objetivo y resultado de manipulación. El veredicto debe depender de tolerancias aprobadas, no de la sola presencia de centro 3D.
+
+\begin{table}[h]
+\caption{Secuencia de coordinación de la celda (contrato funcional)}
+\label{tab:celda_fsm}\centering\footnotesize
+\begin{tabularx}{\columnwidth}{@{}p{0.31\columnwidth}Y@{}}\toprule
+Etapa & Condición de avance \\\midrule
+Disponibilidad & Pieza lista, mesa libre, equipos disponibles y sin fallas.\\
+Entrega AMR & Evento MQTT de entrega nuevo; pieza depositada y brazo fuera de la zona.\\
+Inspección & UR3 ejecuta rutina; Cognex adquiere; salida del robot de la zona compartida confirmada.\\
+Procesamiento & Escaneo nuevo y válido; centro y veredicto asociados al mismo identificador.\\
+Transformación & Objetivo calculado, unidades y marco verificados; permiso de manipulación.\\
+Clasificación & Kinova: aproximación, agarre, retirada y depósito según veredicto; confirmar finalización y posición segura del riel.\\
+Cierre & Confirmación de pieza depositada, mesa libre y registro de resultado para siguiente ciclo.\\
+Falla & Cancelación o inhibición, diagnóstico y recuperación controlada.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+El retorno del AMR puede solaparse con inspección tras liberar zonas compartidas. Paros físicos independientes del HMI y enclavamientos contra pérdida de comunicación, datos vencidos, escaneo inválido y movimiento no autorizado son requisitos de integración; no certifican seguridad funcional. No se reanuda por valores retenidos.
+
+\section{Resultados experimentales y discusión}
+\subsection{Caracterización previa de la plataforma}
+El informe anterior \cite{previo} presenta pruebas de banco con firmware v31, plataforma elevada, ruedas libres y sin carga. Las consignas se generaron desde el NUC, los tiempos se registraron con su reloj y los encoders Omron proporcionaron medición independiente. Estos datos se conservan como antecedente experimental, no como pruebas de navegación con el firmware v32.
+\begin{table}[!t]
+\caption{Resultados de banco previos (v31, sin carga)}\label{tab:bench}\centering
+\begin{tabularx}{\columnwidth}{@{}Yp{0.40\columnwidth}@{}}\toprule
+Métrica & Resultado \\\midrule
+Comando a confirmación de motores activos ($n=20$) & $97\pm20$ ms; 55--145 ms\\
+Error de velocidad 0.10--0.20 m/s & 1.3\% medio; 3.5\% máximo\\
+Error de velocidad 0.05 m/s & 3.4\% medio; 8.1\% máximo\\
+Parada por comando cero ($n=10$) & $0.27\pm0.03$ s\\
+Parada por pérdida de consignas ($n=10$) & $0.50\pm0.02$ s\\
+Parada tras recibir estado de E-stop ($n=5$) & $0.11\pm0.03$ s\\
+Encoders, 10 min & 29866/30000 muestras\\
+IMU, 10 min & 5974/6000 muestras\\
+Ping, 3000 paquetes & 0 pérdidas; 2.7 ms medio, 131 ms máximo\\
+Deriva de rumbo en reposo, 10 min & $0.95^\circ$\\\bottomrule
+\end{tabularx}
+\end{table}
+En 16 de los 20 ensayos la latencia fue de 87--101 ms. La Fig.~\ref{fig:banco} presenta la latencia y los tiempos de detención y la Fig.~\ref{fig:seguimiento} el seguimiento de velocidad por rueda. El error de velocidad aumenta a bajas consignas, especialmente en la rueda trasera izquierda. En conjunto, los 25 ensayos de parada alcanzaron reposo; el intervalo asociado al paro físico se mide desde la recepción del estado por el NUC, no desde la pulsación del botón. La telemetría nominal recibida fue aproximadamente 99.6\%. En 10 min, las pérdidas de encoders se concentraron en 20 pausas de aproximadamente 140 ms cada 30 s, asociadas al diagnóstico UART; sin ellas llegó el 99.96\% de mensajes. El retardo adicional respecto al mínimo tuvo mediana de 4.4 ms y p95 de 20.8 ms. El 22 de noviembre se habían observado pausas cada 5 s; se ajustó el período de publicación y se espació el diagnóstico.
+
+Durante un reinicio manual del controlador, la interrupción de sensores duró 22.8 s, la pose se invalidó en 0.6 s y volvió a ser válida 1.4 s después de recuperar las entradas. El EKF siguió publicando durante la interrupción, con deriva de 3.3 grados, evidencia de que la continuidad de un tópico no garantiza observabilidad. La espera fija de 15 s y la calibración de IMU contribuyeron al corte. El supervisor detectó un nuevo \code{boot\_id} al recuperar los datos. En una configuración previa se observó una deriva de posición de 6.4 m en 97 s ante otra interrupción. La Fig.~\ref{fig:reinicio} representa el reinicio. No se dispone de una medición de distancia física de parada ni de desempeño bajo carga para esta campaña.
+
+\begin{figure}[h]
 \centering
 \includegraphics[width=\columnwidth]{figs/fig_banco_tiempos.png}
 \caption{Pruebas de banco del 24 de noviembre. Izquierda: latencia de cada uno de los 20 ensayos (la l\'inea punteada es la media). Derecha: tiempo hasta que las cuatro ruedas se detienen con cada mecanismo de paro; la l\'inea es la media.}
 \label{fig:banco}
 \end{figure}
 
-\begin{figure}[!t]
+\begin{figure}[h]
 \centering
 \includegraphics[width=\columnwidth]{figs/fig_seguimiento.png}
 \caption{Error de velocidad de cada rueda con el robot levantado. Las barras son el promedio de dos corridas y las l\'ineas verticales van de una corrida a la otra. A 0.05~m/s, la rueda trasera izquierda (RL) queda 7--8\% por debajo.}
 \label{fig:seguimiento}
 \end{figure}
 
-La Fig.~\ref{fig:banco} muestra la dispersi\'on de cada ensayo y la Fig.~\ref{fig:seguimiento} el error por rueda. El error a baja velocidad se concentra en la rueda trasera izquierda, que identificamos gir\'andola a mano y viendo qu\'e contador cambiaba.
-
-En la prueba de comunicaci\'on de 10~minutos, las p\'erdidas de encoders se concentraron en 20 pausas de unos 140~ms, una cada 30~s, causadas por el diagn\'ostico que el firmware imprim\'ia por UART; sin ellas lleg\'o el 99.96\% de los mensajes. El retardo adicional al m\'inimo tuvo una mediana de 4.4~ms y un percentil 95 de 20.8~ms. Una prueba anterior, del 22 de noviembre, hab\'ia mostrado pausas cada 5~s; de ah\'i salieron los cambios de publicar los encoders con periodo fijo y espaciar el diagn\'ostico.
-
-Tambi\'en reiniciamos a mano la tarjeta con el sistema de localizaci\'on corriendo. Los datos de ruedas e IMU se cortaron 22.8~s, casi todo por el arranque del firmware (calibraci\'on de la IMU y una espera fija de 15~s antes de conectarse a MQTT). El supervisor declar\'o la pose inv\'alida 0.6~s despu\'es del \'ultimo dato, detect\'o el \texttt{boot\_id} nuevo al volver y la declar\'o v\'alida 1.4~s despu\'es. Mientras tanto, el EKF sigui\'o publicando y extrapolando el \'ultimo giro recibido, y su rumbo deriv\'o 3.3$^\circ$. Con una configuraci\'on anterior, un corte parecido hizo que la pose del EKF derivara 6.4~m en 97~s. Esto justifica que la compuerta revise la edad de los datos de entrada y no solo la salida del EKF. La Fig.~\ref{fig:reinicio} muestra la prueba con los datos grabados.
-
-\begin{figure}[!t]
+\begin{figure}[h]
 \centering
 \includegraphics[width=\columnwidth]{figs/fig_reinicio_ekf.png}
 \caption{Reinicio de la tarjeta con la localizaci\'on corriendo (24 de noviembre). Arriba, el rumbo del EKF: durante el corte (zona sombreada) extrapola el \'ultimo giro y luego regresa. Abajo, la validez que publica \texttt{localization\_supervisor}, que bloquea el movimiento durante todo el corte.}
 \label{fig:reinicio}
 \end{figure}
 
-\subsection{Tiempos del ciclo}
-
-La Tabla~\ref{tab:tiempos} muestra la duraci\'on de cada paso en corridas reales del 2 y 3 de diciembre. El movimiento del brazo domina el tiempo total. Lo mantuvimos lento cerca de las mesas a prop\'osito, porque las mesas no est\'an en el modelo de colisiones del microcontrolador.
-
+\subsection{Navegación y acoplamiento en piso}
+Los registros finales reportados en el README del proyecto \cite{repo} corresponden al 2--3 de diciembre de 2026. La Tabla~\ref{tab:resultdock} conserva las lecturas disponibles. Para RECOGER se obtienen errores de 1 a 3 mm; para UR3, de -1 a 3 mm. La magnitud del error angular es inferior a 0.5 grados en los casos registrados. Son residuos medidos por el mismo LiDAR utilizado en el control; no constituyen una medición externa independiente de la pose absoluta.
 \begin{table}[!t]
-\caption{Duraci\'on de los pasos del ciclo en corridas reales}
-\label{tab:tiempos}
-\centering\small
-\begin{tabular}{@{}>{\raggedright}p{0.46\columnwidth}>{\raggedright\arraybackslash}p{0.46\columnwidth}@{}}
-\toprule
-Paso & Duraci\'on \\
-\midrule
-INICIO a RECOGER y acoplamiento & 23--25~s; 65--87~s si Nav2 replanifica \\
-Recoger (centrado, fotos, agarre y verificaci\'on) & 74--75~s t\'ipico; 109~s con centrado; 385~s con tres intentos \\
-RECOGER a UR3 y acoplamiento & 66--97~s \\
-Dejar la pieza & 57--58~s \\
-Regreso a INICIO & 69~s \\
-\textbf{Ciclo completo (3 de diciembre)} & \textbf{568~s ($\approx$9.5~min)} \\
-\bottomrule
+\caption{Acoplamiento final según registros del proyecto}\label{tab:resultdock}\centering
+\begin{tabularx}{\columnwidth}{@{}lccY@{}}\toprule
+Mesa & Meta (m) & Lecturas (m) & Ángulo (grados)\\\midrule
+RECOGER & 0.434 & 0.435--0.437 & -0.47 a -0.07 ($n=5$)\\
+UR3 & 0.382 & 0.381--0.385 & -0.47 a -0.05 ($n=4$)\\\bottomrule
+\end{tabularx}
+\end{table}
+La llegada de Nav2 presentaba errores reportados de 5--8 cm, frente a residuos milimétricos tras el acoplamiento. La comparación justifica el refinamiento local, aunque son magnitudes de naturaleza diferente. En MPPI se reportaron 27 avisos de frecuencia incumplida el 3 de diciembre, con caídas a 5.4--7.2 Hz y una caída a 2 Hz durante procesamiento de cámara y AMCL. Esto indica una limitación de cómputo real; no se afirma cumplimiento temporal determinista.
+
+\subsection{Percepción: costo y consistencia geométrica}
+La prueba de visión sobre 18 disparos reales se resume en la Tabla~\ref{tab:vision}. Con el tamaño de separación final se eliminaron los errores de detección observados en esa muestra, incluyendo dos cuadros de mesa vacía correctamente rechazados. Antes del cambio, tres tomas seleccionaron la cinta y dos generaron falsos positivos. Sin alineación el procesamiento fue mucho más rápido, pero perdió robustez ante el desplazamiento del robot (error reportado de hasta 20 mm); ECC absorbe alrededor del 95\% del tiempo de visión. El costo de la alineación es aceptable frente al movimiento del brazo, de aproximadamente 10 s por pose.
+\begin{table}[!t]
+\caption{Benchmark de detección en el Intel NUC (18 disparos)}\label{tab:vision}\centering
+\begin{tabularx}{\columnwidth}{@{}Yrr@{}}\toprule
+Configuración & Media (ms) & p95 (ms)\\\midrule
+ECC + separación 15 px (final) & 474 A / 436 B & 530\\
+ECC + separación desactivada & 594 & 1612\\
+Solo detección & 29 & 49\\\bottomrule
+\end{tabularx}
+\end{table}
+En 33 triangulaciones registradas se reportó una mediana de separación de rayos de 1.4 mm (máximo 6.6 mm), error epipolar mediano de 2.9 px (máximo 12.6 px) y paralaje entre 6.5 y 8.0 grados. El umbral epipolar aumentó de 6 a 16 px porque se rechazó una toma de referencia válida con 6.56 px. La separación de rayos y el error epipolar son indicadores de consistencia geométrica; no miden por sí solos el error de la posición real. La Tabla~\ref{tab:repeat} utiliza los valores de los archivos \code{rutina\_calib.yaml} y \code{result\_example.json} para comparar dos tomas sin mover la pieza.
+\begin{table}[!t]
+\caption{Comparación de dos estimaciones de una pieza inmóvil}\label{tab:repeat}\centering
+\begin{tabular}{@{}lrrr@{}}\toprule
+& $X$ (mm)&$Y$ (mm)&$Z$ (mm)\\\midrule
+Referencia &29.503&-50.962&618.228\\
+Segunda estimación &29.709&-51.004&619.306\\
+Diferencia &0.206&-0.042&1.078\\\bottomrule
 \end{tabular}
 \end{table}
+En la segunda estimación el error epipolar fue 2.59 px, la separación 1.28 mm y el paralaje 7.99 grados, según el JSON. La diferencia euclidiana entre ambas posiciones es aproximadamente 1.10 mm. Es una comparación de repetición ($n=2$), no una desviación estándar ni una prueba metrológica de exactitud. Una campaña con posiciones conocidas y múltiples repeticiones permitiría cuantificar sesgo y dispersión por eje.
 
-\subsection{Precisi\'on del acoplamiento}
-
-En todas las corridas registradas el acoplamiento qued\'o a no m\'as de 3~mm y 0.5$^\circ$ del objetivo (Tabla~\ref{tab:dock}), unas 20 veces mejor que AMCL por s\'i solo. El error lateral no se corrige en este paso; lo absorbe la c\'amara.
-
+\subsection{Manipulación y duración del ciclo}
+En el informe previo se documentaron cuatro ejecuciones de toma y entrega con igual configuración final reportada; no se midió el error cartesiano del TCP. En la versión final, la verificación visual permitió detectar agarres fallidos y recuperar al menos una ejecución en el tercer intento. Los resultados de tiempos de la Tabla~\ref{tab:timing} se reportan en el README. Los intervalos por etapa provienen de diferentes ejecuciones, por lo que no se deben sumar como si fueran un único ciclo.
 \begin{table}[!t]
-\caption{Resultado del acoplamiento con LiDAR}
-\label{tab:dock}
-\centering\small
-\begin{tabular}{@{}lccc@{}}
-\toprule
-Mesa & Objetivo (m) & Logrado (m) & \'Angulo ($^\circ$) \\
-\midrule
-RECOGER & 0.434 & 0.435--0.437 & $-0.07$ a $-0.47$ \\
-UR3 & 0.382 & 0.381--0.385 & $-0.05$ a $-0.47$ \\
-\bottomrule
-\end{tabular}
+\caption{Duración de etapas y ciclo completo en registros finales}\label{tab:timing}\centering
+\begin{tabularx}{\columnwidth}{@{}Yp{0.42\columnwidth}@{}}\toprule
+Etapa & Tiempo reportado \\\midrule
+Navegar a RECOGER y acoplar & 23--25 s; 65--87 s con replaneación\\
+Centrar, triangular y recoger & 74--75 s típico; 109 s con centrado/verificación; 385 s con tres intentos\\
+Navegar a UR3 y acoplar & 66--97 s\\
+Depositar la pieza & 57--58 s\\
+Regresar a INICIO & 69 s\\\midrule
+Ciclo completo (3-dic.) & \textbf{568 s (9 min 28 s)}\\\bottomrule
+\end{tabularx}
 \end{table}
+El principal cuello de botella reportado es el movimiento del brazo, especialmente cerca de las mesas, donde se eligieron perfiles lentos por no incluirlas en el modelo de colisiones. Los reintentos y replaneaciones introducen variabilidad adicional. La demostración acelerada de 30 s corresponde a un ciclo real y no constituye una medición del tiempo de operación. No se dispone de un conjunto de ciclos completos suficiente para estimar tasa de éxito ni productividad sostenida.
+% PENDIENTE: fotogramas del ciclo completo (o enlace al video).
 
-\subsection{Visi\'on}
-
-Medimos en el NUC el tiempo del procesamiento de visi\'on sobre 18 tomas reales del 3 de diciembre (Tabla~\ref{tab:vision}). Con la configuraci\'on final no hubo detecciones err\'oneas, y las dos tomas con la mesa vac\'ia reportaron correctamente que no hab\'ia pieza. Sin la m\'ascara abierta, tres tomas eligieron la cinta en lugar de la pieza y hubo dos falsos positivos con la mesa vac\'ia; este fue el error que vimos en las pruebas de ese d\'ia. Alrededor del 95\% del tiempo se va en la alineaci\'on ECC. La conservamos porque sin ella el error llegaba a unos 20~mm, y medio segundo por foto es poco frente a los cerca de 10~s que tarda el brazo en llegar a cada pose.
-
+\subsection{Síntesis de alcance y evidencia}
 \begin{table}[!t]
-\caption{Tiempo de visi\'on por toma en el NUC (18 tomas reales)}
-\label{tab:vision}
-\centering\small
-\begin{tabular}{@{}>{\raggedright}p{0.48\columnwidth}cc@{}}
-\toprule
-Configuraci\'on & Media & p95 \\
-\midrule
-Alineaci\'on + detecci\'on, n\'ucleo 15 (final) & 474~ms & 530~ms \\
-Alineaci\'on + detecci\'on, sin n\'ucleo & 594~ms & 1612~ms \\
-Solo detecci\'on, sin alineaci\'on & 29~ms & 49~ms \\
-\bottomrule
-\end{tabular}
+\caption{Correspondencia entre objetivos y evidencia disponible}\label{tab:evidence}\centering
+\begin{tabularx}{\columnwidth}{@{}p{0.37\columnwidth}Y@{}}\toprule
+Objetivo & Evidencia / límite \\\midrule
+Control y odometría & Modelo y firmware; caracterización previa en banco. No error de trayectoria en piso.\\
+Acoplamiento & 9 lecturas reportadas; no medición externa de pose.\\
+Visión & 40 imágenes de calibración, 18 disparos, 33 triangulaciones; no exactitud absoluta.\\
+Manipulación & Ciclo registrado y reintentos; no error TCP, fuerza de pinza o tasa de agarres.\\
+Integración & Ciclo AMR de 568 s; interfaz Optix verificada a nivel de protocolo.\\
+Celda completa & Disparo Cognex, TCP, transferencia PLC y transformación probados por etapas; sin tasa de clasificación ni ciclo integral medidos.\\\bottomrule
+\end{tabularx}
 \end{table}
+\subsection{Validación de interfaces industriales}
+Las pruebas confirmaron TCP UR3/Cognex y Optix/Cognex, disparo de adquisición, transmisión de coordenadas al PLC, MQTT NUC--Optix, comunicación Kinova y visualización de coordenadas transformadas. No se verificaron la exactitud del ajuste, el movimiento físico integral del Kinova, el posicionamiento del riel ni la calidad de clasificación.
 
-En 33 triangulaciones registradas entre el 2 y el 3 de diciembre, la separaci\'on entre los dos rayos tuvo una mediana de 1.4~mm (m\'aximo 6.6~mm), el error epipolar una mediana de 2.9~p\'ixeles (m\'aximo 12.6) y el paralaje entre las tomas estuvo entre 6.5$^\circ$ y 8.0$^\circ$. El l\'imite epipolar se subi\'o de 6 a 16 p\'ixeles porque una toma de referencia correcta fue rechazada con 6.56. Para la repetibilidad, la referencia de las 13:43 del 3 de diciembre fue $(29.5,\,-51.0,\,618.2)$~mm en el marco de la c\'amara, y la corrida siguiente, sin tocar la pieza, midi\'o $(29.7,\,-51.0,\,619.3)$~mm; la correcci\'on de agarre resultante fue de 0.9 y 0.2~mm. En una de las corridas, la verificaci\'on detect\'o dos agarres fallidos y el tercer intento tuvo \'exito; sin ella, el robot habr\'ia ido al UR3 con la pinza vac\'ia.
+La principal contribución es la integración de distintos niveles de retroalimentación: Nav2 aproxima la plataforma, el LiDAR reduce errores longitudinales y angulares, la cámara corrige el desplazamiento residual de la pieza y la verificación del agarre condiciona el avance. El diseño combina algoritmos establecidos con firmware, interfaces y secuencias propias. Las cifras de los registros NUC se reproducen del README; el archivo entregado contiene el código de benchmark y un resultado JSON, pero no los registros completos de navegación citados en él. Por ello las estadísticas agregadas se presentan como resultados reportados por el equipo, sin reconstruir artificialmente series temporales ni inferir intervalos de confianza.
 
-\subsection{Video de demostraci\'on}
-
-El video de 30~s muestra un ciclo real, acelerado para que el lazo completo quepa en ese tiempo; en tiempo real el ciclo dura unos 9.5~min. Enlace: \pendiente{enlace del video en YouTube}.
-
-%% ============================================================
 \section{Limitaciones y trabajo futuro}
+La operación depende de un mapa previo, una zona de arranque conocida y referencias de visión asociadas al montaje de cámara y la iluminación. Un desplazamiento manual de la base puede requerir reinicializar AMCL; un golpe en la cámara exige recalibración (aproximadamente cinco minutos en la corrida del 3 de diciembre). La sustracción de fondo no distingue semánticamente la pieza de otros objetos. La cámara estima una corrección diferencial y no dispone de una calibración mano--ojo completa. El acoplamiento solo mide distancia y ángulo respecto a la mesa. El ajuste del control a baja velocidad, la lectura de batería por ADC y la tabla de pines para una tarjeta impresa permanecen pendientes.
 
-El sistema necesita un mapa construido de antemano y debe arrancar en INICIO; si alguien empuja el robot, AMCL tiene que reinicializarse a mano. Los fondos de la mesa y la referencia del agarre dependen de la iluminaci\'on y del montaje de la c\'amara: el 3 de diciembre la c\'amara se movi\'o y hubo que recalibrar, lo que tom\'o unos 5~minutos. El detector no est\'a entrenado, as\'i que cualquier objeto sobre la mesa se tomar\'ia por la pieza, y \'esta debe quedar cerca de la cruz, porque la correcci\'on se limita a 37~cm y el centrado lateral a 12~cm. En el i3-7100U el controlador MPPI a veces baja de 10~Hz.
+Se proponen como siguientes pasos: caracterizar el error de trayectoria y de TCP con una referencia externa; repetir el ciclo con distintas posiciones de pieza, cargas y obstáculos para estimar éxito y tiempos; incluir mesas en el modelo de colisiones para optimizar perfiles; evaluar una máscara de color HSV combinada con el detector actual; y medir de forma controlada la carga de cómputo antes de modificar MPPI o trasladar ECC a la GPU. Se propone además un comando desde Optix para regresar a INICIO y reinicializar la pose. También deben validarse la secuencia completa disparada desde el HMI, la sincronización de la adquisición 3D, la calibración Cognex--Kinova con puntos independientes y distintas posiciones del riel, el control del eje lineal, los criterios de clasificación, la recuperación ante pérdida de red y las medidas de seguridad funcional y ciberseguridad. Ninguna de estas extensiones se presenta como implementada en el sistema final.
 
-Del lado de la base, el seguimiento de velocidad a 0.05~m/s todav\'ia tiene errores de hasta 8.1\% y el lazo de baja velocidad necesita reajuste. La medici\'on de bater\'ia por ADC sigue pendiente de corregir en hardware, y la tabla de pines para una tarjeta impresa qued\'o en proceso. El paro no es una funci\'on de seguridad certificada y los enlaces de la demostraci\'on no usan TLS. La integraci\'on con Optix se prob\'o a nivel de protocolo, con comandos, estado y evento de entrega verificados en el broker real, pero las corridas registradas se iniciaron desde la terminal.
-
-Como trabajo futuro proponemos combinar la detecci\'on por color en HSV, que una integrante del equipo est\'a probando, con la sustracci\'on de fondo, para que el detector ignore personas y sillas en el fondo; agregar la mesa al modelo de colisiones del brazo para usar menos el perfil lento; y un comando en Optix que devuelva el robot a INICIO y reinicie su pose.
-
-%% ============================================================
 \section{Conclusiones}
+Se implementó un manipulador móvil que ejecuta una secuencia autónoma de recolección, transporte y entrega, con control distribuido entre microcontroladores y ROS 2. La cinemática mecanum permite el desplazamiento lateral, mientras que la cinemática inversa geométrica del brazo conserva la orientación horizontal de la pinza. La combinación de navegación global, alineación LiDAR y visión diferencial aborda los errores que impedirían un agarre basado únicamente en la pose de AMCL.
 
-Construimos un manipulador m\'ovil que ejecuta el ciclo completo de recoger y entregar una pieza entre dos mesas, con todo el c\'omputo a bordo. El acoplamiento con LiDAR deja la base a no m\'as de 3~mm y 0.5$^\circ$ de su objetivo, y la triangulaci\'on con una sola c\'amara repiti\'o su medici\'on con diferencias de 0.2~mm en $X$ y 1.1~mm en profundidad. En banco, la base respondi\'o en $97\pm20$~ms y se detuvo entre 0.11 y 0.50~s seg\'un el mecanismo de paro. Varias decisiones salieron de fallas observadas en campo: la compuerta que bloquea por defecto y revisa la edad de los datos, la verificaci\'on posterior al agarre, la separaci\'on entre las articulaciones del brazo y las de las ruedas, y la alineaci\'on de cada toma con su fondo. El sistema todav\'ia depende de un mapa previo y de una calibraci\'on por sitio, y su ciclo de 9.5~minutos es lento; ambos puntos son el siguiente paso.
+La evidencia reportada incluye un ciclo completo de 568 s, residuos de acoplamiento de hasta 3 mm y menores a 0.5 grados, y consistencia milimétrica entre dos estimaciones de una pieza fija. Las pruebas previas de banco complementan estos resultados con mediciones de control y comunicación. El avance respecto al informe intermedio es la demostración de navegación y manipulación en piso en el entorno preparado. No se concluye exactitud cartesiana absoluta, seguridad certificada ni validación integral de inspección y clasificación. Las pruebas por etapas establecieron la comunicación UR3--Cognex, el intercambio AMR--Optix, la recepción de coordenadas en ControlLogix y la transformación hacia el objetivo Kinova. El proyecto establece una base reproducible para extender y evaluar cuantitativamente la celda; resta demostrar la inspección y clasificación integral con criterios de aceptación y trazabilidad por pieza.
 
-%% ============================================================
-\section{Reproducibilidad}
+\section{Reproducibilidad y material complementario}
+El código, firmware, configuración, mapas e instrucciones se documentan en el repositorio público del proyecto, \repo{} \cite{repo}. El código se organiza en \code{firmware/}, \code{tlaloc\_ws/}, \code{hw03\_ws/}, \code{maps/}, \code{scripts/}, \code{tools/} y \code{docs/}. Los firmwares se importan en NXP S32 Design Studio y compilan con el objetivo \code{Debug\_FLASH}; las credenciales MQTT deben configurarse localmente sin publicarlas. Ambos workspaces se compilan mediante \code{colcon build --symlink-install} y se cargan sus entornos. Las calibraciones requeridas son mapa y zonas, intrínsecos, transformación A--B, fondos vacíos y referencia de agarre.
 
-El c\'odigo, la configuraci\'on, los mapas, el firmware de las dos tarjetas y las instrucciones de compilaci\'on y ejecuci\'on est\'an en el repositorio p\'ublico del equipo: \repo. El software corre en Ubuntu~24.04 con ROS~2 Jazzy; los dos \emph{workspaces} se compilan con \texttt{colcon build} y el firmware con NXP S32 Design Studio. El sistema se arranca con \texttt{tlaloc\_nav.sh}, que espera a que Nav2 est\'e activo, hace el homing del brazo, inicia la c\'amara y arma la base solo si el brazo lleg\'o a su pose de trabajo; un ciclo se lanza con \texttt{rutina ciclo}. El repositorio tambi\'en incluye la documentaci\'on el\'ectrica de la base (\texttt{electronica/}), los scripts y los datos crudos de todas las pruebas de banco con el script que genera las Figs.~\ref{fig:banco}--\ref{fig:reinicio} (\texttt{pruebas/}), el modelo del brazo en MATLAB y Simscape (\texttt{brazo\_modelo/}), la configuraci\'on del broker con TLS (\texttt{seguridad\_mqtt\_tls/}) y la fuente de este reporte. Las contrase\~nas de MQTT no est\'an en el repositorio.
+Con la celda despejada, el robot en INICIO, la pieza en RECOGER y la mesa UR3 disponible, se inicia \code{tlaloc\_nav.sh optix}; se verifica el homing, la pose de trabajo y el armado. Se utiliza \code{rutina ciclo} para ejecutar y \code{rutina detener} para cancelar. Para pruebas individuales se disponen las acciones \code{ir\_recoger}, \code{recoger}, \code{ir\_ur3}, \code{dejar} e \code{ir\_inicio}. El repositorio documenta además \code{electronica/}, \code{pruebas/} (datos de banco y scripts de gráficas), \code{brazo\_modelo/} (MATLAB y Simscape) y \code{seguridad\_mqtt\_tls/}. Los procedimientos completos y condiciones de rearmado están en el README; las pruebas físicas deben ser supervisadas.
 
-%% ============================================================
-\section{Contribuciones del equipo}
-
-La Tabla~\ref{tab:equipo} resume la responsabilidad principal de cada integrante.
+Para reproducir la celda, respaldar proyecto Optix (NetLogic/drivers), programa UR3, job/calibración Cognex, proyecto Studio 5000 (tipos/alcances), $R_{KC}$, $\bm{t}_{KC}$ y puntos, programa Kinova, parámetros y diagrama eléctrico del servo. Registrar versiones, IP finales, pieza/escaneo, resultados y autorización, sin publicar credenciales.
 
 \begin{table}[!t]
-\caption{Responsabilidades por integrante}
-\label{tab:equipo}
-\centering\small
-\begin{tabular}{@{}>{\raggedright}p{0.30\columnwidth}>{\raggedright\arraybackslash}p{0.62\columnwidth}@{}}
-\toprule
-Integrante & Responsabilidad principal \\
-\midrule
-Juan Pablo Angulo D\'iaz & HMI en FactoryTalk Optix e integraci\'on MQTT con el AMR \\
-Rosal\'ia Bego\~na Guti\'errez Ize & Electr\'onica del AMR; firmware de la base (S32K344, v28--v32); comunicaci\'on AMR--Tlaloc (MQTT, puentes ROS~2, odometr\'ia, EKF y compuerta); navegaci\'on (mapa, Nav2, AMCL, MPPI y acoplamiento con LiDAR); integraci\'on de la rutina y pruebas \\
-Jorge Eduardo Lerma \'Alvarez & Dise\~no mec\'anico del AMR \\
-H\'ector Manuel Salazar Franco & Dise\~no mec\'anico del brazo y su firmware (S32K312: cinem\'atica, colisiones, homing y pinza) \\
-Adriana Lizeth Gonz\'alez Jim\'enez & Visi\'on (c\'amara, calibraci\'on, detecci\'on y triangulaci\'on), pinza y detecci\'on por color \\
-\bottomrule
-\end{tabular}
+\caption{Material complementario para la entrega}\label{tab:links}\centering
+\begin{tabularx}{\columnwidth}{@{}p{0.40\columnwidth}Y@{}}\toprule
+Recurso & Acceso \\\midrule
+Código fuente y README & \href{https://github.com/begorbgi/tlaloc-celda-autonoma}{\code{github.com/begorbgi/tlaloc-celda-autonoma}}\\
+Video corto de demostración & \pendiente{YouTube, 30 s}\\
+Video del ciclo completo & \pendiente{YouTube o SharePoint}\\
+Datos de banco, scripts y gráficas & \href{https://github.com/begorbgi/tlaloc-celda-autonoma/tree/main/pruebas}{Carpeta \code{pruebas/}}\\
+Electrónica y diagrama de alimentación & \href{https://github.com/begorbgi/tlaloc-celda-autonoma/tree/main/electronica}{Carpeta \code{electronica/}}\\\bottomrule
+\end{tabularx}
+\end{table}
+% PENDIENTE: sustituir cada marcador de enlace por \href{URL_REAL}{Descripción}.
+% Verificar permisos de lectura usando sesión sin acceso de propietario antes de entregar.
+
+\section*{Contribuciones del equipo}
+\begin{table}[!h]
+\caption{Responsabilidades principales de los integrantes}\label{tab:team}\centering
+\begin{tabularx}{\columnwidth}{@{}p{0.42\columnwidth}Y@{}}\toprule
+Integrante & Contribución \\\midrule
+Juan Pablo Angulo Díaz & HMI FactoryTalk Optix, integración MQTT, comunicación UR3--Cognex--PLC, calibración Cognex--Kinova y desarrollo de interfaces de coordinación de la celda.\\
+Rosalía Begoña Gutiérrez Ize & Electrónica y alimentación del AMR (motores, encoders, IMU, paro de emergencia); firmware de la base en el S32K344 (v28--v32); comunicación MQTT entre el AMR y la NUC y puentes ROS 2; mapeo, localización, EKF y navegación con Nav2; acoplamiento con LiDAR; rutina integradora y pruebas de banco.\\
+Jorge Eduardo Lerma Álvarez & Diseño mecánico de la plataforma móvil.\\
+Héctor Manuel Salazar Franco & Diseño mecánico del brazo y firmware de cinemática, colisiones, homing y pinza.\\
+Adriana Lizeth González Jiménez & Cámara, calibración, detección por triangulación y pinza.\\\bottomrule
+\end{tabularx}
 \end{table}
 
-%% ============================================================
-\section*{Declaraci\'on de uso de herramientas de IA}
+\section*{Declaración de uso de IA}
+Se utilizó Claude Code (Anthropic) como apoyo para revisar registros del robot por SSH, localizar fallas (signo de la corrección lateral, detección de la cinta y mensajes de las articulaciones), proponer cambios en \code{rutina.py}, \code{ajuste\_mesa.py} y el detector, medir tiempos de visión, calcular estadísticas de las pruebas de banco y redactar documentación. Cada cambio de código fue revisado y aprobado por el equipo antes de aplicarse, y las pruebas físicas se realizaron con supervisión y con el paro de emergencia al alcance. ChatGPT (OpenAI) se empleó para unificar los reportes parciales y redactar la sección de la celda a partir de las notas de integración del equipo. Los autores revisaron el contenido final y verificaron los datos contra el código y los registros. Las decisiones de diseño, implementación, montaje, calibración y pruebas corresponden al equipo.
 
-Usamos Claude (Anthropic), a trav\'es de Claude Code, como apoyo durante el proyecto. Con acceso por SSH al NUC, nos ayud\'o a leer registros y a encontrar causas de fallas, como el signo de la correcci\'on lateral, la detecci\'on de la cinta en lugar de la pieza y la invalidaci\'on de la odometr\'ia por las articulaciones del brazo. Tambi\'en ayud\'o a escribir y reorganizar partes de \texttt{rutina.py}, \texttt{ajuste\_mesa.py} y del detector, a correr la medici\'on de tiempos de visi\'on, a extraer estad\'isticas de los registros y a redactar la documentaci\'on. Cada cambio se aplic\'o con un respaldo previo y despu\'es de que lo aprobamos. Todas las pruebas de movimiento las ejecutamos y vigilamos nosotros, con el paro de emergencia a la mano. El dise\~no mec\'anico, la electr\'onica, las poses ense\~nadas, la calibraci\'on con tablero y las pruebas f\'isicas fueron trabajo del equipo, as\'i como la decisi\'on de qu\'e cambios conservar. Los n\'umeros de este reporte provienen de nuestros registros y de corridas en nuestro robot.
+\begin{thebibliography}{99}
 
-%% ============================================================
-\begin{thebibliography}{10}
+\bibitem{previo} Equipo del proyecto, ``Cyber-physical systems: mobile manipulation and inspection cell,'' informe técnico intermedio, archivo \code{main.md} de \emph{CyberphisicsSystems.zip}, 2026.
+
+\bibitem{repo} Equipo 3, ``Tlaloc: celda autónoma de recoger y entregar,'' README, código fuente, configuraciones y evidencia de \emph{Team\_3\_Final\_Project}, diciembre de 2026. Repositorio de entrega: \url{https://github.com/begorbgi/tlaloc-celda-autonoma}.
 
 \bibitem{ros2}
 S.~Macenski, T.~Foote, B.~Gerkey, C.~Lalancette y W.~Woodall, ``Robot Operating System 2: Design, architecture, and uses in the wild,'' \emph{Science Robotics}, vol.~7, no.~66, eabm6074, 2022.
 
-\bibitem{nav2}
-S.~Macenski, F.~Mart\'in, R.~White y J.~Gin\'es~Clavero, ``The Marathon 2: A navigation system,'' en \emph{Proc. IEEE/RSJ Int. Conf. Intelligent Robots and Systems (IROS)}, 2020, pp.~2718--2725.
+\bibitem{ekf}
+T.~Moore y D.~Stouch, ``A generalized extended Kalman filter implementation for the Robot Operating System,'' en \emph{Proc. 13th Int. Conf. Intelligent Autonomous Systems (IAS-13)}, 2014.
 
 \bibitem{slam}
 S.~Macenski e I.~Jambrecic, ``SLAM Toolbox: SLAM for the dynamic world,'' \emph{J. Open Source Software}, vol.~6, no.~61, p.~2783, 2021.
 
+\bibitem{nav2}
+S.~Macenski, F.~Mart\'in, R.~White y J.~Gin\'es~Clavero, ``The Marathon 2: A navigation system,'' en \emph{Proc. IEEE/RSJ Int. Conf. Intelligent Robots and Systems (IROS)}, 2020, pp.~2718--2725.
+
 \bibitem{mppi}
 G.~Williams, N.~Wagener, B.~Goldfain, P.~Drews, J.~M.~Rehg, B.~Boots y E.~A.~Theodorou, ``Information-theoretic model predictive control: Theory and applications to autonomous driving,'' \emph{IEEE Trans. Robotics}, vol.~34, no.~6, pp.~1603--1622, 2018.
-
-\bibitem{ekf}
-T.~Moore y D.~Stouch, ``A generalized extended Kalman filter implementation for the Robot Operating System,'' en \emph{Proc. 13th Int. Conf. Intelligent Autonomous Systems (IAS-13)}, 2014.
-
-\bibitem{otsu}
-N.~Otsu, ``A threshold selection method from gray-level histograms,'' \emph{IEEE Trans. Systems, Man, and Cybernetics}, vol.~9, no.~1, pp.~62--66, 1979.
-
-\bibitem{ecc}
-G.~D.~Evangelidis y E.~Z.~Psarakis, ``Parametric image alignment using enhanced correlation coefficient maximization,'' \emph{IEEE Trans. Pattern Analysis and Machine Intelligence}, vol.~30, no.~10, pp.~1858--1865, 2008.
-
-\bibitem{hartley}
-R.~Hartley y A.~Zisserman, \emph{Multiple View Geometry in Computer Vision}, 2a~ed. Cambridge, U.K.: Cambridge University Press, 2004.
 
 \bibitem{wampler}
 C.~W.~Wampler, ``Manipulator inverse kinematic solutions based on vector formulations and damped least-squares methods,'' \emph{IEEE Trans. Systems, Man, and Cybernetics}, vol.~16, no.~1, pp.~93--101, 1986.
 
+\bibitem{servo_jx}
+YSS Crawlers, ``YSS JX Servo CLS-HV7346MG Servo! [46kg][14V],'' ficha comercial del modelo CLS-12V7346. [En línea]. Disponible en: \url{https://ysscrawlers.rccrawler.jp/index.php?cPath=14_141&language=en&main_page=product_info&products_id=5651}.
+
+\bibitem{finray}
+Source Robotics, ``Soft Robotic Grippers -- Fin Ray Effect,'' 11 dic. 2024. [En línea]. Disponible en: \url{https://source-robotics.com/blogs/blog/soft-robotic-grippers-fin-ray-effect}.
+
+\bibitem{ecc}
+G.~D.~Evangelidis y E.~Z.~Psarakis, ``Parametric image alignment using enhanced correlation coefficient maximization,'' \emph{IEEE Trans. Pattern Analysis and Machine Intelligence}, vol.~30, no.~10, pp.~1858--1865, 2008.
+
+\bibitem{otsu}
+N.~Otsu, ``A threshold selection method from gray-level histograms,'' \emph{IEEE Trans. Systems, Man, and Cybernetics}, vol.~9, no.~1, pp.~62--66, 1979.
+
+\bibitem{hartley}
+R.~Hartley y A.~Zisserman, \emph{Multiple View Geometry in Computer Vision}, 2a~ed. Cambridge, U.K.: Cambridge University Press, 2004.
+
 \bibitem{mqtt}
 OASIS, \emph{MQTT Version 3.1.1}, OASIS Standard, 2014.
 
-\end{thebibliography}
+\bibitem{bitacora}
+J. P. Angulo Díaz, notas de seguimiento de la integración de la celda de manufactura, pruebas y diagnósticos reportados durante las sesiones de laboratorio, noviembre--diciembre de 2026. Documentación interna del proyecto; registros crudos no adjuntos.
 
+\end{thebibliography}
 \end{document}
