@@ -1,4 +1,4 @@
-# Pruebas de la base y de la comunicación AMR–Tlaloc
+# Pruebas de la base y de la comunicación NUC–Tlaloc (tarjeta S32K344)
 
 Aquí están los métodos, los resultados, los scripts y **los datos crudos** de las pruebas de la base móvil, de la comunicación MQTT entre la NUC y la tarjeta S32K344, y del EKF. El detalle de cada prueba está en [`RESULTADOS.md`](RESULTADOS.md).
 

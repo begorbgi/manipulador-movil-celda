@@ -1,6 +1,6 @@
-# Tlaloc AMR + cobot: autonomous pick-and-deliver cell
+# Autonomous pick-and-deliver cell: mecanum AMR with a 4-DOF cobot
 
-> **Resumen en español.** Tlaloc es un robot móvil con ruedas mecanum y un brazo de 4 GDL que, sin intervención humana, toma una pieza en la mesa RECOGER, la lleva a la mesa del UR3 a unos 8 m, la deja, avisa a la celda por MQTT y regresa a INICIO. Todo corre a bordo: ROS 2 Jazzy en un Intel NUC, firmware propio en una NXP S32K344 (base) y una NXP S32K312 (brazo). Proyecto final de Programación para Robótica, Equipo 3. El reporte en formato IEEE está en [`reporte/`](reporte/).
+> **Resumen en español.** El proyecto es un robot móvil autónomo (AMR) con ruedas mecanum y un brazo de 4 GDL que, sin intervención humana, toma una pieza en la mesa RECOGER, la lleva a la mesa del UR3 a unos 8 m, la deja, avisa a la celda por MQTT y regresa a INICIO. Todo corre a bordo: ROS 2 Jazzy en un Intel NUC, firmware propio en una NXP S32K344 (base) y una NXP S32K312 (brazo). Proyecto final de Programación para Robótica, Equipo 3. El reporte en formato IEEE está en [`reporte/`](reporte/).
 >
 > | Carpeta | Qué hay |
 > |---|---|
@@ -18,11 +18,12 @@
 >
 > Licencia MIT (ver `LICENSE`). El código de terceros (lwIP, drivers de NXP) conserva su propia licencia.
 
-![Tlaloc](docs/fotos/foto_AMR_brazo_diagonal.png)
+![AMR con el brazo de 4 GDL](docs/fotos/foto_AMR_brazo_diagonal.png)
 
 **Course:** Programming for Robotics, Final Project (Team 3)
 **Team:** Juan Pablo Angulo Díaz, Rosalía Begoña Gutiérrez Ize, Jorge Eduardo Lerma Álvarez, Héctor Manuel Salazar Franco, Adriana Lizeth González Jiménez
-**Robot:** Tlaloc mecanum AMR with an onboard 4-DOF cobot and a USB camera on the gripper
+**Robot:** mecanum AMR with an onboard 4-DOF cobot and a USB camera on the gripper
+**Naming:** *Tlaloc* is the name of the base's NXP S32K344 board, not of the robot. That is why the base firmware, its MQTT topics (`tlaloc/*`) and the ROS 2 packages (`tlaloc_*`) carry that prefix.
 **Software:** ROS 2 Jazzy on Ubuntu 24.04, running entirely on the robot's Intel NUC
 
 > The 30-second demo video (`demo_30s.mp4`) is in the root of this repository.
@@ -161,7 +162,7 @@ LiDAR changes how the base parks, and the arm state decides whether the base is 
 
 | Component | Role |
 |---|---|
-| Tlaloc AMR (4 mecanum wheels, RoboClaw drivers, Omron encoders, MPU6500 IMU, 6S LiPo, e-stop) with an NXP S32K344 board | Mobile base. Our firmware (`firmware/s32k344_tlaloc`) publishes and subscribes over MQTT on the robot's internal Ethernet network. |
+| Mecanum AMR (4 mecanum wheels, RoboClaw drivers, Omron encoders, MPU6500 IMU, 6S LiPo, e-stop) with the NXP S32K344 base board (Tlaloc) | Mobile base. Our firmware (`firmware/s32k344_tlaloc`) publishes and subscribes over MQTT on the robot's internal Ethernet network. |
 | Intel NUC (Core i3-7100U, 2 cores / 4 threads, 7.6 GB RAM, Ubuntu 24.04) | Runs **all** the ROS 2 nodes. There is no external computer in the loop. |
 | RPLidar A1 (`/dev/ttyUSB0`) | 2D scans for SLAM, AMCL, costmaps and table docking |
 | 4-DOF cobot with gripper, 4 SteadyWin GIM8108-48 motors on CAN, NXP S32K312MINI-EVB board, Hall sensors | Manipulation. Our firmware (`firmware/s32k312_cobot`) runs the kinematics, collision checks, homing and gravity compensation. |

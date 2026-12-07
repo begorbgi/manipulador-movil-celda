@@ -3,8 +3,9 @@
 %% Compilar con pdfLaTeX (modo de compilación Normal, no Draft).
 %% Las imágenes van en figs/. figs/01_robot.png y figs/gripper_TPU.png se
 %% conservan del proyecto de Overleaf; si faltan, se muestra un recuadro.
-%% PENDIENTE: completar los enlaces de video (Tabla de material complementario).
-%% Se usa el nombre Tlaloc, en concordancia con bare_jrnl.tex y README.md.
+%% PENDIENTE: enlace al video del ciclo completo (Tabla de material complementario).
+%% Versión final: une las versiones -2 (AMR) y -3 (AMR + celda).
+%% "Tlaloc" es solo el nombre de la tarjeta S32K344 de la base, no del robot.
 \documentclass[journal]{IEEEtran}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -36,7 +37,7 @@
 \title{Diseño e integración de un manipulador móvil omnidireccional para el transporte autónomo de piezas en una celda de inspección industrial}
 \author{Juan Pablo Angulo Díaz, A01743162; Rosalía Begoña Gutiérrez Ize, A00572570;\\ Jorge Eduardo Lerma Álvarez, A01643511; Héctor Manuel Salazar Franco, A00573226;\\ y Adriana Lizeth González Jiménez, A01645145%
 \thanks{Equipo 3, Tecnológico de Monterrey, Campus Guadalajara. Concentración en Sistemas Ciberfísicos. Proyecto final de Programación para Robótica, diciembre de 2026. Código, firmware, datos y documentación: \repo.}}
-\markboth{Proyecto final de Programación para Robótica --- Equipo 3, diciembre de 2026}{Tlaloc: manipulación móvil autónoma}
+\markboth{Proyecto final de Programación para Robótica --- Equipo 3, diciembre de 2026}{Manipulador móvil omnidireccional para transporte de piezas}
 \maketitle
 \begin{abstract}
 Se presenta el diseño e integración de un robot móvil autónomo (AMR) de cuatro ruedas mecanum con un manipulador de cuatro grados de libertad y una cámara web monocular montada en la pinza. El sistema automatiza la recolección de una pieza de aluminio, su transporte y entrega a una estación UR3, y el retorno del AMR a su posición inicial. La integración de la celda incorpora un UR3 con perfilómetro Cognex, un PLC ControlLogix, FactoryTalk Optix y un Kinova sobre riel lineal para la clasificación prevista; se verificaron interfaces de adquisición y transferencia de coordenadas. La arquitectura distribuye el control entre dos microcontroladores NXP S32K y una computadora Intel NUC con ROS 2 Jazzy; incorpora odometría, fusión sensorial, navegación omnidireccional, alineación con LiDAR y triangulación de dos vistas para corregir el agarre. La ejecución integra una máquina de estados y mecanismos de inhibición del movimiento ante fallas. En los registros del 2 y 3 de diciembre se reportan errores de acoplamiento longitudinal de hasta 3 mm y angulares inferiores a 0.5 grados. Una comparación de dos estimaciones de una pieza inmóvil presentó diferencias de 0.2 mm en el eje horizontal de cámara y 1.1 mm en profundidad. En banco sin carga, la base respondió en $97\pm20$ ms; el intervalo de detención desde la recepción del estado de paro de emergencia fue de 0.11 s. Se documentó un ciclo completo de 568 s. Los resultados demuestran la ejecución del ciclo de transporte en el entorno preparado, sin establecer una tasa de éxito general, exactitud absoluta de manipulación ni desempeño de la celda completa de inspección y clasificación.
@@ -45,7 +46,7 @@ Se presenta el diseño e integración de un robot móvil autónomo (AMR) de cuat
 Sistemas ciberfísicos, robótica móvil, cinemática mecanum, manipulación, ROS 2, triangulación, MQTT, manufactura inteligente.
 \end{IEEEkeywords}
 
-\section{Introducción}
+\section{Introducción}\label{sec:intro}
 \IEEEPARstart{L}{a} coordinación de robots de transporte, manipulación e inspección constituye un problema de integración de sistemas ciberfísicos: no basta con desplazar una plataforma hacia una coordenada, sino que el robot debe estimar su estado, identificar la posición de una pieza y ejecutar una transferencia físicamente viable. En una celda de manufactura, la incertidumbre en la localización de la base se transmite al manipulador y puede impedir la toma de la pieza, aunque el navegador declare alcanzada la meta.
 
 El reto aborda este problema mediante un manipulador móvil (MOMA, \emph{mobile manipulator}) desarrollado por el equipo. La celda general incorpora además un UR3 con perfilómetro Cognex 3D-L4300 y un Kinova Gen3 sobre un riel de 3 m para la clasificación de piezas \cite{previo}. El trabajo caracteriza el subsistema móvil y documenta la implementación de las interfaces de la celda de inspección y clasificación. Se distingue la demostración del ciclo de transporte de la validación de las distintas interfaces industriales, sin atribuir a la celda resultados de calidad o productividad no medidos.
@@ -60,7 +61,7 @@ Los objetivos específicos son: (i) desarrollar un modelo cinemático de la base
 \includegraphics[width=0.32\columnwidth,height=3.0cm,keepaspectratio]{figs/robot.jpg}\hfill
 \figopc{width=0.32\columnwidth,height=3.0cm,keepaspectratio}{figs/01_robot.png}\hfill
 \includegraphics[width=0.32\columnwidth,height=3.0cm,keepaspectratio]{figs/cad_amr_brazo.jpg}
-\caption{Tlaloc con el brazo de 4 GDL sobre la base mecanum: dos vistas del robot real (izquierda y centro) y ensamble CAD (derecha).}
+\caption{Manipulador móvil con el brazo de 4 GDL sobre la base mecanum: dos vistas del robot real (izquierda y centro) y ensamble CAD (derecha).}
 \label{fig:robot}
 \end{figure}
 
@@ -85,7 +86,7 @@ La Tabla~\ref{tab:hw} resume el hardware del robot. La geometría de la platafor
 \begin{tabularx}{\columnwidth}{@{}p{0.39\columnwidth}Y@{}}\toprule
 Componente & Función / especificación \\\midrule
 Base mecanum & Cuatro ruedas de 206.08 mm; centros a 424 mm en ambos ejes. Huella de 630 por 507 mm (CAD previo).\\
-NXP S32K344 & Firmware v32; cinemática, adquisición, MQTT/lwIP y consignas de ruedas.\\
+NXP S32K344 (tarjeta Tlaloc) & Firmware v32; cinemática, adquisición, MQTT/lwIP y consignas de ruedas.\\
 RoboClaw y encoders Omron & Control de velocidad y medición independiente de ruedas; 2000 cuentas/vuelta Omron.\\
 MPU6500 y RPLIDAR A1 & Velocidad angular y escaneo planar para localización y acoplamiento.\\
 Intel NUC & Core i3-7100U, 2 núcleos/4 hilos, 7.6 GB RAM; Ubuntu 24.04, ROS 2 Jazzy.\\
@@ -158,7 +159,7 @@ La medición de batería mediante ADC PTA13 y divisor de 100 k$\Omega$/10 k$\Ome
 \end{figure*}
 
 \subsection{Comunicaciones y separación de control}
-El enlace interno NUC--S32K344 utiliza Ethernet y MQTT. El controlador móvil transmite encoders, IMU y estado, y recibe velocidades de cuerpo. El S32K344 comunica las consignas de rueda a los RoboClaw por serie de paquetes a 38400 Bd. El NUC se comunica con el S32K312 mediante USB serie a 460800 Bd, 8N1; el brazo acciona sus motores mediante CAN a 500 kbit/s. La red Wi-Fi conecta al NUC con el supervisor externo y el HMI FactoryTalk Optix. La Fig.~\ref{fig:arch} muestra las fronteras entre control y supervisión.
+El enlace interno NUC--S32K344 utiliza Ethernet y MQTT. La tarjeta S32K344 de la base se denomina Tlaloc; de ahí el prefijo de sus tópicos (\code{tlaloc/*}) y de los paquetes de ROS 2 (\code{tlaloc\_*}). El controlador móvil transmite encoders, IMU y estado, y recibe velocidades de cuerpo. El S32K344 comunica las consignas de rueda a los RoboClaw por serie de paquetes a 38400 Bd. El NUC se comunica con el S32K312 mediante USB serie a 460800 Bd, 8N1; el brazo acciona sus motores mediante CAN a 500 kbit/s. La red Wi-Fi conecta al NUC con el supervisor externo y el HMI FactoryTalk Optix. La Fig.~\ref{fig:arch} muestra las fronteras entre control y supervisión.
 \begin{figure*}[!t]
 \centering
 \resizebox{\textwidth}{!}{%
@@ -223,13 +224,13 @@ El enlace interno NUC--S32K344 utiliza Ethernet y MQTT. El controlador móvil tr
 \draw[flecha] (14.3,-2.8) -- (14.3,-3.6) -- (br.west);
 \draw[flecha] (br) -- node[l, right]{USB, \texttt{\$cmd*HH}} (s312);
 \end{tikzpicture}}
-\caption{Flujo de datos de Tlaloc. Nav2, el acoplamiento (\texttt{ajuste\_mesa}) y el centrado lateral de la rutina publican en \texttt{/cmd\_vel\_nav}; toda orden de movimiento de la base pasa por \texttt{motion\_safety\_gate}, que la reenv\'ia como \texttt{/tlaloc/cmd\_vel\_safe} a \texttt{cmd\_vel\_bridge}.}
+\caption{Flujo de datos del AMR. Nav2, el acoplamiento (\texttt{ajuste\_mesa}) y el centrado lateral de la rutina publican en \texttt{/cmd\_vel\_nav}; toda orden de movimiento de la base pasa por \texttt{motion\_safety\_gate}, que la reenv\'ia como \texttt{/tlaloc/cmd\_vel\_safe} a \texttt{cmd\_vel\_bridge}.}
 \label{fig:arch}
 \end{figure*}
 
 El broker interno Mosquitto corre en el NUC (192.168.50.122); la S32K344 (192.168.50.200) es cliente MQTT sobre lwIP en la red 192.168.50.0/24. La cámara USB se conecta directamente al NUC para evitar las desconexiones observadas con un concentrador. La red Wi-Fi se reserva para supervisión y SSH; el cómputo del AMR se ejecuta a bordo.
 
-La estructura evita depender de la latencia del NUC para cada paso del movimiento articular. Los controladores embebidos ejecutan las consignas y supervisan sus restricciones; ROS 2 decide qué acción realizar y cuándo \cite{ros2}. El broker interno requiere autenticación y control de acceso por tópico. Aunque se documentó un listener TLS, el enlace actual con el microcontrolador y el puente Optix no están cifrados \cite{previo,repo}. Esto debe distinguirse de una arquitectura de seguridad certificada.
+La estructura evita depender de la latencia del NUC para cada paso del movimiento articular. Los controladores embebidos ejecutan las consignas y supervisan sus restricciones; ROS 2 decide qué acción realizar y cuándo \cite{ros2}. El broker interno requiere autenticación y control de acceso por tópico. Aunque se documentó un listener TLS, el enlace actual con el microcontrolador y el puente Optix no están cifrados \cite{previo,repo}.
 
 \section{Modelo cinemático y control de la base}
 \subsection{Cinemática inversa y directa}
@@ -244,7 +245,7 @@ La cinemática directa utiliza la pseudoinversa de $M$. Como $M^TM=\operatorname
 \begin{equation}\label{eq:fkbase}
 \bm{v}_b=\frac{r}{4}\begin{bmatrix}1&1&1&1\\-1&1&1&-1\\-1/L&1/L&-1/L&1/L\end{bmatrix}\bm{\omega}.
 \end{equation}
-Si alguna referencia excede el 25\% de la velocidad obtenida durante el autoajuste, el firmware escala proporcionalmente las cuatro consignas (aproximadamente 0.31 m/s en la rueda más lenta), conservando la dirección del movimiento ideal. Los controladores RoboClaw cierran el lazo de velocidad de los motores; no se atribuye al S32K344 un controlador PID propio ni ganancias que no estén documentadas. En el robot real, la fricción y el deslizamiento lateral violan las hipótesis ideales, lo cual motiva el uso del EKF y del LiDAR.
+Si alguna referencia excede el 25\% de la velocidad obtenida durante el autoajuste, el firmware escala proporcionalmente las cuatro consignas (aproximadamente 0.31 m/s en la rueda más lenta), conservando la dirección del movimiento ideal. El lazo de velocidad de cada motor se cierra en la RoboClaw con las ganancias obtenidas en el autoajuste; el S32K344 solo genera las referencias. En el robot real, la fricción y el deslizamiento lateral violan las hipótesis ideales, lo cual motiva el uso del EKF y del LiDAR.
 
 % PENDIENTE: agregar CAD superior con la geometría y los ejes de las ruedas si se dispone de la imagen.
 
@@ -260,7 +261,7 @@ El firmware dispone de integración por punto medio; en ROS 2 se obtiene odometr
 G_k&=P^-_kH_k^T(H_kP^-_kH_k^T+R_k)^{-1},\\
 \hat{\bm{x}}_k&=\hat{\bm{x}}^-_k+G_k(\bm{z}_k-h(\hat{\bm{x}}^-_k)).
 \end{align}
-Aquí $P$ representa la incertidumbre de estado y $Q,R$ la del proceso y medición, respectivamente. La formulación explica la fusión utilizada, no implica que se haya desarrollado un EKF desde cero. El giroscopio MPU6500 carece de magnetómetro; se observó un sesgo de aproximadamente $-0.001$ rad/s, equivalente a cerca de 4 grados por minuto en reposo; el puente de IMU vuelve a estimar su sesgo cuando las ruedas permanecen detenidas durante 0.5 s. El supervisor de localización exige que las entradas tengan menos de 0.75 s y la salida del EKF menos de 0.5 s; tras una falla requiere 10 ciclos sanos consecutivos antes de volver a habilitar el movimiento.
+Aquí $P$ representa la incertidumbre de estado y $Q,R$ la del proceso y medición, respectivamente. El filtro es el de \code{robot\_localization}; el trabajo propio consistió en seleccionar las variables fusionadas y ajustar las covarianzas. El giroscopio MPU6500 carece de magnetómetro; se observó un sesgo de aproximadamente $-0.001$ rad/s, equivalente a cerca de 4 grados por minuto en reposo; el puente de IMU vuelve a estimar su sesgo cuando las ruedas permanecen detenidas durante 0.5 s. El supervisor de localización exige que las entradas tengan menos de 0.75 s y la salida del EKF menos de 0.5 s; tras una falla requiere 10 ciclos sanos consecutivos antes de volver a habilitar el movimiento.
 
 \subsection{Navegación global y local}
 SLAM Toolbox genera un mapa de ocupación \cite{slam}, mientras que AMCL localiza el robot en dicho mapa con un modelo omnidireccional. Solo el EKF publica la transformación \code{odom} a \code{base\_link}, evitando publicadores duplicados. La cadena TF es \code{map} $\rightarrow$ \code{odom} $\rightarrow$ \code{base\_link}; AMCL corrige la deriva global y el EKF aporta continuidad local. NavFn con A* busca una ruta evitando celdas desconocidas \cite{nav2}; MPPI \cite{mppi} genera comandos locales de tres componentes aprovechando la capacidad holonómica. MPPI evalúa secuencias de control perturbadas sobre un horizonte finito, penalizando trayectorias incompatibles con obstáculos y objetivos. Se ejecuta el primer comando y se vuelve a optimizar con las nuevas mediciones.
@@ -535,7 +536,7 @@ Los productores de movimiento normal publican en \code{/cmd\_vel\_nav}. La compu
 
 \section{Implementación de la celda de manufactura}
 \label{sec:celda_impl}
-La celda integra transporte (Tlaloc), adquisición 3D (UR3/Cognex), procesamiento industrial (PLC), supervisión (Optix) y clasificación prevista (Kinova sobre riel). Cada controlador conserva autoridad sobre sus actuadores. La implementación se documenta a partir de las pruebas de laboratorio \cite{bitacora}, distinguiendo las interfaces verificadas de la operación integral.
+La celda integra transporte (AMR), adquisición 3D (UR3/Cognex), procesamiento industrial (PLC), supervisión (Optix) y clasificación prevista (Kinova sobre riel). Cada controlador conserva autoridad sobre sus actuadores. La implementación se documenta a partir de las pruebas de laboratorio \cite{bitacora}, distinguiendo las interfaces verificadas de la operación integral.
 
 \subsection{Arquitectura de automatización y red industrial}
 La estación integra UR3 CB3 (PolyScope 3.15.5), perfilómetro Cognex In-Sight 3D-L4300, ControlLogix 1756-L71 (Studio 5000), Kinova Gen3 (Kortex), servodrive Delta ASD-A2-0721-E y riel de 3 m. La PC Windows ejecuta FactoryTalk Optix Studio 1.7.5.13 (proyecto \code{Celda\_laboratorio\_MQTT}). La Fig.~\ref{fig:celda_control} delimita los enlaces de la celda.
@@ -550,7 +551,7 @@ La estación integra UR3 CB3 (PolyScope 3.15.5), perfilómetro Cognex In-Sight 3
 % fila 1
 \node[n,fill=blue!8,minimum width=28mm,text width=26mm] (optix) at (0,0) {FactoryTalk Optix\\HMI, broker MQTT, C\#};
 % fila 2
-\node[n] (amr) at (-3.5,-1.6) {Tlaloc (NUC)\\ROS 2};
+\node[n] (amr) at (-3.5,-1.6) {AMR (NUC)\\ROS 2};
 \node[n] (plc) at ( 3.5,-1.6) {ControlLogix\\1756-L71, ST};
 % fila 3
 \node[n] (ur)  at (-3.5,-3.4) {UR3 CB3\\URScript};
@@ -700,7 +701,7 @@ Durante un reinicio manual del controlador, la interrupción de sensores duró 2
 \end{figure}
 
 \subsection{Navegación y acoplamiento en piso}
-Los registros finales reportados en el README del proyecto \cite{repo} corresponden al 2--3 de diciembre de 2026. La Tabla~\ref{tab:resultdock} conserva las lecturas disponibles. Para RECOGER se obtienen errores de 1 a 3 mm; para UR3, de -1 a 3 mm. La magnitud del error angular es inferior a 0.5 grados en los casos registrados. Son residuos medidos por el mismo LiDAR utilizado en el control; no constituyen una medición externa independiente de la pose absoluta.
+Los registros finales reportados en el README del proyecto \cite{repo} corresponden al 2--3 de diciembre de 2026. La Tabla~\ref{tab:resultdock} conserva las lecturas disponibles. Para RECOGER el error longitudinal va de 1 a 3 mm (media 1.6 mm, $s=0.9$ mm); para UR3, de $-1$ a 3 mm (media 1.2 mm, $s=1.7$ mm). El sesgo positivo es compatible con que el ajuste termine en cuanto las lecturas entran en la banda de 3 mm, cuando el robot se aproxima a la mesa desde una distancia mayor que la meta. La magnitud del error angular es inferior a 0.5 grados en los casos registrados. Son residuos medidos por el mismo LiDAR utilizado en el control; no constituyen una medición externa independiente de la pose absoluta.
 \begin{table}[!t]
 \caption{Acoplamiento final según registros del proyecto}\label{tab:resultdock}\centering
 \begin{tabularx}{\columnwidth}{@{}lccY@{}}\toprule
@@ -709,7 +710,7 @@ RECOGER & 0.434 & 0.435--0.437 & -0.47 a -0.07 ($n=5$)\\
 UR3 & 0.382 & 0.381--0.385 & -0.47 a -0.05 ($n=4$)\\\bottomrule
 \end{tabularx}
 \end{table}
-La llegada de Nav2 presentaba errores reportados de 5--8 cm, frente a residuos milimétricos tras el acoplamiento. La comparación justifica el refinamiento local, aunque son magnitudes de naturaleza diferente. En MPPI se reportaron 27 avisos de frecuencia incumplida el 3 de diciembre, con caídas a 5.4--7.2 Hz y una caída a 2 Hz durante procesamiento de cámara y AMCL. Esto indica una limitación de cómputo real; no se afirma cumplimiento temporal determinista.
+La llegada de Nav2 presentaba errores reportados de 5--8 cm, frente a residuos milimétricos tras el acoplamiento. La comparación justifica el refinamiento local, aunque son magnitudes de naturaleza diferente. En MPPI se reportaron 27 avisos de frecuencia incumplida el 3 de diciembre, con caídas a 5.4--7.2 Hz y una caída a 2 Hz durante procesamiento de cámara y AMCL. El controlador local trabaja, por tanto, cerca del límite de cómputo del NUC.
 
 \subsection{Percepción: costo y consistencia geométrica}
 La prueba de visión sobre 18 disparos reales se resume en la Tabla~\ref{tab:vision}. Con el tamaño de separación final se eliminaron los errores de detección observados en esa muestra, incluyendo dos cuadros de mesa vacía correctamente rechazados. Antes del cambio, tres tomas seleccionaron la cinta y dos generaron falsos positivos. Sin alineación el procesamiento fue mucho más rápido, pero perdió robustez ante el desplazamiento del robot (error reportado de hasta 20 mm); ECC absorbe alrededor del 95\% del tiempo de visión. El costo de la alineación es aceptable frente al movimiento del brazo, de aproximadamente 10 s por pose.
@@ -752,6 +753,7 @@ El principal cuello de botella reportado es el movimiento del brazo, especialmen
 % PENDIENTE: fotogramas del ciclo completo (o enlace al video).
 
 \subsection{Síntesis de alcance y evidencia}
+La Tabla~\ref{tab:evidence} relaciona cada objetivo de la Sección~\ref{sec:intro} con la evidencia que lo respalda y con lo que quedó sin medir. Los objetivos del AMR cuentan con registros en piso; los de la celda se validaron por interfaces, no como ciclo integral.
 \begin{table}[!t]
 \caption{Correspondencia entre objetivos y evidencia disponible}\label{tab:evidence}\centering
 \begin{tabularx}{\columnwidth}{@{}p{0.37\columnwidth}Y@{}}\toprule
@@ -790,8 +792,8 @@ Para reproducir la celda, respaldar proyecto Optix (NetLogic/drivers), programa 
 \caption{Material complementario para la entrega}\label{tab:links}\centering
 \begin{tabularx}{\columnwidth}{@{}p{0.40\columnwidth}Y@{}}\toprule
 Recurso & Acceso \\\midrule
-Código fuente y README & \href{https://github.com/begorbgi/tlaloc-celda-autonoma}{\code{github.com/begorbgi/tlaloc-celda-autonoma}}\\
-Video corto de demostración & \pendiente{YouTube, 30 s}\\
+Código fuente y README & \url{https://github.com/begorbgi/tlaloc-celda-autonoma}\\
+Video corto de demostración (30 s, ciclo real acelerado) & \href{https://github.com/begorbgi/tlaloc-celda-autonoma/blob/main/demo_30s.mp4}{\code{demo\_30s.mp4} en el repositorio}\\
 Video del ciclo completo & \pendiente{YouTube o SharePoint}\\
 Datos de banco, scripts y gráficas & \href{https://github.com/begorbgi/tlaloc-celda-autonoma/tree/main/pruebas}{Carpeta \code{pruebas/}}\\
 Electrónica y diagrama de alimentación & \href{https://github.com/begorbgi/tlaloc-celda-autonoma/tree/main/electronica}{Carpeta \code{electronica/}}\\\bottomrule
@@ -809,7 +811,7 @@ Juan Pablo Angulo Díaz & HMI FactoryTalk Optix, integración MQTT, comunicació
 Rosalía Begoña Gutiérrez Ize & Electrónica y alimentación del AMR (motores, encoders, IMU, paro de emergencia); firmware de la base en el S32K344 (v28--v32); comunicación MQTT entre el AMR y la NUC y puentes ROS 2; mapeo, localización, EKF y navegación con Nav2; acoplamiento con LiDAR; rutina integradora y pruebas de banco.\\
 Jorge Eduardo Lerma Álvarez & Diseño mecánico de la plataforma móvil.\\
 Héctor Manuel Salazar Franco & Diseño mecánico del brazo y firmware de cinemática, colisiones, homing y pinza.\\
-Adriana Lizeth González Jiménez & Cámara, calibración, detección por triangulación y pinza.\\\bottomrule
+Adriana Lizeth González Jiménez & Cámara, calibración intrínseca, detección de la pieza, triangulación de dos vistas, pinza y desarrollo de detección por color.\\\bottomrule
 \end{tabularx}
 \end{table}
 
@@ -820,7 +822,7 @@ Se utilizó Claude Code (Anthropic) como apoyo para revisar registros del robot 
 
 \bibitem{previo} Equipo del proyecto, ``Cyber-physical systems: mobile manipulation and inspection cell,'' informe técnico intermedio, archivo \code{main.md} de \emph{CyberphisicsSystems.zip}, 2026.
 
-\bibitem{repo} Equipo 3, ``Tlaloc: celda autónoma de recoger y entregar,'' README, código fuente, configuraciones y evidencia de \emph{Team\_3\_Final\_Project}, diciembre de 2026. Repositorio de entrega: \url{https://github.com/begorbgi/tlaloc-celda-autonoma}.
+\bibitem{repo} Equipo 3, ``Celda autónoma de recoger y entregar con un manipulador móvil omnidireccional,'' README, código fuente, configuraciones y evidencia de \emph{Team\_3\_Final\_Project}, diciembre de 2026. Repositorio de entrega: \url{https://github.com/begorbgi/tlaloc-celda-autonoma}.
 
 \bibitem{ros2}
 S.~Macenski, T.~Foote, B.~Gerkey, C.~Lalancette y W.~Woodall, ``Robot Operating System 2: Design, architecture, and uses in the wild,'' \emph{Science Robotics}, vol.~7, no.~66, eabm6074, 2022.

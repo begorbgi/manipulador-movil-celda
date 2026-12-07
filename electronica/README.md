@@ -1,8 +1,10 @@
-# Electrónica del AMR Tlaloc
+# Electrónica del AMR
 
 Esta carpeta documenta cómo está conectada la base móvil: la alimentación, los controladores de motor, los sensores, el paro de emergencia y la red. La foto original del diagrama está en `diagrama_alimentacion_pizarron.png` y su transcripción literal en `LEEME.md`.
 
 Responsable: Rosalía Begoña Gutiérrez Ize.
+
+En esta documentación, *Tlaloc* es la tarjeta NXP S32K344 que controla la base; el robot completo se llama simplemente AMR.
 
 ![Diagrama del pizarrón](diagrama_alimentacion_pizarron.png)
 

@@ -67,7 +67,7 @@ status: consolidado-con-datos-pendientes
 
 ## 2. Chasis del AMR
 
-![Ensamble del chasis mecanum](Evidencia/CAD_AMR_chasis.png)
+*(La captura del ensamble del chasis no se incluye en el repositorio; el render del conjunto está en [`../docs/fotos/CAD_render_AMR_brazo.png`](../docs/fotos/CAD_render_AMR_brazo.png).)*
 
 ### Dimensiones y construcción
 
@@ -99,7 +99,7 @@ La huella exterior medida (630 × 507 mm) es próxima a la configuración de Nav
 
 ## 3. Ruedas mecanum y transmisión
 
-![Rueda mecanum en SolidWorks](Evidencia/CAD_rueda_mecanum_medicion.png)
+![Rueda mecanum en SolidWorks](../docs/fotos/CAD_rueda_mecanum_medicion.png)
 
 ### Geometría, materiales y fabricación
 
@@ -184,9 +184,9 @@ $$
 
 ## 5. Brazo robótico de 4 GDL
 
-![Ensamble del AMR con brazo montado](Evidencia/CAD_AMR_brazo_montado.png)
+![Ensamble del AMR con brazo montado](../docs/fotos/CAD_render_AMR_brazo.png)
 
-![Cotas del brazo](Evidencia/CAD_brazo_cotas.png)
+![Cotas del brazo](../docs/fotos/CAD_brazo_cotas.png)
 
 ### Construcción y dimensiones
 
@@ -245,7 +245,7 @@ Convención angular: `theta_i = signo_dh(i) * q_i + theta_off(i)`. El valor `a4 
 
 ## 6. Gripper y TCP
 
-![Cota CAD del gripper](Evidencia/CAD_gripper_TCP.png)
+![Cota CAD del gripper](../docs/fotos/CAD_gripper_TCP_279mm.png)
 
 | Parámetro | Valor |
 |---|---|
@@ -270,7 +270,7 @@ El TCP es el **centro de agarre** cuando la pinza está abierta para un objeto d
 
 ### Archivos del modelo actualizado
 
-La fuente de referencia es **[Actualizacion_gripper.zip](Fuentes/Actualizacion_gripper.zip)**, que incluye:
+La fuente de referencia es **`Actualizacion_gripper.zip`** (su contenido está en [`modelo_dinamico_pinza/`](modelo_dinamico_pinza/)), que incluye:
 
 - `datos_dinamicos_cobot.m`: parámetros DH, masas, centros de gravedad y tensores de inercia.
 - `par_cobot.m`: dinámica inversa tipo Newton–Euler; devuelve pares de salida en N·m.
@@ -391,14 +391,13 @@ No se infiere el **par pico de cada articulación** a partir de una corriente to
 
 ### Archivos originales incluidos en esta carpeta Obsidian
 
-1. **[Evidencia Fotográfica Materiales (PDF)](Fuentes/Evidencia_Fotografica_Materiales.pdf)**: lista de RoboClaw, motorreductor Chihai, balero SHF14, NXP y GIM8108-48. La tabla del GIM8108-48 está en la **página 6**.
-2. **[Actualizacion_gripper.zip](Fuentes/Actualizacion_gripper.zip)**: modelo dinámico más reciente, trayectoria y scripts del brazo con gripper.
-3. Capturas CAD en la carpeta `Evidencia/`:
-   - [Chasis del AMR](Evidencia/CAD_AMR_chasis.png)
-   - [AMR con brazo](Evidencia/CAD_AMR_brazo_montado.png)
-   - [Medición de la rueda mecanum](Evidencia/CAD_rueda_mecanum_medicion.png)
-   - [Cotas del brazo](Evidencia/CAD_brazo_cotas.png)
-   - [Gripper y cota TCP](Evidencia/CAD_gripper_TCP.png)
+1. **Evidencia Fotográfica Materiales (PDF interno del equipo, no incluido)**: lista de RoboClaw, motorreductor Chihai, balero SHF14, NXP y GIM8108-48. La tabla del GIM8108-48 está en la **página 6**.
+2. **`Actualizacion_gripper.zip`** (su contenido está en [`modelo_dinamico_pinza/`](modelo_dinamico_pinza/)): modelo dinámico más reciente, trayectoria y scripts del brazo con gripper.
+3. Capturas CAD (en `../docs/fotos/`):
+   - [AMR con brazo](../docs/fotos/CAD_render_AMR_brazo.png)
+   - [Medición de la rueda mecanum](../docs/fotos/CAD_rueda_mecanum_medicion.png)
+   - [Cotas del brazo](../docs/fotos/CAD_brazo_cotas.png)
+   - [Gripper y cota TCP](../docs/fotos/CAD_gripper_TCP_279mm.png)
 
 ### Referencias de fabricante que figuraban en la documentación aportada
 

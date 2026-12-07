@@ -1,6 +1,6 @@
 # Tlaloc base firmware: NXP S32K344
 
-This firmware runs on the Tlaloc mobile base. The ROS 2 package `tlaloc_mqtt_bridge` talks to it
+This firmware runs on Tlaloc, the NXP S32K344 board of the mobile base. The ROS 2 package `tlaloc_mqtt_bridge` talks to it
 over MQTT on the robot's internal Ethernet network.
 
 ## What it does (current version: v32, 1-Dec-2026)

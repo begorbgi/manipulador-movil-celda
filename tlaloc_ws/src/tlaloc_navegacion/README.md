@@ -1,6 +1,6 @@
 # tlaloc_navegacion
 
-Mapeo, navegación y misión del AMR mecanum **Tlaloc** (ROS 2 Jazzy, NUC7i5).
+Mapeo, navegación y misión del AMR mecanum (la tarjeta S32K344 de la base se llama Tlaloc) (ROS 2 Jazzy, NUC7i5).
 
 | Archivo | Qué es |
 |---|---|

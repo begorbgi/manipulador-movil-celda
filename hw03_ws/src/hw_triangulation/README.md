@@ -18,7 +18,7 @@ en el marco de la camara para que un robot la use despues.
 | Camara | Logitech Brio 100, 1280x720 MJPG 30 FPS, publicada por `hw03_camera` | real |
 | Origen | La camara en la **toma 1** es el origen hipotetico `(0, 0, 0)` con rotacion identidad | supuesto |
 | Toma 2 | **Montaje final (30-11-2026):** el robot sube/baja la camara (inclinada ~34° bajo la horizontal) **sin girarla** → base con componentes en y y z del marco optico (ver §3.3) | supuesto |
-| Base (`baseline_m`) | `[0.00335, −0.08098, −0.05644]` m, rotacion `[−0.025, −0.262, 0.045]`° (fondo A → fondo B, poses TCP z 597 → 697 mm) | **medida 30-11** |
+| Base (`baseline_m`) | `[0.00238, −0.08904, −0.04438]` m, rotacion `[−0.150, −0.190, 0.038]`° (fondo A → fondo B), RMS 0.38 mm. La medicion anterior del 30-11 era `[0.00335, −0.08098, −0.05644]` m | **medida 2-12 (final)** |
 | Fondos | Uno por toma (`background_per_shot: true`): pose A y pose B | — |
 | Alineacion | Cada toma se alinea con el fondo de su pose (`align.*`, `pipeline.py`): corrige el cambio de inclinacion entre visitas del robot (hasta ~0.5°, 0–13 px) | medido 30-11 |
 | Punto (pieza final) | `centroid_method: plate_quad` = cruce de diagonales de la placa superior | medido 30-11 |
@@ -377,13 +377,16 @@ marco de la toma 1. Mover la camara hacia **su derecha** (+x optico) da
 `bx > 0`; hacia su izquierda, `bx < 0`. Un signo incorrecto da Z negativa
 (rechazo "detras de la camara").
 
-## 5. Pendientes
+## 5. Estado final (3 de diciembre de 2026)
 
-* Prueba en vivo en la NUC con esta version (alineacion + `plate_quad`).
-* `distance_m` / `object_height_m` solo los usa la prueba de reflejo del
-  detector; ajustarlos a la pieza final (~0.57 m y su altura real).
-* Volver a medir la base si cambian las poses A/B o el soporte de la camara.
-* Transformada camara → gripper: **NO DEFINIDA y no implementada**. La
-  distancia camara-gripper y la geometria del gripper aun no se conocen; el
-  resultado esta en `camera_optical_frame`. Hay un bloque PLACEHOLDER
-  comentado al final de `config/triangulation.yaml` que el nodo no lee.
+* **Probado en vivo en la NUC** con alineacion ECC + `plate_quad` y `separar_ksize` 15:
+  18 disparos reales, 474 ms (toma A) / 436 ms (toma B) de media y 0 detecciones
+  erroneas (ver el README principal, seccion de vision).
+* **Camara → gripper:** no se calibro una transformada mano-ojo de 6 GDL. La rutina
+  (`tlaloc_navegacion/rutina.py`) usa una **referencia diferencial**: guarda el punto
+  triangulado con la pieza en su posicion ensenada (`maps/rutina_calib.yaml`) y corrige
+  el agarre con la diferencia, rotada 9.7 grados y con el cabeceo de la camara de 29.3
+  grados. El bloque PLACEHOLDER de `config/triangulation.yaml` sigue sin usarse.
+* `distance_m` / `object_height_m` solo los usa la prueba de reflejo del detector.
+* Si cambian las poses A/B o el soporte de la camara hay que volver a medir la base
+  (`ros2 run hw_triangulation measure_baseline`, §3.3) y la referencia de agarre.
