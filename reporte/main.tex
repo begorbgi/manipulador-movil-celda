@@ -1,12 +1,13 @@
 %% Reporte unificado: main.tex + bare_jrnl.tex
 %% Equipo 3 — Programación para Robótica — diciembre de 2026.
+%% Formato IEEE de conferencia (IEEEtran, opción conference), como el artículo ICCAE.
 %% Compilar con pdfLaTeX (modo de compilación Normal, no Draft).
 %% Las imágenes van en figs/. figs/01_robot.png y figs/gripper_TPU.png se
 %% conservan del proyecto de Overleaf; si faltan, se muestra un recuadro.
 %% PENDIENTE: enlace al video del ciclo completo (Tabla de material complementario).
 %% Versión final: une las versiones -2 (AMR) y -3 (AMR + celda).
 %% "Tlaloc" es solo el nombre de la tarjeta S32K344 de la base, no del robot.
-\documentclass[journal]{IEEEtran}
+\documentclass[conference]{IEEEtran}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[spanish,es-nodecimaldot,es-noquoting,es-tabla]{babel}
@@ -38,12 +39,44 @@
 % Incluye la imagen si existe; si no, deja un recuadro con el nombre del archivo.
 \newcommand{\figopc}[2]{\IfFileExists{#2}{\includegraphics[#1]{#2}}%
  {\fbox{\parbox[c][2.6cm][c]{0.28\columnwidth}{\centering\scriptsize Falta\\\texttt{\detokenize{#2}}}}}}
+\makeatletter
+\newcommand{\linebreakand}{\end{@IEEEauthorhalign}\hfill\mbox{}\par\mbox{}\hfill\begin{@IEEEauthorhalign}}
+\makeatother
 \begin{document}
 \title{Diseño e integración de un manipulador móvil omnidireccional para el transporte autónomo de piezas en una celda de inspección industrial}
-\author{Juan~Pablo~Angulo~Díaz, Rosalía~Begoña~Gutiérrez~Ize, Jorge~Eduardo~Lerma~Álvarez,\\ Héctor~Manuel~Salazar~Franco y Adriana~Lizeth~González~Jiménez%
-\thanks{J.~P. Angulo Díaz (A01743162), R.~B. Gutiérrez Ize (A00572570), J.~E. Lerma Álvarez (A01643511), H.~M. Salazar Franco (A00573226) y A.~L. González Jiménez (A01645145) integran el Equipo 3, Tecnológico de Monterrey, Campus Guadalajara. Concentración en Sistemas Ciberfísicos. Proyecto final de Programación para Robótica, diciembre de 2026. Código, firmware, datos y documentación: \repo.}}
-\markboth{Proyecto final de Programación para Robótica --- Equipo 3, diciembre de 2026}{Manipulador móvil omnidireccional para transporte de piezas}
+\author{%
+\IEEEauthorblockN{Juan Pablo Angulo Díaz}
+\IEEEauthorblockA{\textit{Escuela de Ingeniería y Ciencias}\\
+\textit{Tecnológico de Monterrey}\\
+Guadalajara, México\\
+A01743162@tec.mx}
+\and
+\IEEEauthorblockN{Rosalía Begoña Gutiérrez Ize}
+\IEEEauthorblockA{\textit{Escuela de Ingeniería y Ciencias}\\
+\textit{Tecnológico de Monterrey}\\
+Guadalajara, México\\
+A00572570@tec.mx}
+\and
+\IEEEauthorblockN{Jorge Eduardo Lerma Álvarez}
+\IEEEauthorblockA{\textit{Escuela de Ingeniería y Ciencias}\\
+\textit{Tecnológico de Monterrey}\\
+Guadalajara, México\\
+A01643511@tec.mx}
+\linebreakand
+\IEEEauthorblockN{Héctor Manuel Salazar Franco}
+\IEEEauthorblockA{\textit{Escuela de Ingeniería y Ciencias}\\
+\textit{Tecnológico de Monterrey}\\
+Guadalajara, México\\
+A00573226@tec.mx}
+\and
+\IEEEauthorblockN{Adriana Lizeth González Jiménez}
+\IEEEauthorblockA{\textit{Escuela de Ingeniería y Ciencias}\\
+\textit{Tecnológico de Monterrey}\\
+Guadalajara, México\\
+A01645145@tec.mx}
+}
 \maketitle
+{\let\thefootnote\relax\footnotetext{Proyecto final de Programación para Robótica, Concentración en Sistemas Ciberfísicos, diciembre de 2026. Código, firmware, datos y documentación: \repo.}}
 \begin{abstract}
 Se presenta el diseño e integración de un robot móvil autónomo (AMR) de cuatro ruedas mecanum con un manipulador de cuatro grados de libertad y una cámara web monocular montada en la pinza. El sistema automatiza la recolección de una pieza de aluminio, su transporte y entrega a una estación UR3, y el retorno del AMR a su posición inicial. La integración de la celda incorpora un UR3 con perfilómetro Cognex, un PLC ControlLogix, FactoryTalk Optix y un Kinova sobre riel lineal para la clasificación prevista; se verificaron interfaces de adquisición y transferencia de coordenadas. La arquitectura distribuye el control entre dos microcontroladores NXP S32K y una computadora Intel NUC con ROS 2 Jazzy; incorpora odometría, fusión sensorial, navegación omnidireccional, alineación con LiDAR y triangulación de dos vistas para corregir el agarre. La ejecución integra una máquina de estados y mecanismos de inhibición del movimiento ante fallas. En los registros del 2 y 3 de diciembre se reportan errores de acoplamiento longitudinal de hasta 3 mm y angulares inferiores a 0.5 grados. Una comparación de dos estimaciones de una pieza inmóvil presentó diferencias de 0.2 mm en el eje horizontal de cámara y 1.1 mm en profundidad. En banco sin carga, la base respondió en $97\pm20$ ms; el intervalo de detención desde la recepción del estado de paro de emergencia fue de 0.11 s. Se documentó un ciclo completo de 568 s. Los resultados demuestran la ejecución del ciclo de transporte en el entorno preparado, sin establecer una tasa de éxito general, exactitud absoluta de manipulación ni desempeño de la celda completa de inspección y clasificación.
 \end{abstract}
@@ -52,7 +85,7 @@ Sistemas ciberfísicos, robótica móvil, cinemática mecanum, manipulación, RO
 \end{IEEEkeywords}
 
 \section{Introducción}\label{sec:intro}
-\IEEEPARstart{L}{a} coordinación de robots de transporte, manipulación e inspección constituye un problema de integración de sistemas ciberfísicos: no basta con desplazar una plataforma hacia una coordenada, sino que el robot debe estimar su estado, identificar la posición de una pieza y ejecutar una transferencia físicamente viable. En una celda de manufactura, la incertidumbre en la localización de la base se transmite al manipulador y puede impedir la toma de la pieza, aunque el navegador declare alcanzada la meta.
+La coordinación de robots de transporte, manipulación e inspección constituye un problema de integración de sistemas ciberfísicos: no basta con desplazar una plataforma hacia una coordenada, sino que el robot debe estimar su estado, identificar la posición de una pieza y ejecutar una transferencia físicamente viable. En una celda de manufactura, la incertidumbre en la localización de la base se transmite al manipulador y puede impedir la toma de la pieza, aunque el navegador declare alcanzada la meta.
 
 El reto aborda este problema mediante un manipulador móvil (MOMA, \emph{mobile manipulator}) desarrollado por el equipo. La celda general incorpora además un UR3 con perfilómetro Cognex 3D-L4300 y un Kinova Gen3 sobre un riel de 3 m para la clasificación de piezas \cite{previo}. El trabajo caracteriza el subsistema móvil y documenta la implementación de las interfaces de la celda de inspección y clasificación. Se distingue la demostración del ciclo de transporte de la validación de las distintas interfaces industriales, sin atribuir a la celda resultados de calidad o productividad no medidos.
 
@@ -774,7 +807,7 @@ Celda completa & Disparo Cognex, TCP, transferencia PLC y transformación probad
 \subsection{Validación de interfaces industriales}
 Las pruebas confirmaron TCP UR3/Cognex y Optix/Cognex, disparo de adquisición, transmisión de coordenadas al PLC, MQTT NUC--Optix, comunicación Kinova y visualización de coordenadas transformadas. No se verificaron la exactitud del ajuste, el movimiento físico integral del Kinova, el posicionamiento del riel ni la calidad de clasificación.
 
-La principal contribución es la integración de distintos niveles de retroalimentación: Nav2 aproxima la plataforma, el LiDAR reduce errores longitudinales y angulares, la cámara corrige el desplazamiento residual de la pieza y la verificación del agarre condiciona el avance. El diseño combina algoritmos establecidos con firmware, interfaces y secuencias propias. Las cifras de los registros NUC se reproducen del README; el archivo entregado contiene el código de benchmark y un resultado JSON, pero no los registros completos de navegación citados en él. Por ello las estadísticas agregadas se presentan como resultados reportados por el equipo, sin reconstruir artificialmente series temporales ni inferir intervalos de confianza.
+La principal contribución es la integración de distintos niveles de retroalimentación: Nav2 aproxima la plataforma, el LiDAR reduce errores longitudinales y angulares, la cámara corrige el desplazamiento residual de la pieza y la verificación del agarre condiciona el avance. El diseño combina algoritmos establecidos con firmware, interfaces y secuencias propias. Las cifras de navegación provienen de los registros de la NUC resumidos en el README del proyecto \cite{repo}.
 
 \section{Limitaciones y trabajo futuro}
 La operación depende de un mapa previo, una zona de arranque conocida y referencias de visión asociadas al montaje de cámara y la iluminación. Un desplazamiento manual de la base puede requerir reinicializar AMCL; un golpe en la cámara exige recalibración (aproximadamente cinco minutos en la corrida del 3 de diciembre). La sustracción de fondo no distingue semánticamente la pieza de otros objetos. La cámara estima una corrección diferencial y no dispone de una calibración mano--ojo completa. El acoplamiento solo mide distancia y ángulo respecto a la mesa. El ajuste del control a baja velocidad, la lectura de batería por ADC y la tabla de pines para una tarjeta impresa permanecen pendientes.
@@ -808,6 +841,7 @@ Electrónica y diagrama de alimentación & \href{https://github.com/begorbgi/man
 % Verificar permisos de lectura usando sesión sin acceso de propietario antes de entregar.
 
 \section*{Contribuciones del equipo}
+La Tabla~\ref{tab:team} resume las responsabilidades principales de cada integrante.
 \begin{table}[!t]
 \caption{Responsabilidades principales de los integrantes}\label{tab:team}\centering
 \begin{tabularx}{\columnwidth}{@{}p{0.42\columnwidth}Y@{}}\toprule
