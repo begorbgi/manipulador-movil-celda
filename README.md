@@ -13,7 +13,7 @@
 > | [`seguridad_mqtt_tls/`](seguridad_mqtt_tls/) | Broker con TLS, usuarios y ACL, y su guía de pruebas |
 > | [`vision_ml/`](vision_ml/) | Detector de personas con MobileNet-SSD (tarea previa) |
 > | [`maps/`](maps/), [`scripts/`](scripts/), [`tools/`](tools/) | Mapa y zonas, arranque del sistema, herramientas |
-> | [`docs/`](docs/) | Fotos, CAD, mapa y tomas de la cámara |
+> | [`docs/`](docs/) | Fotos, mapa y tomas de la cámara; CAD final del AMR en SolidWorks en [`docs/AMR_CADFinal/`](docs/AMR_CADFinal/) (ensamble `AMR.SLDASM`) y el mismo conjunto comprimido en `docs/AMR_Finalv1.zip` |
 > | [`reporte/`](reporte/) | Reporte final en LaTeX (IEEE) |
 >
 > Licencia MIT (ver `LICENSE`). El código de terceros (lwIP, drivers de NXP) conserva su propia licencia.
@@ -584,7 +584,7 @@ pose invalid 0.6 s after the last message and the base stayed blocked.
 
 The full wiring is documented in [`electronica/`](electronica/). In short: LiPo 6S → 40 A fuse →
 anti-spark → distribution block → two RoboClaw drivers (addresses 128 and 129), NUC converter (5 A),
-24→5 V regulator for the Omron encoders (2 A), battery divider to the ADC (1 A) and the arm at 24 V.
+24→5 V regulator for the Omron encoders (2 A), battery divider to the ADC (1 A) and the arm at 24 V (2 A).
 The e-stop has two contacts: NO to the RoboClaw S3 input (hardware stop of the motors) and NC to PTE23
 on the S32K344 (read with 20 ms debounce and published in `tlaloc/status`). The ADC battery reading
 is not valid yet (missing bottom resistor or ground of the divider), so firmware v32 falls back to the
@@ -766,7 +766,8 @@ Team_3_Final_Project/
 ├── seguridad_mqtt_tls/            Mosquitto with TLS + users + ACL, install script and tests
 ├── vision_ml/                     earlier person detector (MobileNet-SSD + OpenVINO)
 ├── reporte/                       final IEEE report (LaTeX source and figures)
-└── docs/                          photos, CAD captures, map, annotated shots A/B, example result
+└── docs/                          photos, map, annotated shots A/B, example result;
+                                   AMR_CADFinal/ = final SolidWorks CAD of the base (open AMR.SLDASM)
 ```
 
 No `build/`, `install/`, `log/` or `Debug_*` build output, no bags, and no real credentials are included (the MQTT password is a placeholder, see §1.6). The final system does not use a

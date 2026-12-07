@@ -18,7 +18,7 @@ flowchart LR
   BOR --> F5["Fusible 5 A"] --> CNUC["Convertidor"] --> NUC["Intel NUC"]
   BOR --> F2["Fusible 2 A"] --> RED["Reductor 24→5 V"] --> ENC["4 encoders Omron"]
   BOR --> F1["Fusible 1 A"] --> DIV["Divisor 100k/10k"] -->|PTA13, J4 pin 5| MCU["NXP S32K344"]
-  BOR -->|24 V, fusible 1 A| ARM["Brazo 4 GDL"]
+  BOR --> FARM["Fusible 2 A"] -->|24 V| ARM["Brazo 4 GDL"]
   NUC -->|USB: alimentación y consola| MCU
   MCU -->|I2C PTC6/PTC7, 3.3 V| IMU["IMU MPU6500"]
   ENC --> MCU
@@ -41,7 +41,7 @@ Todas las tierras son comunes: divisor, reductor, convertidor de la NUC, B− de
 | NUC | Fusible de 5 A | Convertidor de la NUC |
 | Encoders | Fusible de 2 A | Reductor de 24 a 5 V para los 4 Omron |
 | Medición de batería | Fusible de 1 A | Divisor 100 kΩ / 10 kΩ hacia el ADC |
-| Brazo | Fusible de 1 A (reportado) | Brazo de 4 GDL a 24 V |
+| Brazo | Fusible de 2 A | Brazo de 4 GDL a 24 V |
 
 La tarjeta S32K344 se alimenta por USB desde la NUC, y la IMU se alimenta desde la tarjeta.
 

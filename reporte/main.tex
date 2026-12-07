@@ -104,7 +104,7 @@ LiPo 6S, paro físico & Alimentación y mecanismos locales de inhibición.\\\bot
 La base utiliza dos RoboClaw de dos motores cada una (direcciones 128 y 129), configuradas en Motion Studio. Las velocidades máximas QPPS se obtuvieron mediante autoajuste con el robot armado (8250 y 9240 en las ruedas traseras); el \emph{serial timeout} es aproximadamente 0.5 s. Cada motor entrega 4270 cuentas por vuelta y cada encoder Omron 2000; se reasignaron los cuatro encoders al cambiar la orientación física de las ruedas a configuración X.
 
 \subsection{Alimentación, electrónica y paro físico}
-La batería LiPo 6S alimenta la bornera de distribución mediante fusible de 40 A y antichispa. De ella salen las ramas de las RoboClaw, el convertidor del NUC (fusible de 5 A), el reductor 24--5 V de encoders (2 A), el divisor de batería (1 A) y el brazo de 24 V. Todas las tierras son comunes. El S32K344 se alimenta por USB desde el NUC y la IMU se conecta por I$^2$C a PTC6/PTC7. El paro tiene dos contactos: uno actúa en S3 de las RoboClaw y el otro, normalmente cerrado, se lee en PTE23 con antirrebote de 20 ms. Así, el paro de los motores no depende de ROS 2.
+La batería LiPo 6S alimenta la bornera de distribución mediante fusible de 40 A y antichispa. De ella salen las ramas de las RoboClaw, el convertidor del NUC (fusible de 5 A), el reductor 24--5 V de encoders (2 A), el divisor de batería (1 A) y el brazo de 24 V (2 A). Todas las tierras son comunes. El S32K344 se alimenta por USB desde el NUC y la IMU se conecta por I$^2$C a PTC6/PTC7. El paro tiene dos contactos: uno actúa en S3 de las RoboClaw y el otro, normalmente cerrado, se lee en PTE23 con antirrebote de 20 ms. Así, el paro de los motores no depende de ROS 2.
 
 La medición de batería mediante ADC PTA13 y divisor de 100 k$\Omega$/10 k$\Omega$ sustituyó al INA226, pero presenta saturación (aproximadamente 37 V aparentes), por lo que no se considera válida. El firmware v32 usa el voltaje reportado por la RoboClaw como respaldo (unos 25.1 V) y publica la fuente del dato. La Fig.~\ref{fig:elec} resume el diseño eléctrico documentado.
 
@@ -127,7 +127,7 @@ La medición de batería mediante ADC PTA13 y divisor de 100 k$\Omega$/10 k$\Ome
 \node[b] (f1)   at (3.2,-1.7)  {Fusible 1~A};
 \node[b] (f5)   at (6.4,-1.7)  {Fusible 5~A};
 \node[b] (f2)   at (9.6,-1.7)  {Fusible 2~A};
-\node[b] (farm) at (12.8,-1.7) {Fusible 1~A};
+\node[b] (farm) at (12.8,-1.7) {Fusible 2~A};
 % fila 2
 \node[b] (mot)  at (0,-3.1)    {4 motores\\(M1 y M2 por RoboClaw)};
 \node[b] (div)  at (3.2,-3.1)  {Divisor\\100~k$\Omega$/10~k$\Omega$};
