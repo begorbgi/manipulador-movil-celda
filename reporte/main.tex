@@ -28,6 +28,11 @@
 \usepackage[hidelinks]{hyperref}
 \newcommand{\code}[1]{\texttt{#1}}
 \newcommand{\pendiente}[1]{\textcolor{blue!65!black}{\textbf{[PENDIENTE: #1]}}}
+% Ajustes de estilo IEEE con babel en español
+\addto\captionsspanish{\renewcommand{\figurename}{Fig.}}
+\renewcommand{\IEEEkeywordsname}{Palabras clave}
+\usepackage{etoolbox}
+\AtBeginEnvironment{table}{\footnotesize}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \renewcommand{\arraystretch}{1.10}
 % Incluye la imagen si existe; si no, deja un recuadro con el nombre del archivo.
@@ -35,8 +40,8 @@
  {\fbox{\parbox[c][2.6cm][c]{0.28\columnwidth}{\centering\scriptsize Falta\\\texttt{\detokenize{#2}}}}}}
 \begin{document}
 \title{Diseño e integración de un manipulador móvil omnidireccional para el transporte autónomo de piezas en una celda de inspección industrial}
-\author{Juan Pablo Angulo Díaz, A01743162; Rosalía Begoña Gutiérrez Ize, A00572570;\\ Jorge Eduardo Lerma Álvarez, A01643511; Héctor Manuel Salazar Franco, A00573226;\\ y Adriana Lizeth González Jiménez, A01645145%
-\thanks{Equipo 3, Tecnológico de Monterrey, Campus Guadalajara. Concentración en Sistemas Ciberfísicos. Proyecto final de Programación para Robótica, diciembre de 2026. Código, firmware, datos y documentación: \repo.}}
+\author{Juan~Pablo~Angulo~Díaz, Rosalía~Begoña~Gutiérrez~Ize, Jorge~Eduardo~Lerma~Álvarez,\\ Héctor~Manuel~Salazar~Franco y Adriana~Lizeth~González~Jiménez%
+\thanks{J.~P. Angulo Díaz (A01743162), R.~B. Gutiérrez Ize (A00572570), J.~E. Lerma Álvarez (A01643511), H.~M. Salazar Franco (A00573226) y A.~L. González Jiménez (A01645145) integran el Equipo 3, Tecnológico de Monterrey, Campus Guadalajara. Concentración en Sistemas Ciberfísicos. Proyecto final de Programación para Robótica, diciembre de 2026. Código, firmware, datos y documentación: \repo.}}
 \markboth{Proyecto final de Programación para Robótica --- Equipo 3, diciembre de 2026}{Manipulador móvil omnidireccional para transporte de piezas}
 \maketitle
 \begin{abstract}
@@ -56,7 +61,7 @@ La solución integra navegación global, acoplamiento local y corrección visual
 \subsection{Objetivos y criterios de validación}
 Los objetivos específicos son: (i) desarrollar un modelo cinemático de la base y el brazo compatible con sus geometrías físicas; (ii) implementar navegación y estacionamiento con retroalimentación sensorial; (iii) estimar el desplazamiento de una pieza mediante visión y corregir su agarre; (iv) integrar control embebido, ROS 2 y mensajería MQTT; (v) caracterizar el desempeño con registros experimentales; y (vi) integrar adquisición 3D, transformación de coordenadas y supervisión industrial para la clasificación. Se distinguen resultados de banco, pruebas de visión y ejecución integral del AMR. El software final y el informe técnico previo constituyen las fuentes primarias \cite{repo,previo}.
 
-\begin{figure}[h]
+\begin{figure}[!t]
 \centering
 \includegraphics[width=0.32\columnwidth,height=3.0cm,keepaspectratio]{figs/robot.jpg}\hfill
 \figopc{width=0.32\columnwidth,height=3.0cm,keepaspectratio}{figs/01_robot.png}\hfill
@@ -72,7 +77,7 @@ Los objetivos específicos son: (i) desarrollar un modelo cinemático de la base
 \subsection{Flujo de material y alcance}
 Las mesas de RECOGER y UR3 están separadas unos 8 m. La pieza de aluminio se coloca aproximadamente sobre una referencia de cinta en la mesa RECOGER. El AMR navega desde INICIO, se alinea con la mesa, localiza la pieza, la toma y la transporta hasta la mesa UR3. Tras liberarla y retirar el brazo, emite el evento de entrega y regresa a INICIO. En la arquitectura general, el supervisor habilita la inspección y recibe la posición y el veredicto del UR3/Cognex; posteriormente ordena al Kinova la clasificación. La inspección no controla directamente al Kinova. La Fig.~\ref{fig:celda} muestra la celda de manufactura; la implementación de sus interfaces se desarrolla en la Sección~\ref{sec:celda_impl}.
 
-\begin{figure}[h]
+\begin{figure}[!t]
 \centering
 \includegraphics[width=0.95\columnwidth]{figs/celda_ur3.jpg}
 \caption{Celda de manufactura del laboratorio, con el UR3 que recibe la pieza y las estaciones de trabajo.}
@@ -280,7 +285,7 @@ Radio de inflado / escala & 0.40 m / 4.0\\
 Límite del puente de velocidad & 0.4 m/s; 0.7 rad/s\\\bottomrule
 \end{tabularx}
 \end{table}
-\begin{figure}[h]
+\begin{figure}[!t]
 \centering
 \includegraphics[width=0.92\columnwidth]{figs/mapa_zonas.png}
 \caption{Mapa \texttt{celda\_v1} del laboratorio ($241\times223$ celdas de 5~cm), construido con SLAM Toolbox, con las zonas INICIO, RECOGER y UR3.}
@@ -321,7 +326,7 @@ $q_3$ & -315 & 0\\
 $q_4$ & -300 & 60\\\bottomrule
 \end{tabularx}
 \end{table}
-\begin{figure}[h]
+\begin{figure}[!t]
 \centering
 \includegraphics[width=0.80\columnwidth]{figs/cad_brazo_cotas.jpg}
 \caption{Cotas del brazo en el ensamble de SolidWorks, de donde se tomaron los par\'ametros DH.}
@@ -419,7 +424,7 @@ y se reporta el punto medio
 \hat{\bm{p}}=\tfrac12(s^*\bm{d}_1+\bm{b}+t^*\bm{d}_2).
 \end{equation}
 La Fig.~\ref{fig:tri} muestra ambas tomas con la detección de la placa superior. El método evita asumir que los rayos se intersectan exactamente \cite{hartley}. Se calcula el paralaje y la distancia epipolar; se rechazan puntos detrás de la cámara, rayos casi paralelos o error epipolar mayor de 16 px. La separación entre rayos mayor de 5 mm genera una advertencia, no un rechazo automático, según \code{geometry.py}. Por ello pueden existir triangulaciones registradas con separación superior a dicho valor.
-\begin{figure}[h]
+\begin{figure}[!t]
 \centering
 \includegraphics[width=0.49\columnwidth]{figs/shot_A_annotated.jpg}\hfill
 \includegraphics[width=0.49\columnwidth]{figs/shot_B_annotated.jpg}
@@ -473,7 +478,7 @@ Retorno & Navegación hasta INICIO.\\
 Falla / cancelación & Detener, informar causa; no avanzar a la siguiente etapa.\\\bottomrule
 \end{tabularx}
 \end{table}
-\begin{figure}[h]
+\begin{figure}[!t]
 \centering
 \resizebox{\columnwidth}{!}{%
 \begin{tikzpicture}[node distance=2.2mm, paso/.style={caja, minimum width=34mm}]
@@ -517,7 +522,7 @@ En la red de supervisión se usa QoS 1 para comandos y eventos, con mensajes de 
 \subsection{Inhibición de movimiento y manejo de fallas}
 Los productores de movimiento normal publican en \code{/cmd\_vel\_nav}. La compuerta \code{motion\_safety\_gate} valida armado, localización, paro y vigencia antes de publicar en \code{/tlaloc/cmd\_vel\_safe}; el puente MQTT transforma esa salida en consignas del S32K344. La compuerta arranca bloqueada (\emph{fail-closed}), interpreta la ausencia del campo de paro o de estado durante 3 s como paro activo y exige un comando cero posterior al armado explícito. El paro físico también actúa sobre las entradas S3 de los controladores, independientemente de la mensajería. El brazo conserva la posición de sus articulaciones ante un paro. La compuerta dispone de los estados \code{BLOCKED}, \code{ARMED} y \code{FAULT}. Un paro, pose inválida o vencida, o una consigna sin actualizar durante 0.30 s provocan \code{FAULT}; se requiere rearme manual y comando cero. La Fig.~\ref{fig:gate} muestra las transiciones. Estas capas mitigan fallas operativas, pero no sustituyen una evaluación de riesgos ni certifican seguridad funcional.
 
-\begin{figure}[h]
+\begin{figure}[!t]
 \centering
 \resizebox{\columnwidth}{!}{%
 \begin{tikzpicture}[node distance=8mm and 16mm, est/.style={draw, rounded corners=6pt, minimum width=15mm, minimum height=7mm, font=\scriptsize\ttfamily}]
@@ -541,7 +546,7 @@ La celda integra transporte (AMR), adquisición 3D (UR3/Cognex), procesamiento i
 \subsection{Arquitectura de automatización y red industrial}
 La estación integra UR3 CB3 (PolyScope 3.15.5), perfilómetro Cognex In-Sight 3D-L4300, ControlLogix 1756-L71 (Studio 5000), Kinova Gen3 (Kortex), servodrive Delta ASD-A2-0721-E y riel de 3 m. La PC Windows ejecuta FactoryTalk Optix Studio 1.7.5.13 (proyecto \code{Celda\_laboratorio\_MQTT}). La Fig.~\ref{fig:celda_control} delimita los enlaces de la celda.
 
-\begin{figure}[h]
+\begin{figure}[!t]
 \centering
 \resizebox{\columnwidth}{!}{%
 \begin{tikzpicture}[
@@ -612,7 +617,7 @@ La Ec.~(\ref{eq:cell_transform}) exige el mismo marco de escaneo, referencia de 
 \subsection{Kinova Gen3 y eje lineal}
 Se confirmó conectividad Kinova e instalación de la API Python Kortex 2.8.0.post5. En Modbus se detectaron un registro de entrada de solo lectura y un límite de tamaño de trabajo; se deben verificar mapa, tipo y orden de palabras, distinguiendo telemetría de consignas. Los módulos \code{KinovaMotion} y \code{KinovaGripper} separan pose y pinza. Las variables de la Tabla~\ref{tab:celda_tags} definen el objetivo; su escritura no autoriza movimiento sin permiso explícito, orientación y alcance válidos e identificador nuevo. El registro del 3 de diciembre muestra movimiento y pinza inhibidos al arranque; no demuestra clasificación física autónoma.
 
-\begin{table}[h]
+\begin{table}[!t]
 \caption{Variables y contrato de datos de integración}
 \label{tab:celda_tags}\centering\footnotesize
 \begin{tabularx}{\columnwidth}{@{}p{0.44\columnwidth}Y@{}}\toprule
@@ -638,7 +643,7 @@ Faltan parámetros mecánicos/electrónicos y mediciones para obtener pulsos num
 \subsection{Secuencia de coordinación, enclavamientos y trazabilidad}
 La máquina de estados propuesta (Tabla~\ref{tab:celda_fsm}) condiciona cada transición a una confirmación nueva, no a un temporizador aislado. Se debe registrar ID de pieza/ciclo, escaneo, hora, centro, validez, veredicto, objetivo y resultado de manipulación. El veredicto debe depender de tolerancias aprobadas, no de la sola presencia de centro 3D.
 
-\begin{table}[h]
+\begin{table}[!t]
 \caption{Secuencia de coordinación de la celda (contrato funcional)}
 \label{tab:celda_fsm}\centering\footnotesize
 \begin{tabularx}{\columnwidth}{@{}p{0.31\columnwidth}Y@{}}\toprule
@@ -679,21 +684,21 @@ En 16 de los 20 ensayos la latencia fue de 87--101 ms. La Fig.~\ref{fig:banco} p
 
 Durante un reinicio manual del controlador, la interrupción de sensores duró 22.8 s, la pose se invalidó en 0.6 s y volvió a ser válida 1.4 s después de recuperar las entradas. El EKF siguió publicando durante la interrupción, con deriva de 3.3 grados, evidencia de que la continuidad de un tópico no garantiza observabilidad. La espera fija de 15 s y la calibración de IMU contribuyeron al corte. El supervisor detectó un nuevo \code{boot\_id} al recuperar los datos. En una configuración previa se observó una deriva de posición de 6.4 m en 97 s ante otra interrupción. La Fig.~\ref{fig:reinicio} representa el reinicio. No se dispone de una medición de distancia física de parada ni de desempeño bajo carga para esta campaña.
 
-\begin{figure}[h]
+\begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{figs/fig_banco_tiempos.png}
 \caption{Pruebas de banco del 24 de noviembre. Izquierda: latencia de cada uno de los 20 ensayos (la l\'inea punteada es la media). Derecha: tiempo hasta que las cuatro ruedas se detienen con cada mecanismo de paro; la l\'inea es la media.}
 \label{fig:banco}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{figs/fig_seguimiento.png}
 \caption{Error de velocidad de cada rueda con el robot levantado. Las barras son el promedio de dos corridas y las l\'ineas verticales van de una corrida a la otra. A 0.05~m/s, la rueda trasera izquierda (RL) queda 7--8\% por debajo.}
 \label{fig:seguimiento}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{figs/fig_reinicio_ekf.png}
 \caption{Reinicio de la tarjeta con la localizaci\'on corriendo (24 de noviembre). Arriba, el rumbo del EKF: durante el corte (zona sombreada) extrapola el \'ultimo giro y luego regresa. Abajo, la validez que publica \texttt{localization\_supervisor}, que bloquea el movimiento durante todo el corte.}
@@ -803,7 +808,7 @@ Electrónica y diagrama de alimentación & \href{https://github.com/begorbgi/tla
 % Verificar permisos de lectura usando sesión sin acceso de propietario antes de entregar.
 
 \section*{Contribuciones del equipo}
-\begin{table}[!h]
+\begin{table}[!t]
 \caption{Responsabilidades principales de los integrantes}\label{tab:team}\centering
 \begin{tabularx}{\columnwidth}{@{}p{0.42\columnwidth}Y@{}}\toprule
 Integrante & Contribución \\\midrule
