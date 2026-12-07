@@ -1,6 +1,6 @@
 # Autonomous pick-and-deliver cell: mecanum AMR with a 4-DOF cobot
 
-> **Resumen en español.** El proyecto es un robot móvil autónomo (AMR) con ruedas mecanum y un brazo de 4 GDL que, sin intervención humana, toma una pieza en la mesa RECOGER, la lleva a la mesa del UR3 a unos 8 m, la deja, avisa a la celda por MQTT y regresa a INICIO. Todo corre a bordo: ROS 2 Jazzy en un Intel NUC, firmware propio en una NXP S32K344 (base) y una NXP S32K312 (brazo). Proyecto final de Programación para Robótica, Equipo 3. El reporte en formato IEEE está en [`reporte/`](reporte/).
+> **Resumen en español.** El proyecto es un robot móvil autónomo (AMR) con ruedas mecanum y un brazo de 4 GDL que, sin intervención humana, toma una pieza en la mesa RECOGER, la lleva a la mesa del UR3 a unos 8 m, la deja, avisa a la celda por MQTT y regresa a INICIO. Todo corre a bordo: ROS 2 Jazzy en un Intel NUC, firmware propio en una NXP S32K344 (base) y una NXP S32K312 (brazo). Proyecto final de Programación para Robótica, Equipo 3. El reporte final en formato IEEE está en [`reporte/Reporte_final_Equipo3.pdf`](reporte/Reporte_final_Equipo3.pdf) (fuente LaTeX en [`reporte/`](reporte/)).
 >
 > | Carpeta | Qué hay |
 > |---|---|
@@ -14,7 +14,7 @@
 > | [`vision_ml/`](vision_ml/) | Detector de personas con MobileNet-SSD (tarea previa) |
 > | [`maps/`](maps/), [`scripts/`](scripts/), [`tools/`](tools/) | Mapa y zonas, arranque del sistema, herramientas |
 > | [`docs/`](docs/) | Fotos, mapa y tomas de la cámara; CAD final del AMR en SolidWorks en [`docs/AMR_CADFinal/`](docs/AMR_CADFinal/) (ensamble `AMR.SLDASM`) y el mismo conjunto comprimido en `docs/AMR_Finalv1.zip` |
-> | [`reporte/`](reporte/) | Reporte final en LaTeX (IEEE) |
+> | [`reporte/`](reporte/) | Reporte final en formato IEEE: [PDF](reporte/Reporte_final_Equipo3.pdf) y fuente LaTeX |
 >
 > Licencia MIT (ver `LICENSE`). El código de terceros (lwIP, drivers de NXP) conserva su propia licencia.
 
@@ -765,7 +765,7 @@ Team_3_Final_Project/
 ├── brazo_modelo/                  arm MATLAB/Simscape model, CAD parts, technical sheet
 ├── seguridad_mqtt_tls/            Mosquitto with TLS + users + ACL, install script and tests
 ├── vision_ml/                     earlier person detector (MobileNet-SSD + OpenVINO)
-├── reporte/                       final IEEE report (LaTeX source and figures)
+├── reporte/                       final IEEE report (PDF, LaTeX source and figures)
 └── docs/                          photos, map, annotated shots A/B, example result;
                                    AMR_CADFinal/ = final SolidWorks CAD of the base (open AMR.SLDASM)
 ```
