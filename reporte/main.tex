@@ -1,11 +1,3 @@
-%% Reporte unificado: main.tex + bare_jrnl.tex
-%% Equipo 3 — Programación para Robótica — diciembre de 2026.
-%% Compilar con pdfLaTeX (modo de compilación Normal, no Draft).
-%% Las imágenes van en figs/. figs/01_robot.png y figs/gripper_TPU.png se
-%% conservan del proyecto de Overleaf; si faltan, se muestra un recuadro.
-%% PENDIENTE: enlace al video del ciclo completo (Tabla de material complementario).
-%% Versión final: une las versiones -2 (AMR) y -3 (AMR + celda).
-%% "Tlaloc" es solo el nombre de la tarjeta S32K344 de la base, no del robot.
 \documentclass[journal]{IEEEtran}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -43,15 +35,15 @@
 \author{\IEEEauthorblockN{Juan Pablo Angulo Díaz, Rosalía Begoña Gutiérrez Ize, Jorge Eduardo Lerma Álvarez,\\
 Héctor Manuel Salazar Franco y Adriana Lizeth González Jiménez\\}
 \IEEEauthorblockA{\textit{Tecnológico de Monterrey, Campus Guadalajara}\\
-Programación para Robótica, Equipo 3\\
+Escuela de Ingeniería y Ciencias --- Concentración en Sistemas Ciberfísicos (MR3002C) ---- Equipo 3\\
 A01743162, A00572570, A01643511, A00573226, A01645145}}
 
-\markboth{Programación para Robótica --- Equipo 3 --- Reporte final}%
+\markboth{Sistemas Ciberfísicos --- Equipo 3 --- Reporte final}%
 {Manipulador móvil omnidireccional para transporte de piezas}
 
 \maketitle
 \begin{abstract}
-Se presenta el diseño e integración de un robot móvil autónomo (AMR) de cuatro ruedas mecanum con un manipulador de cuatro grados de libertad y una cámara web monocular montada en la pinza. El sistema automatiza la recolección de una pieza de aluminio, su transporte y entrega a una estación UR3, y el retorno del AMR a su posición inicial. La integración de la celda incorpora un UR3 con perfilómetro Cognex, un PLC ControlLogix, FactoryTalk Optix y un Kinova sobre riel lineal para la clasificación prevista; se verificaron interfaces de adquisición y transferencia de coordenadas. La arquitectura distribuye el control entre dos microcontroladores NXP S32K y una computadora Intel NUC con ROS 2 Jazzy; incorpora odometría, fusión sensorial, navegación omnidireccional, alineación con LiDAR y triangulación de dos vistas para corregir el agarre. La ejecución integra una máquina de estados y mecanismos de inhibición del movimiento ante fallas. En los registros del 2 y 3 de diciembre se reportan errores de acoplamiento longitudinal de hasta 3 mm y angulares inferiores a 0.5 grados. Una comparación de dos estimaciones de una pieza inmóvil presentó diferencias de 0.2 mm en el eje horizontal de cámara y 1.1 mm en profundidad. En banco sin carga, la base respondió en $97\pm20$ ms; el intervalo de detención desde la recepción del estado de paro de emergencia fue de 0.11 s. Se documentó un ciclo completo de 568 s. Los resultados demuestran la ejecución del ciclo de transporte en el entorno preparado, sin establecer una tasa de éxito general, exactitud absoluta de manipulación ni desempeño de la celda completa de inspección y clasificación.
+Se presenta el diseño e integración de un manipulador móvil (MOMA) compuesto por una base móvil autónoma (AMR) con cuatro ruedas mecanum, un brazo de cuatro grados de libertad y una cámara monocular montada en la muñeca del manipulador. El sistema automatiza la recolección de una pieza de aluminio, su transporte y entrega a una estación UR3 y el retorno a la posición inicial. La celda industrial incorpora un UR3 con perfilómetro Cognex, un PLC ControlLogix, FactoryTalk Optix y un Kinova sobre riel lineal para la clasificación prevista. La arquitectura distribuye el control entre dos microcontroladores NXP S32K y una computadora Intel NUC con ROS 2 Jazzy, e integra odometría, fusión sensorial, navegación omnidireccional, alineación con LiDAR y triangulación de dos vistas para corregir el agarre. Una máquina de estados coordina las etapas de operación y permite detener la secuencia ante fallas. En las pruebas se reportaron errores de acoplamiento longitudinal de hasta 3 mm y angulares inferiores a 0.5 grados. Dos estimaciones de una pieza inmóvil presentaron diferencias de 0.2 mm en el eje horizontal de cámara y 1.1 mm en profundidad. En banco sin carga, la base respondió en $97\pm20$ ms; el intervalo de detención desde la recepción del estado de paro de emergencia fue de 0.11 s. Se documentó un ciclo autónomo de transporte de 568 s y se verificaron interfaces de adquisición y transferencia de coordenadas de la celda industrial. Estos resultados respaldan la viabilidad del sistema de transporte y sientan las bases para la validación integral de la inspección y clasificación.
 \end{abstract}
 \begin{IEEEkeywords}
 Sistemas ciberfísicos, robótica móvil, cinemática mecanum, manipulación, ROS 2, triangulación, MQTT, manufactura inteligente.
@@ -60,12 +52,12 @@ Sistemas ciberfísicos, robótica móvil, cinemática mecanum, manipulación, RO
 \section{Introducción}\label{sec:intro}
 \IEEEPARstart{L}{a} coordinación de robots de transporte, manipulación e inspección constituye un problema de integración de sistemas ciberfísicos: no basta con desplazar una plataforma hacia una coordenada, sino que el robot debe estimar su estado, identificar la posición de una pieza y ejecutar una transferencia físicamente viable. En una celda de manufactura, la incertidumbre en la localización de la base se transmite al manipulador y puede impedir la toma de la pieza, aunque el navegador declare alcanzada la meta.
 
-El reto aborda este problema mediante un manipulador móvil (MOMA, \emph{mobile manipulator}) desarrollado por el equipo. La celda general incorpora además un UR3 con perfilómetro Cognex 3D-L4300 y un Kinova Gen3 sobre un riel de 3 m para la clasificación de piezas \cite{previo}. El trabajo caracteriza el subsistema móvil y documenta la implementación de las interfaces de la celda de inspección y clasificación. Se distingue la demostración del ciclo de transporte de la validación de las distintas interfaces industriales, sin atribuir a la celda resultados de calidad o productividad no medidos.
+El reto aborda este problema mediante un manipulador móvil (MOMA, \emph{mobile manipulator}) desarrollado por el equipo. La celda general incorpora además un UR3 con perfilómetro Cognex 3D-L4300 y un Kinova Gen3 sobre un riel de 3 m para la clasificación de piezas. El trabajo caracteriza el subsistema móvil y documenta la implementación de las interfaces de la celda de inspección y clasificación. Se distingue la demostración del ciclo de transporte de la validación de las distintas interfaces industriales, sin atribuir a la celda resultados de calidad o productividad no medidos.
 
-La solución integra navegación global, acoplamiento local y corrección visual en niveles sucesivos de precisión. Se privilegia el cómputo a bordo, de modo que los controladores locales conservan la autoridad sobre los actuadores y la red externa se utiliza para supervisión. La plataforma se muestra en la Fig.~\ref{fig:robot}. El objetivo es cerrar el ciclo INICIO--RECOGER--UR3--INICIO mediante una rutina autónoma, conservando mecanismos de diagnóstico y recuperación ante errores de percepción o comunicación.
+La solución integra navegación global, acoplamiento local y corrección visual en niveles sucesivos de precisión. Se privilegia el cómputo a bordo, de modo que los controladores locales conservan la autoridad sobre los actuadores y la red externa se utiliza para supervisión. La Fig.~\ref{fig:robot} presenta dos vistas del manipulador móvil construido y su ensamble CAD. El objetivo es ejecutar una rutina autónoma en la que el robot parte de su posición inicial (INICIO), recoge la pieza en la estación RECOGER, la entrega en la estación UR3 y regresa al punto de partida. Estas denominaciones corresponden a las zonas configuradas para la navegación \cite{repo}. La rutina contempla mecanismos de diagnóstico y recuperación ante errores de percepción o comunicación.
 
 \subsection{Objetivos y criterios de validación}
-Los objetivos específicos son: (i) desarrollar un modelo cinemático de la base y el brazo compatible con sus geometrías físicas; (ii) implementar navegación y estacionamiento con retroalimentación sensorial; (iii) estimar el desplazamiento de una pieza mediante visión y corregir su agarre; (iv) integrar control embebido, ROS 2 y mensajería MQTT; (v) caracterizar el desempeño con registros experimentales; y (vi) integrar adquisición 3D, transformación de coordenadas y supervisión industrial para la clasificación. Se distinguen resultados de banco, pruebas de visión y ejecución integral del AMR. El software final y el informe técnico previo constituyen las fuentes primarias \cite{repo,previo}.
+Los objetivos específicos son: (i) desarrollar un modelo cinemático de la base y el brazo compatible con sus geometrías físicas; (ii) implementar navegación y estacionamiento con retroalimentación sensorial; (iii) estimar el desplazamiento de una pieza mediante visión y corregir su agarre; (iv) integrar control embebido, ROS 2 y mensajería MQTT; (v) caracterizar el desempeño con registros experimentales; y (vi) integrar adquisición 3D, transformación de coordenadas y supervisión industrial para la clasificación. Se distinguen resultados de banco, pruebas de visión y ejecución integral del AMR. El software final y el informe técnico previo constituyen las fuentes primarias \cite{repo}.
 
 \begin{figure}[!t]
 \centering
@@ -91,7 +83,7 @@ Las mesas de RECOGER y UR3 están separadas unos 8 m. La pieza de aluminio se co
 \end{figure}
 
 \subsection{Hardware y responsabilidades}
-La Tabla~\ref{tab:hw} resume el hardware del robot. La geometría de la plataforma se obtuvo del diseño mecánico y de las constantes del firmware. La masa de 22.7 kg corresponde al CAD del conjunto, no a un pesaje experimental. Los rodillos de TPU y la reducción total de 62.72:1 se documentaron en el informe previo \cite{previo}.
+La Tabla~\ref{tab:hw} resume el hardware del robot. La geometría de la plataforma se obtuvo del diseño mecánico y de las constantes del firmware. La masa de 22.7 kg corresponde al CAD del conjunto, no a un pesaje experimental. Los rodillos de TPU y la reducción total de 62.72:1 se documentaron en el informe previo.
 \begin{table}[!t]
 \caption{Componentes y funciones del manipulador móvil}\label{tab:hw}\centering
 \begin{tabularx}{\columnwidth}{@{}p{0.39\columnwidth}Y@{}}\toprule
@@ -241,7 +233,7 @@ El enlace interno NUC--S32K344 utiliza Ethernet y MQTT. La tarjeta S32K344 de la
 
 El broker interno Mosquitto corre en el NUC (192.168.50.122); la S32K344 (192.168.50.200) es cliente MQTT sobre lwIP en la red 192.168.50.0/24. La cámara USB se conecta directamente al NUC para evitar las desconexiones observadas con un concentrador. La red Wi-Fi se reserva para supervisión y SSH; el cómputo del AMR se ejecuta a bordo.
 
-La estructura evita depender de la latencia del NUC para cada paso del movimiento articular. Los controladores embebidos ejecutan las consignas y supervisan sus restricciones; ROS 2 decide qué acción realizar y cuándo \cite{ros2}. El broker interno requiere autenticación y control de acceso por tópico. Aunque se documentó un listener TLS, el enlace actual con el microcontrolador y el puente Optix no están cifrados \cite{previo,repo}.
+La estructura evita depender de la latencia del NUC para cada paso del movimiento articular. Los controladores embebidos ejecutan las consignas y supervisan sus restricciones; ROS 2 decide qué acción realizar y cuándo \cite{ros2}. El broker interno requiere autenticación y control de acceso por tópico. Aunque se documentó un listener TLS, el enlace actual con el microcontrolador y el puente Optix no están cifrados \cite{repo}.
 
 \section{Modelo cinemático y control de la base}
 \subsection{Cinemática inversa y directa}
@@ -366,7 +358,7 @@ El centro de muñeca en el plano de movimiento se expresa como $w_x=\rho-a_4$ y 
 Si $x^2+y^2-h^2\leq0$ o $|C|>1$, el algoritmo rechaza el punto. Las dos ramas corresponden a codo arriba y codo abajo. Se convierten los resultados a las referencias articulares del firmware, se calcula $q_4$ con (\ref{eq:wrist}) y se descartan las configuraciones que exceden los límites o producen colisión. Entre las válidas se escoge la que minimiza $\max_i|q_i-q_{i,actual}|$. La rutina utiliza comandos \code{XYZ} y \code{Q}; una meta cartesiana no implica que la trayectoria intermedia del TCP sea una recta, pues el movimiento se ejecuta con perfiles articulares.
 
 \subsection{Del control diferencial a la implementación embebida}
-Durante el desarrollo previo se estudió el control cinemático diferencial (CLIK) con mínimos cuadrados amortiguados \cite{previo,wampler}. Para una tarea $\bm{x}=[x,y,z,\phi]^T$, error $\bm{e}=\bm{x}_d-\bm{x}(\bm{q})$ y Jacobiano $J=\partial\bm{x}/\partial\bm{q}$, la ley propuesta era
+Durante el desarrollo previo se estudió el control cinemático diferencial (CLIK) con mínimos cuadrados amortiguados \cite{wampler}. Para una tarea $\bm{x}=[x,y,z,\phi]^T$, error $\bm{e}=\bm{x}_d-\bm{x}(\bm{q})$ y Jacobiano $J=\partial\bm{x}/\partial\bm{q}$, la ley propuesta era
 \begin{equation}\label{eq:clik}
 \dot{\bm{q}}=J^T(JJ^T+\lambda^2I)^{-1}K_p\bm{e}.
 \end{equation}
@@ -377,59 +369,71 @@ En la primera versión, el puente Python del NUC calculaba la cinemática y las 
 \subsection{Homing, compensación gravitacional y colisiones}
 Cuatro sensores Hall establecen las referencias articulares en el orden J4, J3, J2, J1. Hasta completar el homing no se consideran válidos los ángulos para el movimiento normal. El brazo realiza comprobaciones previas del camino y supervisa colisiones a 50 Hz durante la ejecución. El modelo CAD discretiza la silueta del eslabón 2 mediante una rejilla de 2.5 mm y la silueta de muñeca/pinza mediante puntos de 5 mm; incluye piso, pedestal, hombro y eslabones. Las mesas externas no están incorporadas en esta geometría, por lo que la rutina utiliza puntos de aproximación y perfiles reducidos cerca de ellas.
 
-La compensación gravitacional calcula pares adicionales dependientes de la postura y la carga; en forma general $\bm{\tau}_g=\partial U/\partial\bm{q}$, donde $U$ es la energía potencial. El firmware la actualiza cada 50 ms y limita el par adicional a 1 N\,m referido al motor. El análisis previo de Newton--Euler estimó un pico de 12.5 N\,m en el hombro sin carga y 13.9 N\,m con una pieza de 0.3 kg; son estimaciones de modelo, no mediciones de torque, y excluyen fricción e inercia del rotor \cite{previo}. La rutina ajusta la carga tras el cierre y la apertura de la pinza.
+La compensación gravitacional calcula pares adicionales dependientes de la postura y la carga; en forma general $\bm{\tau}_g=\partial U/\partial\bm{q}$, donde $U$ es la energía potencial. El firmware la actualiza cada 50 ms y limita el par adicional a 1 N\,m referido al motor. El análisis previo de Newton--Euler estimó un pico de 12.5 N\,m en el hombro sin carga y 13.9 N\,m con una pieza de 0.3 kg; son estimaciones de modelo, no mediciones de torque, y excluyen fricción e inercia del rotor. La rutina ajusta la carga tras el cierre y la apertura de la pinza.
 
 \subsection{Accionamiento y diseño de la pinza}
-La pinza se acciona mediante un servomotor JX CLS-12V7346, controlado por una señal PWM generada en el periférico eMIOS1 del S32K312. Se utiliza el canal 23 como base de tiempo y el canal 19 como salida en PTA2, con una frecuencia aproximada de 330 Hz. El firmware define el ancho de pulso como $t_{\mathrm{PWM}}=(620+10p)\,\mu\mathrm{s}$, donde $p$ es la posición lógica (0--180), no el ángulo físico del servo. Las posiciones de apertura y cierre son 130 y 40, correspondientes a pulsos de 1920 y 1020~$\mu\mathrm{s}$, respectivamente \cite{repo}. La verificación del agarre se realiza indirectamente mediante visión, sin medición directa de la fuerza de sujeción.
+El diseño mecánico de la pinza se desarrolló a partir del modelo 
+\textit{3D Printable Robotic Arm Gripper} de Parker Evans, 
+disponible en Printables \cite{gripper_printables}. El modelo 
+original se adaptó a los requerimientos del manipulador, 
+incorporando modificaciones mecánicas, un alojamiento para 
+la cámara y recubrimientos flexibles de TPU diseñados 
+específicamente para la geometría de la pieza.
 
-Aunque el servomotor tiene un par de bloqueo reportado de 46~kgf\,cm (aproximadamente 4.5~N\,m) a 14~V \cite{servo_jx}, este valor no representa la capacidad de carga de la pinza. Ante las dificultades de sujeción de la pieza, se diseñaron insertos flexibles de poliuretano termoplástico (TPU) con un perfil de contacto adaptado a su curvatura y una geometría interna inspirada en el efecto \emph{Fin Ray} \cite{finray}. El objetivo fue favorecer la deformación de los insertos y la adaptación al contorno de la pieza durante el cierre. La Fig.~\ref{fig:gripper_tpu} muestra el diseño CAD; no se cuantificó experimentalmente la fuerza de agarre atribuible a los insertos.
-% CONFIRMAR CON EL EQUIPO: indicar si los insertos se instalaron en la versión final y añadir resultados de simulación si se dispone de ellos.
+La pinza se acciona mediante un servomotor JX CLS-12V7346, alimentado a 12~V mediante un reductor de voltaje comercial y controlado por PWM mediante el periférico eMIOS1 del S32K312. El canal 23 constituye la base de tiempo y el canal 19 genera la salida en PTA2, con una frecuencia aproximada de 330 Hz. El firmware establece el ancho del pulso según
+\begin{equation*}
+ t_{\mathrm{PWM}}=(620+10p)\,\mu\mathrm{s},
+\end{equation*}
+donde $p$ es la consigna lógica entre 0 y 180 y no corresponde necesariamente al ángulo físico del servo. Las consignas de apertura y cierre son 130 y 40, equivalentes a pulsos de 1920 y 1020~$\mu\mathrm{s}$, respectivamente \cite{repo}. La verificación del agarre se realiza indirectamente mediante visión, sin medición directa de la fuerza de sujeción.
+
+Las fichas comerciales del modelo reportan un par de bloqueo aproximado de 46--47~kgf\,cm (4.5--4.6~N\,m) a 14~V \cite{servo_jx}; este valor no corresponde a la alimentación de 12~V utilizada ni representa la capacidad de carga de la pinza. Ante las dificultades de sujeción de la pieza, se diseñaron recubrimientos flexibles de poliuretano termoplástico (TPU), adheridos a las superficies de contacto de los dedos de la pinza, con un perfil de contacto adaptado a la curvatura de la pieza y una estructura interna inspirada en el efecto \emph{Fin Ray} \cite{finray}. Su finalidad es favorecer la deformación controlada y la adaptación al contorno de la pieza durante el cierre. La primera iteración impresa presentó una rigidez excesiva; se rediseñó la estructura interna siguiendo más de cerca el principio Fin Ray. La versión final conservó cierta rigidez, pero fue funcional en el agarre. La Fig.~\ref{fig:gripper_tpu} muestra el diseño CAD. No se dispone de una medición cuantitativa de la fuerza de sujeción atribuible a los recubrimientos.
+
 \begin{figure}[!t]
     \centering
     \figopc{width=0.68\columnwidth}{figs/gripper_TPU.png}
-    \caption{Modelo CAD de la pinza en posición abierta, con insertos flexibles de TPU de perfil curvo y estructura interna inspirada en el efecto Fin Ray.}
+    \caption{Modelo CAD de la pinza en posición abierta, con recubrimientos flexibles de TPU adheridos a las superficies de contacto de los dedos, de perfil curvo y estructura interna inspirada en el efecto Fin Ray.}
     \label{fig:gripper_tpu}
 \end{figure}
 
 \section{Percepción y corrección de agarre}
 \subsection{Calibración intrínseca}
-Se seleccionó una cámara monocular en la pinza, reutilizando la infraestructura ROS 2 de HW03. La pieza no pertenece a las clases del detector MobileNet-SSD utilizado en aquella práctica y no se contó con un conjunto de entrenamiento específico. Se adoptó visión geométrica y sustracción de fondo para una escena controlada.
+Se montó una cámara monocular en la muñeca del manipulador, en un alojamiento previsto en el diseño de la pinza, justo encima del servomotor. Se reutilizó la infraestructura ROS 2 de HW03. La pieza no pertenece a las clases del detector MobileNet-SSD utilizado en aquella práctica y no se contó con un conjunto de entrenamiento específico. Se adoptó visión geométrica y sustracción de fondo para una escena controlada.
 
-La calibración con tablero de cuadros de 10 mm y 40 imágenes válidas estimó la matriz intrínseca $K$ y los coeficientes de distorsión. El archivo \code{camera\_intrinsics.yaml} registra un RMS de reproyección de 0.6885 px y
+La calibración se realizó con un tablero de cuadros de 10 mm, capturado desde distintas orientaciones. Se detectaron las esquinas en escala de grises y se estimaron los parámetros mediante OpenCV (\code{cv2.calibrateCamera}); se conservaron 40 imágenes válidas y se excluyeron seis por falta de detección, desenfoque o error elevado. El archivo \code{camera\_intrinsics.yaml} registra un RMS de reproyección de 0.6885 px y
 \begin{equation}\label{eq:K}
 K=\begin{bmatrix}1343.067&0&623.941\\0&1351.652&342.217\\0&0&1\end{bmatrix}.
 \end{equation}
-Los elementos $f_x,f_y$ son distancias focales expresadas en píxeles y $c_x,c_y$ el punto principal. Se usa el modelo plumb\_bob, con $(k_1,k_2,p_1,p_2,k_3)=(0.1450,-0.5457,-0.000120,0.001667,0)$. El error de reproyección describe el ajuste de la calibración, no la exactitud cartesiana del agarre.
+Los elementos $f_x,f_y$ son distancias focales expresadas en píxeles y $c_x,c_y$ el punto principal. El modelo radial--tangencial \code{plumb\_bob} emplea los coeficientes $(k_1,k_2,p_1,p_2,k_3)=(0.1450,-0.5457,-0.000120,0.001667,0)$. Se fijó $k_3=0$ durante la calibración. El nodo carga estos parámetros y corrige las coordenadas de los puntos detectados mediante \code{cv2.undistortPoints} antes de triangular \cite{repo}. El error de reproyección describe el ajuste de la calibración, no la exactitud cartesiana del agarre.
 % PENDIENTE: imágenes del tablero de calibración y esquinas detectadas.
 
 \subsection{Extracción de la pieza}
-La cámara adquiere imágenes de 1280 por 720 px a 30 FPS con parámetros de exposición, balance y ganancia fijados. Se conserva el cuadro reciente (se rechaza si supera 150 ms). El flujo RGB sin comprimir sería de aproximadamente 83 MB/s a 30 FPS, por lo que la triangulación se ejecuta localmente, bajo demanda. El procesamiento consta de:
+La cámara adquiere imágenes en color (\code{bgr8} en ROS 2) de 1280 por 720 px a 30 FPS, con parámetros de exposición, balance y ganancia fijados. El procesamiento se ejecuta localmente bajo demanda. Se utiliza una imagen reciente, posterior a la solicitud de captura; se rechaza si su antigüedad supera 150 ms. La alineación y la segmentación emplean imágenes en escala de grises; la triangulación se calcula a partir de las coordenadas de píxel de los puntos detectados, no de los canales de color. El procesamiento consta de:
 \begin{enumerate}
 \item Alinear la imagen al fondo vacío correspondiente a la pose mediante ECC (\emph{enhanced correlation coefficient}), estimando traslación subpíxel y excluyendo la pared, los bordes y los 70 px inferiores donde aparece la pinza.
-\item Calcular la diferencia absoluta de intensidades y binarizar mediante Otsu, con umbral mínimo 15 \cite{ecc,otsu}.
-\item Aplicar operaciones morfológicas y separar objetos unidos por líneas delgadas mediante una apertura de tamaño 15 px. Se descartan regiones menores de 2000 px.
-\item Seleccionar la placa superior de la pieza y calcular el cruce de diagonales (\code{plate\_quad}), evitando el sesgo causado por el vástago y los reflejos.
+\item Convertir la toma y su fondo a escala de grises, aplicar suavizado gaussiano de $5\times5$, calcular la diferencia absoluta y binarizar mediante Otsu con umbral mínimo 15 \cite{ecc,otsu}.
+\item Aplicar apertura y cierre morfológicos de 5 y 15 px. Restringir la máscara a una región de interés (ROI), excluyendo 22\% del borde izquierdo, 3\% del derecho y 3\% del superior. Una apertura adicional de 15 px facilita seleccionar la pieza separándola de líneas delgadas; se descartan regiones menores de 2000 px.
+\item Seleccionar la placa superior y calcular el cruce de diagonales (\code{plate\_quad}). Si no se identifica el cuadrilátero, se recurre al centroide de la cara superior o de la región segmentada. Ante un posible reflejo se restringe la búsqueda a la parte alta de la región.
 \end{enumerate}
-La alineación compensa desplazamientos ocasionados por pequeñas diferencias de estacionamiento y orientación del brazo (hasta 0.5 grados en cabeceo y 13 px de desplazamiento de imagen). Su costo es superior al de la segmentación, pero mejora la consistencia de la detección. La configuración exige una correlación ECC mínima de 0.7; si no se logra, se rechaza la toma.
+La ROI se aplica también a la alineación y conserva el sistema original de coordenadas de imagen; no requiere ajustar $K$ por un recorte físico. La alineación compensa desplazamientos ocasionados por pequeñas diferencias de estacionamiento y orientación del brazo (hasta 0.5 grados en cabeceo y 13 px de desplazamiento de imagen). Su costo es superior al de la segmentación, pero mejora la consistencia de la detección. La configuración exige una correlación ECC mínima de 0.7; si no se logra, se rechaza la toma.
 % PENDIENTE: imágenes intermedias de la sustracción de fondo y la máscara.
 
 \subsection{Triangulación a partir de dos vistas}
-El brazo coloca la cámara en dos poses A y B. La pieza permanece inmóvil mientras se toman las imágenes. La transformación relativa se midió con un tablero, obteniendo un desplazamiento de B expresado en A de $\bm{b}=[0.00238,-0.08904,-0.04438]^T$ m, de norma aproximada 99.5 mm, y ángulos de rotación $(-0.150,-0.190,0.038)$ grados en la convención $R=R_zR_yR_x$. El ajuste de la base reportó RMS de 0.38 mm. Este valor no equivale al error del punto triangulado.
+El brazo coloca la cámara en dos poses A y B. La pieza permanece inmóvil mientras se toman las imágenes. La transformación relativa se midió con un tablero, obteniendo un desplazamiento de B expresado en A de $\bm{b}=[0.00238,-0.08904,-0.04438]^T$ m, de norma aproximada 99.5 mm, y ángulos de rotación $(-0.150,-0.190,0.038)$ grados en la convención $R=R_zR_yR_x$. El ajuste de la transformación relativa entre las poses de cámara reportó un RMS de 0.38 mm \cite{repo}. Este valor no equivale al error del punto triangulado.
 
-A partir de los píxeles corregidos por distorsión $\tilde{\bm{u}}_i=[u_i,v_i,1]^T$, se forman los rayos unitarios en el marco A:
+La inversa $K^{-1}$ permite convertir coordenadas de píxel a direcciones ópticas. A partir de los píxeles corregidos por distorsión $\tilde{\bm{u}}_i=[u_i,v_i,1]^T$, se forman los rayos unitarios en el marco A:
 \begin{align}
 \bm{d}_1&=\frac{K^{-1}\tilde{\bm{u}}_1}{\|K^{-1}\tilde{\bm{u}}_1\|},\\
 \bm{d}_2&=R\frac{K^{-1}\tilde{\bm{u}}_2}{\|K^{-1}\tilde{\bm{u}}_2\|}.
 \end{align}
-Los puntos sobre los rayos son $\bm{p}_1=s\bm{d}_1$ y $\bm{p}_2=\bm{b}+t\bm{d}_2$. Se resuelve por mínimos cuadrados
+El origen de A se toma como cero; $R$ transforma las direcciones de B al marco A y $\bm{b}$ es la posición de B en A. Los puntos sobre las rectas ópticas son $\bm{p}_1=s\bm{d}_1$ y $\bm{p}_2=\bm{b}+t\bm{d}_2$. Se resuelve por mínimos cuadrados
 \begin{equation}
 (s^*,t^*)=\arg\min_{s,t}\|s\bm{d}_1-t\bm{d}_2-\bm{b}\|^2,
 \end{equation}
-y se reporta el punto medio
+donde $s$ y $t$ representan distancias a lo largo de las direcciones unitarias. Se reporta el punto medio del segmento de mínima separación:
 \begin{equation}\label{eq:tri}
 \hat{\bm{p}}=\tfrac12(s^*\bm{d}_1+\bm{b}+t^*\bm{d}_2).
 \end{equation}
-La Fig.~\ref{fig:tri} muestra ambas tomas con la detección de la placa superior. El método evita asumir que los rayos se intersectan exactamente \cite{hartley}. Se calcula el paralaje y la distancia epipolar; se rechazan puntos detrás de la cámara, rayos casi paralelos o error epipolar mayor de 16 px. La separación entre rayos mayor de 5 mm genera una advertencia, no un rechazo automático, según \code{geometry.py}. Por ello pueden existir triangulaciones registradas con separación superior a dicho valor.
+La Fig.~\ref{fig:tri} muestra ambas tomas con la detección de la placa superior. El método evita asumir que los rayos se intersectan exactamente \cite{hartley}. El paralaje es el ángulo entre las direcciones ópticas y la distancia epipolar mide la separación, en píxeles, entre el punto detectado en B y la recta predicha a partir de A y la transformación relativa. Se rechaza la estimación si su profundidad en A es no positiva, si $\|\bm{d}_1\times\bm{d}_2\|<0.001$ o si la distancia epipolar supera 16 px. La profundidad $\hat p_z$ y la distancia euclidiana $\|\hat{\bm{p}}\|$ se estiman por triangulación, sin una medición física independiente de la distancia cámara--pieza. La separación entre rayos mayor de 5 mm genera una advertencia, no un rechazo automático, según \code{geometry.py}. Por ello pueden existir triangulaciones registradas con separación superior a dicho valor.
 \begin{figure}[!t]
 \centering
 \includegraphics[width=0.49\columnwidth]{figs/shot_A_annotated.jpg}\hfill
@@ -439,7 +443,7 @@ La Fig.~\ref{fig:tri} muestra ambas tomas con la detección de la placa superior
 \end{figure}
 
 \subsection{Transferencia de la medición al agarre}
-En lugar de depender de una transformación mano--ojo absoluta, la rutina trabaja con una referencia diferencial calibrada. Se guarda el punto de cámara $\bm{p}_{ref}$ cuando la pieza ocupa la posición enseñada, junto con el TCP de agarre. Para una nueva medición, $\bm{d}=\hat{\bm{p}}-\bm{p}_{ref}$. El código añade al eje horizontal una corrección del corrimiento de alineación,
+Además de la calibración intrínseca y de la transformación relativa A--B, la rutina utiliza una corrección diferencial respecto a una referencia de agarre, sin requerir una transformación mano--ojo absoluta ni conocer la distancia física cámara--pinza. Se guarda el punto de cámara $\bm{p}_{ref}$ cuando la pieza ocupa la posición enseñada, junto con el TCP de agarre. Para una nueva medición, $\bm{d}=\hat{\bm{p}}-\bm{p}_{ref}$. El código añade al eje horizontal una corrección del corrimiento de alineación,
 \begin{equation}
  d_x\leftarrow d_x+(\Delta u-\Delta u_{ref})\hat p_z/f_x.
 \end{equation}
@@ -669,7 +673,7 @@ El retorno del AMR puede solaparse con inspección tras liberar zonas compartida
 
 \section{Resultados experimentales y discusión}
 \subsection{Caracterización previa de la plataforma}
-El informe anterior \cite{previo} presenta pruebas de banco con firmware v31, plataforma elevada, ruedas libres y sin carga. Las consignas se generaron desde el NUC, los tiempos se registraron con su reloj y los encoders Omron proporcionaron medición independiente. Estos datos se conservan como antecedente experimental, no como pruebas de navegación con el firmware v32.
+El informe técnico intermedio del equipo presenta pruebas de banco con firmware v31, plataforma elevada, ruedas libres y sin carga. Las consignas se generaron desde el NUC, los tiempos se registraron con su reloj y los encoders Omron proporcionaron medición independiente. Estos datos se conservan como antecedente experimental, no como pruebas de navegación con el firmware v32.
 \begin{table}[!t]
 \caption{Resultados de banco previos (v31, sin carga)}\label{tab:bench}\centering
 \begin{tabularx}{\columnwidth}{@{}Yp{0.40\columnwidth}@{}}\toprule
@@ -724,7 +728,7 @@ UR3 & 0.382 & 0.381--0.385 & -0.47 a -0.05 ($n=4$)\\\bottomrule
 La llegada de Nav2 presentaba errores reportados de 5--8 cm, frente a residuos milimétricos tras el acoplamiento. La comparación justifica el refinamiento local, aunque son magnitudes de naturaleza diferente. En MPPI se reportaron 27 avisos de frecuencia incumplida el 3 de diciembre, con caídas a 5.4--7.2 Hz y una caída a 2 Hz durante procesamiento de cámara y AMCL. El controlador local trabaja, por tanto, cerca del límite de cómputo del NUC.
 
 \subsection{Percepción: costo y consistencia geométrica}
-La prueba de visión sobre 18 disparos reales se resume en la Tabla~\ref{tab:vision}. Con el tamaño de separación final se eliminaron los errores de detección observados en esa muestra, incluyendo dos cuadros de mesa vacía correctamente rechazados. Antes del cambio, tres tomas seleccionaron la cinta y dos generaron falsos positivos. Sin alineación el procesamiento fue mucho más rápido, pero perdió robustez ante el desplazamiento del robot (error reportado de hasta 20 mm); ECC absorbe alrededor del 95\% del tiempo de visión. El costo de la alineación es aceptable frente al movimiento del brazo, de aproximadamente 10 s por pose.
+La prueba de visión sobre 18 disparos reales reportada en el README del proyecto \cite{repo} se resume en la Tabla~\ref{tab:vision}. Con el tamaño de separación final se eliminaron los errores de detección observados en esa muestra, incluyendo dos cuadros de mesa vacía correctamente rechazados. Antes del cambio, tres tomas seleccionaron la cinta y dos generaron falsos positivos. Sin alineación el procesamiento fue mucho más rápido, pero perdió robustez ante el desplazamiento del robot (error reportado de hasta 20 mm); ECC absorbe alrededor del 95\% del tiempo de visión. El costo de la alineación es aceptable frente al movimiento del brazo, de aproximadamente 10 s por pose.
 \begin{table}[!t]
 \caption{Benchmark de detección en el Intel NUC (18 disparos)}\label{tab:vision}\centering
 \begin{tabularx}{\columnwidth}{@{}Yrr@{}}\toprule
@@ -734,7 +738,7 @@ ECC + separación desactivada & 594 & 1612\\
 Solo detección & 29 & 49\\\bottomrule
 \end{tabularx}
 \end{table}
-En 33 triangulaciones registradas se reportó una mediana de separación de rayos de 1.4 mm (máximo 6.6 mm), error epipolar mediano de 2.9 px (máximo 12.6 px) y paralaje entre 6.5 y 8.0 grados. El umbral epipolar aumentó de 6 a 16 px porque se rechazó una toma de referencia válida con 6.56 px. La separación de rayos y el error epipolar son indicadores de consistencia geométrica; no miden por sí solos el error de la posición real. La Tabla~\ref{tab:repeat} utiliza los valores de los archivos \code{rutina\_calib.yaml} y \code{result\_example.json} para comparar dos tomas sin mover la pieza.
+Según el README, en 33 triangulaciones registradas se reportó una mediana de separación de rayos de 1.4 mm (máximo 6.6 mm), error epipolar mediano de 2.9 px (máximo 12.6 px) y paralaje entre 6.5 y 8.0 grados. El umbral epipolar aumentó de 6 a 16 px porque se rechazó una toma de referencia válida con 6.56 px. La separación de rayos y el error epipolar son indicadores de consistencia geométrica; no miden por sí solos el error de la posición real. La Tabla~\ref{tab:repeat} utiliza los valores de los archivos \code{rutina\_calib.yaml} y \code{result\_example.json} para comparar dos tomas sin mover la pieza.
 \begin{table}[!t]
 \caption{Comparación de dos estimaciones de una pieza inmóvil}\label{tab:repeat}\centering
 \begin{tabular}{@{}lrrr@{}}\toprule
@@ -747,7 +751,7 @@ Diferencia &0.206&-0.042&1.078\\\bottomrule
 En la segunda estimación el error epipolar fue 2.59 px, la separación 1.28 mm y el paralaje 7.99 grados, según el JSON. La diferencia euclidiana entre ambas posiciones es aproximadamente 1.10 mm. Es una comparación de repetición ($n=2$), no una desviación estándar ni una prueba metrológica de exactitud. Una campaña con posiciones conocidas y múltiples repeticiones permitiría cuantificar sesgo y dispersión por eje.
 
 \subsection{Manipulación y duración del ciclo}
-En el informe previo se documentaron cuatro ejecuciones de toma y entrega con igual configuración final reportada; no se midió el error cartesiano del TCP. En la versión final, la verificación visual permitió detectar agarres fallidos y recuperar al menos una ejecución en el tercer intento. Los resultados de tiempos de la Tabla~\ref{tab:timing} se reportan en el README. Los intervalos por etapa provienen de diferentes ejecuciones, por lo que no se deben sumar como si fueran un único ciclo.
+En el informe previo se documentaron cuatro ejecuciones de toma y entrega con igual configuración final reportada; no se midió el error cartesiano del TCP. Según el README de la versión final \cite{repo}, la verificación visual permitió detectar agarres fallidos y recuperar una ejecución en el tercer intento. Los resultados de tiempos de la Tabla~\ref{tab:timing} se reportan en el README. Los intervalos por etapa provienen de diferentes ejecuciones, por lo que no se deben sumar como si fueran un único ciclo.
 \begin{table}[!t]
 \caption{Duración de etapas y ciclo completo en registros finales}\label{tab:timing}\centering
 \begin{tabularx}{\columnwidth}{@{}Yp{0.42\columnwidth}@{}}\toprule
@@ -780,12 +784,13 @@ Celda completa & Disparo Cognex, TCP, transferencia PLC y transformación probad
 \subsection{Validación de interfaces industriales}
 Las pruebas confirmaron TCP UR3/Cognex y Optix/Cognex, disparo de adquisición, transmisión de coordenadas al PLC, MQTT NUC--Optix, comunicación Kinova y visualización de coordenadas transformadas. No se verificaron la exactitud del ajuste, el movimiento físico integral del Kinova, el posicionamiento del riel ni la calidad de clasificación.
 
-La principal contribución es la integración de distintos niveles de retroalimentación: Nav2 aproxima la plataforma, el LiDAR reduce errores longitudinales y angulares, la cámara corrige el desplazamiento residual de la pieza y la verificación del agarre condiciona el avance. El diseño combina algoritmos establecidos con firmware, interfaces y secuencias propias. Las cifras de navegación provienen de los registros de la NUC resumidos en el README del proyecto \cite{repo}.
+La principal contribución es la integración de distintos niveles de retroalimentación: Nav2 aproxima la plataforma, el LiDAR reduce errores longitudinales y angulares, la cámara corrige el desplazamiento residual de la pieza y la verificación del agarre condiciona el avance. El diseño combina algoritmos establecidos con firmware, interfaces y secuencias propias. Las cifras de navegación, visión y duración de etapas provienen de los registros de la NUC resumidos en el README del proyecto \cite{repo}; los registros crudos completos de visión y navegación no se adjuntan al conjunto de archivos disponible.
 
 \section{Limitaciones y trabajo futuro}
 La operación depende de un mapa previo, una zona de arranque conocida y referencias de visión asociadas al montaje de cámara y la iluminación. Un desplazamiento manual de la base puede requerir reinicializar AMCL; un golpe en la cámara exige recalibración (aproximadamente cinco minutos en la corrida del 3 de diciembre). La sustracción de fondo no distingue semánticamente la pieza de otros objetos. La cámara estima una corrección diferencial y no dispone de una calibración mano--ojo completa. El acoplamiento solo mide distancia y ángulo respecto a la mesa. El ajuste del control a baja velocidad, la lectura de batería por ADC y la tabla de pines para una tarjeta impresa permanecen pendientes.
 
-Se proponen como siguientes pasos: caracterizar el error de trayectoria y de TCP con una referencia externa; repetir el ciclo con distintas posiciones de pieza, cargas y obstáculos para estimar éxito y tiempos; incluir mesas en el modelo de colisiones para optimizar perfiles; evaluar una máscara de color HSV combinada con el detector actual; y medir de forma controlada la carga de cómputo antes de modificar MPPI o trasladar ECC a la GPU. Se propone además un comando desde Optix para regresar a INICIO y reinicializar la pose. También deben validarse la secuencia completa disparada desde el HMI, la sincronización de la adquisición 3D, la calibración Cognex--Kinova con puntos independientes y distintas posiciones del riel, el control del eje lineal, los criterios de clasificación, la recuperación ante pérdida de red y las medidas de seguridad funcional y ciberseguridad. Ninguna de estas extensiones se presenta como implementada en el sistema final.
+Se proponen como siguientes pasos: caracterizar el error de trayectoria y de TCP con una referencia externa; repetir el ciclo con distintas posiciones de pieza, cargas y obstáculos para estimar éxito y tiempos; incluir mesas en el modelo de colisiones para optimizar perfiles; evaluar la robustez de la segmentación ante variaciones
+de iluminación, reflejos y cambios en el fondo; caracterizar la fuerza de sujeción e integrar sensores de fuerza o presión en las superficies de contacto de la pinza para confirmar el agarre y estimar su calidad; y medir de forma controlada la carga de cómputo antes de modificar MPPI o trasladar ECC a la GPU. Se propone además un comando desde Optix para regresar a INICIO y reinicializar la pose. También deben validarse la secuencia completa disparada desde el HMI, la sincronización de la adquisición 3D, la calibración Cognex--Kinova con puntos independientes y distintas posiciones del riel, el control del eje lineal, los criterios de clasificación, la recuperación ante pérdida de red y las medidas de seguridad funcional y ciberseguridad. Ninguna de estas extensiones se presenta como implementada en el sistema final.
 
 \section{Conclusiones}
 Se implementó un manipulador móvil que ejecuta una secuencia autónoma de recolección, transporte y entrega, con control distribuido entre microcontroladores y ROS 2. La cinemática mecanum permite el desplazamiento lateral, mientras que la cinemática inversa geométrica del brazo conserva la orientación horizontal de la pinza. La combinación de navegación global, alineación LiDAR y visión diferencial aborda los errores que impedirían un agarre basado únicamente en la pose de AMCL.
@@ -805,7 +810,7 @@ Para reproducir la celda, respaldar proyecto Optix (NetLogic/drivers), programa 
 Recurso & Acceso \\\midrule
 Código fuente y README & \url{https://github.com/begorbgi/manipulador-movil-celda}\\
 Video corto de demostración (30 s, ciclo real acelerado) & \href{https://github.com/begorbgi/manipulador-movil-celda/blob/main/demo_30s.mp4}{\code{demo\_30s.mp4} en el repositorio}\\
-Video del ciclo completo & \pendiente{YouTube o SharePoint}\\
+Video del ciclo completo & \href{https://youtu.be/X_Mj-QaKxaM?si=QjUvTUaeLb7FE8kX}{Video del ciclo completo (YouTube)}\\
 Datos de banco, scripts y gráficas & \href{https://github.com/begorbgi/manipulador-movil-celda/tree/main/pruebas}{Carpeta \code{pruebas/}}\\
 Electrónica y diagrama de alimentación & \href{https://github.com/begorbgi/manipulador-movil-celda/tree/main/electronica}{Carpeta \code{electronica/}}\\\bottomrule
 \end{tabularx}
@@ -823,7 +828,9 @@ Juan Pablo Angulo Díaz & HMI FactoryTalk Optix, integración MQTT, comunicació
 Rosalía Begoña Gutiérrez Ize & Electrónica y alimentación del AMR (motores, encoders, IMU, paro de emergencia); firmware de la base en el S32K344 (v28--v32); comunicación MQTT entre el AMR y la NUC y puentes ROS 2; mapeo, localización, EKF y navegación con Nav2; acoplamiento con LiDAR; rutina integradora y pruebas de banco.\\
 Jorge Eduardo Lerma Álvarez & Diseño mecánico de la plataforma móvil.\\
 Héctor Manuel Salazar Franco & Diseño mecánico del brazo y firmware de cinemática, colisiones, homing y pinza.\\
-Adriana Lizeth González Jiménez & Cámara, calibración intrínseca, detección de la pieza, triangulación de dos vistas, pinza y desarrollo de detección por color.\\\bottomrule
+Adriana Lizeth González Jiménez & Cámara, calibración intrínseca, detección de la pieza mediante sustracción de fondo y segmentación con Otsu, triangulación de
+dos vistas, accionamiento de la pinza, diseño de recubrimientos
+de TPU, simulación de iteraciones preliminares y pruebas funcionales.\\\bottomrule
 \end{tabularx}
 \end{table}
 
@@ -832,7 +839,6 @@ Se utilizó Claude Code (Anthropic) como apoyo para revisar registros del robot 
 
 \begin{thebibliography}{99}
 
-\bibitem{previo} Equipo del proyecto, ``Cyber-physical systems: mobile manipulation and inspection cell,'' informe técnico intermedio, archivo \code{main.md} de \emph{CyberphisicsSystems.zip}, 2026.
 
 \bibitem{repo} Equipo 3, ``Celda autónoma de recoger y entregar con un manipulador móvil omnidireccional,'' README, código fuente, configuraciones y evidencia de \emph{Team\_3\_Final\_Project}, diciembre de 2026. Repositorio de entrega: \url{https://github.com/begorbgi/manipulador-movil-celda}.
 
@@ -854,8 +860,13 @@ G.~Williams, N.~Wagener, B.~Goldfain, P.~Drews, J.~M.~Rehg, B.~Boots y E.~A.~The
 \bibitem{wampler}
 C.~W.~Wampler, ``Manipulator inverse kinematic solutions based on vector formulations and damped least-squares methods,'' \emph{IEEE Trans. Systems, Man, and Cybernetics}, vol.~16, no.~1, pp.~93--101, 1986.
 
+\bibitem{gripper_printables}
+P. Evans, ``3D Printable Robotic Arm Gripper,'' Printables,
+[En línea]. Disponible en:
+\url{https://www.printables.com/model/1312187-3d-printable-robotic-arm-gripper/files}.
+
 \bibitem{servo_jx}
-YSS Crawlers, ``YSS JX Servo CLS-HV7346MG Servo! [46kg][14V],'' ficha comercial del modelo CLS-12V7346. [En línea]. Disponible en: \url{https://ysscrawlers.rccrawler.jp/index.php?cPath=14_141&language=en&main_page=product_info&products_id=5651}.
+AsiaTees, ficha comercial del servomotor JX CLS-12V7346, [En línea]. Disponible en: \url{https://www.asiatees.com/display?Miscellaneous-All-Parts-Hop-Ups-Upgrades=&brand=Miscellaneous&id=148565&model=All}. ServoDatabase, ``JX Servo CLS-12V7346 Standard Servo Specs,'' [En línea]. Disponible en: \url{https://servodatabase.com/servo/jx-servo/cls-12v7346}.
 
 \bibitem{finray}
 Source Robotics, ``Soft Robotic Grippers -- Fin Ray Effect,'' 11 dic. 2024. [En línea]. Disponible en: \url{https://source-robotics.com/blogs/blog/soft-robotic-grippers-fin-ray-effect}.
