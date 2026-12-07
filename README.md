@@ -1,6 +1,6 @@
 # Autonomous pick-and-deliver cell: mecanum AMR with a 4-DOF cobot
 
-> **Resumen en español.** El proyecto es un robot móvil autónomo (AMR) con ruedas mecanum y un brazo de 4 GDL que, sin intervención humana, toma una pieza en la mesa RECOGER, la lleva a la mesa del UR3 a unos 8 m, la deja, avisa a la celda por MQTT y regresa a INICIO. Todo corre a bordo: ROS 2 Jazzy en un Intel NUC, firmware propio en una NXP S32K344 (base) y una NXP S32K312 (brazo). Proyecto final de Programación para Robótica, Equipo 3. El reporte final en formato IEEE está en [`reporte/Reporte_final_Equipo3.pdf`](reporte/Reporte_final_Equipo3.pdf) (fuente LaTeX en [`reporte/`](reporte/)).
+> **Resumen en español.** El proyecto es un robot móvil autónomo (AMR) con ruedas mecanum y un brazo de 4 GDL que, sin intervención humana, toma una pieza en la mesa RECOGER, la lleva a la mesa del UR3 a unos 8 m, la deja, avisa a la celda por MQTT y regresa a INICIO. Todo corre a bordo: ROS 2 Jazzy en un Intel NUC, firmware propio en una NXP S32K344 (base) y una NXP S32K312 (brazo). Proyecto final de Sistemas Ciberfísicos (MR3002C), Equipo 3. Video del ciclo completo: https://youtu.be/X_Mj-QaKxaM. El reporte final en formato IEEE está en [`reporte/Reporte_final_Equipo3.pdf`](reporte/Reporte_final_Equipo3.pdf) (fuente LaTeX en [`reporte/`](reporte/)).
 >
 > | Carpeta | Qué hay |
 > |---|---|
@@ -13,7 +13,7 @@
 > | [`seguridad_mqtt_tls/`](seguridad_mqtt_tls/) | Broker con TLS, usuarios y ACL, y su guía de pruebas |
 > | [`vision_ml/`](vision_ml/) | Detector de personas con MobileNet-SSD (tarea previa) |
 > | [`maps/`](maps/), [`scripts/`](scripts/), [`tools/`](tools/) | Mapa y zonas, arranque del sistema, herramientas |
-> | [`docs/`](docs/) | Fotos, mapa y tomas de la cámara; CAD final del AMR en SolidWorks en [`docs/AMR_CADFinal/`](docs/AMR_CADFinal/) (ensamble `AMR.SLDASM`) y el mismo conjunto comprimido en `docs/AMR_Finalv1.zip` |
+> | [`docs/`](docs/) | Fotos, mapa y tomas de la cámara; CAD final del AMR en SolidWorks en [`docs/AMR_CADFinal/`](docs/AMR_CADFinal/) (ensamble `AMR.SLDASM`) y el mismo conjunto comprimido en `docs/AMR_Finalv1.zip`; CAD del brazo y la pinza en [`docs/Brazo_CAD/`](docs/Brazo_CAD/) (ensamble `Final_assembly.SLDASM`) |
 > | [`reporte/`](reporte/) | Reporte final en formato IEEE: [PDF](reporte/Reporte_final_Equipo3.pdf) y fuente LaTeX |
 >
 > Licencia MIT (ver `LICENSE`). El código de terceros (lwIP, drivers de NXP) conserva su propia licencia.
@@ -26,6 +26,8 @@
 **Naming:** *Tlaloc* is the name of the base's NXP S32K344 board, not of the robot. That is why the base firmware, its MQTT topics (`tlaloc/*`) and the ROS 2 packages (`tlaloc_*`) carry that prefix.
 **Software:** ROS 2 Jazzy on Ubuntu 24.04, running entirely on the robot's Intel NUC
 
+> **Full uncut cycle (YouTube):** https://youtu.be/X_Mj-QaKxaM
+>
 > The 30-second demo video (`demo_30s.mp4`) is in the root of this repository.
 > It shows one real cycle (pick at RECOGER → drive → drop at the UR3 → return) **sped
 > up** so that the whole closed loop fits in 30 s. The real cycle takes about 9.5 minutes; the real
@@ -768,6 +770,7 @@ Team_3_Final_Project/
 ├── reporte/                       final IEEE report (PDF, LaTeX source and figures)
 └── docs/                          photos, map, annotated shots A/B, example result;
                                    AMR_CADFinal/ = final SolidWorks CAD of the base (open AMR.SLDASM)
+                                   Brazo_CAD/ = SolidWorks CAD of the arm and gripper (Final_assembly.SLDASM)
 ```
 
 No `build/`, `install/`, `log/` or `Debug_*` build output, no bags, and no real credentials are included (the MQTT password is a placeholder, see §1.6). The final system does not use a
